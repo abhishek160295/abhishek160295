@@ -61,8 +61,11 @@ Git is **version history for a whole project**, like Google Docs' "See version h
 
 The flow: edit files → `git add` (choose what goes into the snapshot) → `git commit -m "message"` (save the snapshot) → `git push` (upload to GitHub).
 
-@video v:rfscVS0vtbw|Learn Python: Full Course for Beginners|freeCodeCamp · Mike Dane|4 h 26 min|Made for total beginners. Watch the first hour today (installing, variables, strings, numbers, input) at your own pace.
-@video v:RGOj5yH7evk|Git and GitHub for Beginners: Crash Course|freeCodeCamp|1 h 8 min|Watch up to the first push today; branches and pull requests can wait until Week 2.
+@video v:k9TUPpGqYTo|Strings: Working with Textual Data|Corey Schafer · Python for Beginners 2||Text values, f-strings and string methods, exactly what you used in today's first code.
+@video v:DZwmZ8Usvnk|Conditionals and Booleans: If, Else and Elif|Corey Schafer · Python for Beginners 6||The if-statement, the Python version of Excel's IF().
+@video v:6iF8Xb7Z3wQ|Loops and Iterations: For and While Loops|Corey Schafer · Python for Beginners 7||The for loop, the Python version of dragging a formula down a column.
+@video v:hwP7WQkmECE|Git Explained in 100 Seconds|Fireship|2 min|What Git is and why every project uses it, in under two minutes.
+@video v:khKv-8q7YmY|Integers and Floats: Working with Numeric Data|Corey Schafer · Python for Beginners 3||Numbers, arithmetic, // and %, and converting types.
 
 ## Check yourself
 ?! In your own words, what's a variable? Compare it to Excel.
@@ -112,9 +115,10 @@ $$ list ≈ 10¹¹ comparisons (minutes)   set ≈ 10⁶ lookups (milliseconds)
 
 Dict keys must be things that can't change (text, numbers, tuples), because the hash is computed from the key, and a changed key could never be found again.
 
-@video v:W8KRzm-HUcc|Python Tutorial for Beginners 4: Lists, Tuples, and Sets|Corey Schafer|29 min|Slow, clear and beginner-friendly.
-@video v:daefaLgNkw0|Python Tutorial for Beginners 5: Dictionaries|Corey Schafer|10 min|Think "VLOOKUP" while you watch.
-@video v:D6xkbGLQesk|Introduction to Big O Notation and Time Complexity|CS Dojo|36 min|Optional on day 2; essential before interviews.
+@video v:W8KRzm-HUcc|Lists, Tuples and Sets|Corey Schafer · Python for Beginners 4|29 min|Every list method you'll use, plus when to choose a tuple or a set.
+@video v:daefaLgNkw0|Dictionaries: Working with Key-Value Pairs|Corey Schafer · Python for Beginners 5|10 min|Think VLOOKUP while you watch.
+@video v:3dt4OGnU5sM|Comprehensions: How they work and why you should use them|Corey Schafer||The one-line loops from today's lesson.
+@video v:g2o22C3CRfU|Big-O Notation in 100 Seconds|Fireship|2 min|Why a set lookup beats a list scan, in two minutes.
 
 ## Check yourself
 ?! Which container would you use to store each city's GST rate so you can look it up by city name?
@@ -162,8 +166,9 @@ Use `bucket=None` and create the list inside the function.
 ## Pure functions
 A **pure** function depends only on its inputs and changes nothing outside itself. Same input, same output, always. Pure functions are easy to test and make results reproducible, which matters more than people think: if you can't reproduce last month's number, nobody trusts this month's.
 
-@video v:9Os0o3wzS_I|Python Tutorial for Beginners 8: Functions|Corey Schafer|22 min|Arguments, return values and default values, at a beginner's pace.
-@video s:Corey Schafer Python Decorators Dynamically Alter The Functionality Of Your Functions|Python Decorators|Corey Schafer|30 min|Optional depth for later. Skip it this week if functions are still new.
+@video v:9Os0o3wzS_I|Functions|Corey Schafer · Python for Beginners 8|22 min|Arguments, return values and defaults, slowly and clearly.
+@video v:QVdf0LgmICw|Variable Scope: Understanding the LEGB rule|Corey Schafer||Exactly today's LEGB section, with live examples.
+@video v:25ovCm9jKfA|Lambda Expressions and Anonymous Functions|Socratica||The tiny inline functions used with sorted() and pandas.
 
 ## Check yourself
 ?! Explain a function using an Excel example.
@@ -205,8 +210,10 @@ Sometimes you expect something might fail, like a file that might be missing, or
 ## Going deeper: why types matter in files
 A CSV has no types: everything is text until a program guesses. That's why a PIN code like 011001 loses its leading zero and dates come out as text. Excel does the same guessing. Professional pipelines fix types explicitly when loading, and store clean data as Parquet so the types are kept.
 
-@video v:ZDa-Z5JzLYM|Python OOP Tutorial 1: Classes and Instances|Corey Schafer|15 min|Classes in plain language. One video is enough for now.
-@video s:Corey Schafer Python Tutorial Using Try Except Blocks for Error Handling|Using Try/Except Blocks for Error Handling|Corey Schafer|10 min|try, except, else and finally, with good habits.
+@video v:ZDa-Z5JzLYM|OOP Tutorial 1: Classes and Instances|Corey Schafer|15 min|Classes, objects and self in plain language.
+@video v:vCLetdhswMg|Which Python @dataclass is best? Feat. Pydantic, NamedTuple, attrs|mCoding||Dataclasses compared with the alternatives. Watch after the classes video.
+@video v:NIWwJbo-9_8|Using Try/Except Blocks for Error Handling|Corey Schafer|10 min|try, except, else and finally, with the right habits.
+@video v:Uh2ebFW8OYM|File Objects: Reading and Writing to Files|Corey Schafer||Opening, reading and writing files with `with`.
 
 ## Check yourself
 ?! What does the dot in `df.sort_values("fare")` mean?
@@ -259,8 +266,8 @@ Standardising data, `(X − X.mean(axis=0)) / X.std(axis=0)`, is broadcasting in
 ## Going deeper: views vs copies
 Slicing an array (`a[10:20]`) gives a **view**: a window onto the same memory. Changing the view changes the original. Use `.copy()` when you want an independent copy. Filtering with a condition (`a[a > 5]`) always makes a copy.
 
-@video v:GB9ByFAIAH4|Complete Python NumPy Tutorial|Keith Galli|58 min|Beginner-friendly: creating arrays, maths, statistics, reshaping, filtering.
-@video s:Jake VanderPlas Losing your Loops Fast Numerical Computing with NumPy PyCon|Losing Your Loops: Fast Numerical Computing with NumPy|Jake VanderPlas · PyCon|30 min|Optional depth on why vectorisation is fast. Great for interviews.
+@video v:xECXZ3tyONo|Learn NumPy in 5 Minutes|Short overview|5 min|Arrays, shapes and vectorised maths at a glance.
+@video v:GB9ByFAIAH4|Complete Python NumPy Tutorial|Keith Galli|58 min|Optional, longer: use it to revise masks, axis and reshaping.
 
 ## Check yourself
 ?! How would you count orders above ₹500 in NumPy? What's the Excel equivalent?
@@ -312,8 +319,10 @@ Missing values aren't all the same. The reason they're missing decides what's sa
 ## Going deeper: why loops are slow in pandas
 Looping over rows (`iterrows`) makes pandas create an object for every row: 100–1,000× slower than a column operation. Whenever you're about to write a loop over rows, there's almost always a whole-column way, just as in Excel you'd write one formula and drag it, not edit each cell.
 
-@video v:vmEHCJofslg|Complete Python Pandas Data Science Tutorial|Keith Galli|1 h 26 min|Loading, filtering, sorting, new columns and cleaning, step by step.
-@video pl:PL-osiE80TeTsWmV9i9c58mdDCSskIFdDS|Pandas Tutorials (playlist)|Corey Schafer|11 videos|The most-recommended pandas series. Videos 1–5 match today.
+@video v:ZyhVh-qRZPA|Pandas Part 1: Getting Started, Installation and Loading Data|Corey Schafer||Loading a dataset and your first look at it.
+@video v:zmdjNSmRXF4|Pandas Part 2: DataFrame and Series Basics, Selecting Rows and Columns|Corey Schafer||Series vs DataFrame and selecting data.
+@video v:xvpNA7bC8cs|How do I select multiple rows and columns? (loc, iloc)|Data School · Kevin Markham||loc vs iloc, the most confusing part of pandas, made clear.
+@video v:KdmPHEnPJPs|Pandas Part 9: Cleaning Data, Casting Datatypes and Handling Missing Values|Corey Schafer||Missing values and fixing column types.
 
 ## Check yourself
 ?! How do you show only Pune rides with fares above ₹300 in pandas?

@@ -32,8 +32,8 @@ Many of the best features in real models are **"this row compared with its group
 ## Pivot tables and crosstabs
 `pivot_table` is groupby on two keys with one key spread across columns: perfect for "city × hour" heatmaps. `crosstab` counts combinations of two categorical columns, and with `normalize="index"` gives row percentages, which is how you start a chi-square analysis.
 
-@video v:txMdrV1Ut64|Python Pandas Tutorial (Part 8): Grouping and Aggregating|Corey Schafer|49 min|groupby, agg, value_counts and analysing groups on real survey data.
-@video s:minutephysics Simpson's Paradox|Simpson's Paradox|MinutePhysics|6 min|The two-minute intuition for why aggregates can lie.
+@video v:txMdrV1Ut64|Pandas Part 8: Grouping and Aggregating|Corey Schafer|49 min|groupby and agg on real survey data. The pivot table, in code.
+@video v:ebEkn-BiW5k|Simpson's Paradox|MinutePhysics||Why an overall average can point the opposite way to every group.
 
 ## Interview questions
 ?! What's the difference between `agg` and `transform`?
@@ -80,8 +80,8 @@ Hadley Wickham's tidy-data principles: **each variable is a column, each observa
 ## Dates and strings
 Dates are where analyses quietly break: time zones, mixed formats, and timestamps stored as text. Convert with `pd.to_datetime` immediately, keep everything in one time zone (usually UTC, displayed in IST), and derive features with the `.dt` accessor: hour, weekday, month, whether it's a weekend. For text, `.str` gives vectorised string methods. Standardise case and whitespace **before** joining or grouping, or "Delhi" and "delhi " become different cities.
 
-@video s:Corey Schafer Pandas Tutorial Part 10 Working with Dates and Time Series Data|Pandas Part 10: Working with Dates and Time Series Data|Corey Schafer|35 min|to_datetime, the .dt accessor, filtering by date, resampling.
-@video v:iYWKfUOtGaw|How do I merge DataFrames in pandas?|Data School · Kevin Markham|21 min|Inner, left, right and outer merges explained visually.
+@video v:iYWKfUOtGaw|How do I merge DataFrames in pandas?|Data School · Kevin Markham|22 min|Inner, left, right and outer merges: VLOOKUP done properly.
+@video v:UFuo7EHI8zc|Pandas Part 10: Working with Dates and Time Series Data|Corey Schafer||to_datetime, the .dt accessor and resampling.
 
 ## Interview questions
 ?! After joining orders to customers, total revenue went up. What happened?
@@ -123,8 +123,7 @@ An index is a sorted lookup structure (usually a B-tree) on one or more columns,
 ## COUNT and NULL
 `COUNT(*)` counts rows. `COUNT(column)` counts **non-NULL** values in that column. `COUNT(DISTINCT column)` counts unique non-NULL values. Most aggregates (`SUM`, `AVG`) ignore NULLs, so `AVG(rating)` is the average among rated rides only, which may not be what the business wants.
 
-@video v:HXV3zeQKqGY|SQL Tutorial: Full Database Course for Beginners|freeCodeCamp · Mike Dane|4 h 20 min|Watch the query sections (about 1 h 30 min onward): SELECT, WHERE, functions, wildcards, unions, joins.
-@video s:Alex The Analyst SQL Basics Tutorial For Beginners Select Statement|SQL Basics for Beginners (series)|Alex The Analyst|20 min each|Short, analyst-focused SQL lessons. Good for revision.
+@video v:zsjvFFKOm3c|SQL Explained in 100 Seconds|Fireship|2 min|What SQL and relational databases are, in under two minutes.
 
 ## Interview questions
 ?! Why can't you use a SELECT alias in the WHERE clause?
@@ -167,8 +166,7 @@ A **correlated subquery** refers to the outer query and conceptually runs once p
 ## Self-joins
 A self-join treats one table as two: employees and their managers, consecutive events by the same user, pairs of products bought together. The trick is aliasing (`e` and `m`) and being precise about the join condition to avoid pairing a row with itself or counting pairs twice (`a.id < b.id`).
 
-@video s:Alex The Analyst Joins in SQL Intermediate|Inner, Outer and Self Joins|Alex The Analyst|15 min|Visual walkthrough of every join type.
-@video s:techTFQ SQL Joins Tutorial complete|SQL Joins: Complete Tutorial|techTFQ|1 h|Every join type with practice queries, including self and cross joins.
+@video v:2HVMiPPuPIM|SQL Joins Tutorial for Beginners: Inner, Left, Right, Full Outer Join|SQL tutorial||Every join type drawn and run, the VLOOKUP of SQL.
 
 ## Interview questions
 ?! Why might `WHERE id NOT IN (SELECT user_id FROM orders)` return no rows?
@@ -217,8 +215,8 @@ A CTE (`WITH name AS (...)`) names a step of your logic. Writing queries as a ch
 ## Where window functions can't go
 Window functions are evaluated after WHERE, GROUP BY and HAVING, so you can't filter on them directly. Compute them in a CTE, then filter in the outer query. This is the most common window-function error in interviews.
 
-@video v:Ww71knvhQ-s|SQL Window Functions: RANK, DENSE_RANK, ROW_NUMBER, LEAD, LAG|techTFQ|25 min|The clearest window-function walkthrough on YouTube.
-@video s:techTFQ SQL Window Function FIRST_VALUE LAST_VALUE NTH_VALUE frame clause|Window Functions Part 2: frames, FIRST_VALUE, NTH_VALUE|techTFQ|30 min|Frames and the default-frame trap explained.
+@video v:Ww71knvhQ-s|SQL Window Functions: RANK, DENSE_RANK, ROW_NUMBER, LEAD, LAG|techTFQ|25 min|Every window function in today's lesson, with examples.
+@video v:QNfnuK-1YYY|SQL WITH Clause: writing queries with CTEs|techTFQ||Naming your steps with WITH, exactly as in today's lesson.
 
 ## Interview questions
 ?! Find the second-highest salary in each department.
@@ -253,8 +251,7 @@ $$ date − ROW_NUMBER() OVER (PARTITION BY user ORDER BY date)  = constant with
 ## Percentiles
 Means are distorted by outliers; product metrics (session length, order value, delivery time) are usually reported as medians and P90/P95. Many warehouses offer `PERCENTILE_CONT`; when not, the window-function method from today's lesson (row numbers and counts) works everywhere.
 
-@video s:techTFQ Practice Complex SQL Queries interview|Solving Complex SQL Interview Queries|techTFQ|series|Real interview problems, solved step by step.
-@video s:Cohort analysis retention explained product analytics|Cohort Retention Analysis Explained|search|10–20 min|Pick a recent explainer; focus on reading the triangle chart.
+@video v:Ww71knvhQ-s|SQL Window Functions: RANK, DENSE_RANK, ROW_NUMBER, LEAD, LAG|techTFQ|25 min|Revise ROW_NUMBER and LAG: cohorts, streaks and funnels are built on them.
 
 ## Interview questions
 ?! How would you tell whether a product's retention is improving?

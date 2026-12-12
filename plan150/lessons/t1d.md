@@ -35,10 +35,10 @@ $$ w = (XᵀX)⁻¹ Xᵀ y
 
 If two features carry the same information (price in ₹ and price in $), XᵀX loses rank and the inverse doesn't exist, or exists but is numerically unstable. That's **multicollinearity** in matrix language. Regularisation (Ridge regression, Phase 2) fixes it by adding a small number to the diagonal so the inverse always exists.
 
-@video v:fNk_zzaMoSs|Vectors, what even are they?|3Blue1Brown · Essence of linear algebra 1|10 min|The most-watched linear algebra series ever. Pure visual intuition, no prior maths needed.
-@video v:kYB8IZa5AuE|Linear transformations and matrices|3Blue1Brown · Essence of linear algebra 3|11 min|Matrices as transformations of space.
-@video v:XkY2DOUCWMU|Matrix multiplication as composition|3Blue1Brown · Essence of linear algebra 4|10 min|Why the shape rule works.
-@video v:LyGKycYT2v0|Dot products and duality|3Blue1Brown · Essence of linear algebra 9|14 min|The geometric meaning of the dot product.
+@video v:fNk_zzaMoSs|Vectors, what even are they?|3Blue1Brown · Linear algebra 1|10 min|Vectors as arrows and as lists of numbers.
+@video v:kYB8IZa5AuE|Linear transformations and matrices|3Blue1Brown · Linear algebra 3|11 min|Matrices as transformations of space.
+@video v:XkY2DOUCWMU|Matrix multiplication as composition|3Blue1Brown · Linear algebra 4|10 min|Why the shape rule works.
+@video v:LyGKycYT2v0|Dot products and duality|3Blue1Brown · Linear algebra 9|14 min|The geometric meaning of the dot product.
 
 ## Check yourself
 ?! In Excel terms, what is a dot product?
@@ -77,9 +77,10 @@ Every matrix can be factored as X = U Σ Vᵀ (**singular value decomposition**)
 - Helps: visualising high-dimensional data in 2-D, speeding up models, removing noise, dealing with correlated features.
 - Doesn't: PCA ignores the target. The directions with the most variance aren't necessarily the ones that predict what you care about. Components are also mixtures of original columns, so they're hard to explain to a business audience.
 
-@video v:PFDu9oVAE-g|Eigenvectors and eigenvalues|3Blue1Brown · Essence of linear algebra 14|17 min|The clearest picture of what an eigenvector is.
-@video v:FgakZw6K1QQ|Principal Component Analysis (PCA), Step-by-Step|StatQuest|22 min|PCA explained slowly with a tiny dataset. Watch after the 3Blue1Brown video.
-@video v:gXbThCXjZFM|Singular Value Decomposition (SVD): Mathematical Overview|Steve Brunton|12 min|Optional depth: the SVD from a leading engineering professor.
+@video v:PFDu9oVAE-g|Eigenvectors and eigenvalues|3Blue1Brown · Linear algebra 14|17 min|What an eigenvector is, visually.
+@video v:HMOI_lkzW08|PCA Main Ideas in Only 5 Minutes|StatQuest|5 min|Start here before the step-by-step video.
+@video v:FgakZw6K1QQ|Principal Component Analysis (PCA), Step-by-Step|StatQuest|22 min|PCA worked slowly on a tiny dataset.
+@video v:gXbThCXjZFM|Singular Value Decomposition (SVD): Mathematical Overview|Steve Brunton|12 min|Optional depth: how PCA is actually computed.
 
 ## Check yourself
 ?! Explain PCA to a manager in one sentence.
@@ -130,9 +131,10 @@ A neural network is a long chain of simple functions. **Backpropagation** applie
 ## Going deeper: convex vs non-convex
 For linear regression the loss surface is a single bowl (**convex**), so gradient descent always reaches the one best answer. Neural networks have bumpy surfaces with many valleys. In practice that works out well, but it's why initialisation, learning-rate schedules and optimisers like Adam matter.
 
-@video v:WUvTyaaNkzM|The Essence of Calculus|3Blue1Brown · Essence of calculus 1|17 min|Calculus as a way of thinking. No formulas to memorise.
-@video v:sDv4f4s2SB8|Gradient Descent, Step-by-Step|StatQuest|23 min|Gradient descent worked by hand on a tiny regression. Exactly today's topic.
-@video v:IHZwWFHWa-w|Gradient descent, how neural networks learn|3Blue1Brown · Neural networks 2|21 min|Optional preview of Phase 4: the same idea at scale.
+@video v:9vKqVkMQHKk|The paradox of the derivative|3Blue1Brown · Calculus 2||What a derivative really is.
+@video v:YG15m2VwSjA|Visualizing the chain rule and product rule|3Blue1Brown · Calculus 4||The chain rule that powers backpropagation.
+@video v:sDv4f4s2SB8|Gradient Descent, Step-by-Step|StatQuest|23 min|Gradient descent worked by hand on a tiny regression.
+@video v:IHZwWFHWa-w|Gradient descent, how neural networks learn|3Blue1Brown · Neural networks 2|21 min|Optional preview of Phase 4.
 
 ## Check yourself
 ?! In plain words, what's a derivative?
@@ -177,8 +179,10 @@ Research on visual perception (Cleveland and McGill, 1984) ranked how accurately
 ## Matplotlib's model
 A **Figure** is the whole image; **Axes** are the individual plots inside it. Professionals use the object style (`fig, ax = plt.subplots()` then `ax.bar(...)`, `ax.set_title(...)`) because it scales to multi-panel figures. Seaborn and Plotly sit on similar ideas with prettier defaults.
 
-@video v:8EMW7io4rSI|Storytelling with Data|Cole Nussbaumer Knaflic · Talks at Google|50 min|The most influential talk on business charts. Her book is the industry standard.
-@video v:UO98lJQ3QGI|Matplotlib Tutorial (Part 1): Creating and Customizing Plots|Corey Schafer|35 min|The mechanics in Python, explained clearly.
+@video v:UO98lJQ3QGI|Matplotlib Part 1: Creating and Customizing Our First Plots|Corey Schafer|35 min|Figure, axes, titles and labels.
+@video v:nKxLfUrkLE8|Matplotlib Part 2: Bar Charts and Analyzing Data from CSVs|Corey Schafer||Sorted horizontal bars, as in today's lesson.
+@video v:8EMW7io4rSI|Storytelling with Data|Cole Nussbaumer Knaflic · Talks at Google|50 min|Optional, longer: the principles behind every rule in today's lesson.
+@video v:x-TUV8JzBNY|Data Storytelling: Choosing the Right Chart|Data storytelling lesson||Which chart answers which question.
 
 ## Check yourself
 ?! What should a chart's title say?
@@ -226,8 +230,8 @@ Data teams judge quality along six dimensions. Use them to structure your data-q
 
 !> Your README will start with the data-quality table. It shows employers you don't trust data blindly, the most valuable habit in analytics.
 
-@video s:Alex The Analyst Data Cleaning in Pandas Python Pandas Tutorials|Data Cleaning in Pandas|Alex The Analyst|35 min|A full cleaning walkthrough on a messy real file.
-@video v:r-uOLxNrNk8|Data Analysis with Python: Full Course for Beginners (NumPy, pandas, Matplotlib)|freeCodeCamp|10 h|A reference course. Use its cleaning chapters to revise, not to watch end to end.
+@video v:bDhvCp3_lYw|Data Cleaning in Pandas|Alex The Analyst||A full cleaning walkthrough on a messy file.
+@video v:KdmPHEnPJPs|Pandas Part 9: Cleaning Data, Casting Datatypes and Handling Missing Values|Corey Schafer||Types and missing values, the core of today's pipeline.
 
 ## Check yourself
 ?! Why shouldn't you clean data by hand in Excel for a recurring report?
@@ -258,8 +262,8 @@ Real business data is skewed and full of outliers. Default to robust tools: medi
 ## Caveats are credibility
 Every finding has limits: the period covered, missing groups, possible confounders (peak rides may be longer trips, which changes per-km fares), and whether the data is synthetic or a sample. Stating them doesn't weaken your analysis. It's how experienced analysts signal that they know what the data can and can't say.
 
-@video s:Ken Jee exploratory data analysis EDA tutorial|Exploratory Data Analysis (EDA) walkthrough|Ken Jee|30 min|How a working data scientist approaches a new dataset.
-@video v:Xz0x-8-cgaQ|Bootstrapping Main Ideas|StatQuest|9 min|Revise the bootstrap before building today's confidence interval.
+@video v:Xz0x-8-cgaQ|Bootstrapping, Main Ideas|StatQuest|9 min|Revise the bootstrap before building today's confidence interval.
+@video v:xi0vhXFPegw|Exploratory Data Analysis with Pandas Python|Rob Mulla||A working data scientist exploring a new dataset step by step.
 
 ## Check yourself
 ?! What four parts should every written finding have?
@@ -291,8 +295,9 @@ Recruiters and hiring managers spend about 30 seconds on a project. In that time
 ## Deploying: making it usable
 A notebook on your laptop proves nothing to an employer. A live app with a link does. **Streamlit** turns a Python script into a web app with a few extra lines (dropdowns, metrics, charts), and Streamlit Community Cloud hosts it free from a GitHub repo. That link goes on your resume and your social posts.
 
-@video s:Data Professor How to Build Your First Data Science Web App in Python Streamlit|Build Your First Data Science Web App with Streamlit|Data Professor|15 min|From a Python script to a running web app.
-@video s:Ken Jee data science portfolio project tips|How to Build a Data Science Portfolio That Gets Interviews|Ken Jee|15 min|What hiring managers look for in project READMEs.
+@video v:hqRfeFODXo4|The Pyramid Principle|Barbara Minto||The inventor of the pyramid principle explains it herself. The first 5 minutes are enough.
+@video v:r5_34YnCmMY|Telling Stories with Data in 3 Steps|Harvard Business Review||Turning findings into a story executives act on.
+@video v:ZZ4B0QUHuNc|How to Build Your First Data Science Web App in Python: Streamlit Tutorial 1|Data Professor||From a Python script to a live web app.
 
 ## Check yourself
 ?! What's the pyramid principle?

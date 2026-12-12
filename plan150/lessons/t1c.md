@@ -41,8 +41,10 @@ Why divide by **n − 1** (Bessel's correction)? The sample mean is computed fro
 ## Outliers: error or signal?
 The z-score rule (|z| > 3) assumes normality and is itself distorted by the outliers it's looking for. The IQR rule (below Q1 − 1.5·IQR or above Q3 + 1.5·IQR) is robust. But the real question is never the rule; it's **why** the value is extreme. A ₹1,00,000 order may be a data-entry error, fraud, or your most valuable customer. Investigate before deleting.
 
-@video pl:PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9|Statistics Fundamentals (playlist)|StatQuest · Josh Starmer|many short videos|Watch "Histograms", "The Main Ideas behind Probability Distributions", "The Normal Distribution", and "Population Parameters" today.
-@video s:StatQuest Calculating the Mean, Variance and Standard Deviation|Mean, Variance and Standard Deviation, Clearly Explained|StatQuest|14 min|Includes why we divide by n − 1.
+@video v:qBigTkBLU6g|Histograms, Clearly Explained|StatQuest|4 min|How to read the shape of a distribution.
+@video v:SzZ6GpcfoQY|Calculating the Mean, Variance and Standard Deviation, Clearly Explained|StatQuest||Including why we divide by n − 1.
+@video v:IFKQLDmRK0Y|Quantiles and Percentiles, Clearly Explained|StatQuest|7 min|Median, quartiles, IQR and P90.
+@video v:rzFX5NWojp0|The Normal Distribution, Clearly Explained|StatQuest|5 min|The bell curve and the 68–95–99.7 rule.
 
 ## Interview questions
 ?! Average order value went up 20% but median didn't change. What happened?
@@ -85,8 +87,9 @@ The **expected value** is the probability-weighted average outcome: the long-run
 ## Simulation as a superpower
 When the maths gets hard, simulate: generate many random scenarios and count. With NumPy you can check any probability claim in five lines. Senior data scientists use simulation to sanity-check formulas, estimate power, and model business uncertainty.
 
+@video v:_IgyaD7vOOA|Conditional Probabilities, Clearly Explained|StatQuest||P(A | B) built from a simple table of counts.
 @video v:HZGCoVF3YvM|Bayes theorem, the geometry of changing beliefs|3Blue1Brown|15 min|The best visual intuition for Bayes and the base-rate effect.
-@video s:StatQuest Conditional Probabilities Clearly Explained|Conditional Probabilities, Clearly Explained|StatQuest|10 min|Short and precise.
+@video v:KLs_7b7SKi4|Expected Values, Main Ideas|StatQuest||Expected value as a long-run average, with a worked example.
 
 ## Interview questions
 ?! A test for a rare disease (1 in 1,000) is 99% sensitive and 95% specific. You test positive. Probability you have it?
@@ -127,8 +130,10 @@ The SE measures random error only. If your sample isn't representative, more dat
 ## The bootstrap
 Efron's bootstrap (1979) estimates a sampling distribution **from the sample itself**: resample your data with replacement many times, recompute the statistic each time, and look at the spread. It works for medians, percentiles, ratios and model metrics: things with no simple SE formula. The idea: your sample is your best guess of the population, so sampling from it mimics sampling from the population.
 
-@video v:zeJD6dqJ5lo|But what is the Central Limit Theorem?|3Blue1Brown|31 min|Builds the CLT visually from dice sums. Outstanding.
-@video v:Xz0x-8-cgaQ|Bootstrapping, Main Ideas|StatQuest|9 min|The bootstrap in nine minutes.
+@video v:YAlJCEDH2uY|The Central Limit Theorem, Clearly Explained|StatQuest|7 min|Why averages become normal, even from skewed data.
+@video v:Xz0x-8-cgaQ|Bootstrapping, Main Ideas|StatQuest|9 min|Resampling to measure uncertainty.
+@video v:A82brFpdr9g|Standard Deviation vs Standard Error, Clearly Explained|StatQuest||The difference that confuses everyone, and why SE shrinks with √n.
+@video v:XLCWeSVzHUU|Sampling from a Distribution, Clearly Explained|StatQuest||What a sample is and why each sample gives a different answer.
 
 ## Interview questions
 ?! What does the central limit theorem say and why does it matter for A/B testing?
@@ -178,9 +183,11 @@ For two conversion rates: z = (p₂ − p₁) / SE. A z of 2 means the observed 
 
 !> Welch's t-test (unequal variances) should be your default over Student's t-test. It's equally good when variances match and much safer when they don't.
 
-@video v:0oc49DyA3hU|Hypothesis Testing and the Null Hypothesis|StatQuest|14 min|The logic of H₀ without jargon.
-@video v:vemZtEM63GY|p-values: What they are and how to interpret them|StatQuest|11 min|Exactly what a p-value is, and what it isn't.
-@video s:StatQuest Statistical Power Clearly Explained|Statistical Power, Clearly Explained|StatQuest|8 min|Then watch "Power Analysis" from the same channel.
+@video v:0oc49DyA3hU|Hypothesis Testing and the Null Hypothesis, Clearly Explained|StatQuest||The logic of H₀ without jargon.
+@video v:vemZtEM63GY|p-values: What they are and how to interpret them|StatQuest|11 min|What a p-value is, and what it isn't.
+@video v:nnBJeb_I-q8|StatQuickie: Which t test to use|StatQuest|5 min|Choosing the right t-test.
+@video v:Rsc5znwR5FA|Statistical Power, Clearly Explained|StatQuest|8 min|Why 'not significant' doesn't mean 'no effect'.
+@video v:VX_M3tIyiYk|Power Analysis, Clearly Explained|StatQuest|17 min|How big a sample you need before you start.
 
 ## Interview questions
 ?! Explain a p-value to a product manager.
@@ -223,8 +230,9 @@ Corrections:
 ## Non-parametric tests
 Rank-based tests (Mann–Whitney, Wilcoxon, Kruskal–Wallis) replace values with ranks, so outliers and skew don't break them. They test whether one distribution tends to produce larger values, not specifically whether means differ. Use them for small, skewed or ordinal data (ratings from 1 to 5).
 
-@video v:TqOeMYtOc1w|Confidence Intervals, Clearly Explained|StatQuest|7 min|Built on the bootstrap you learned on Day 17.
-@video v:HDCOUXE3HMM|p-hacking: What it is and how to avoid it|StatQuest|13 min|Multiple testing and why it fools smart people.
+@video v:TqOeMYtOc1w|Confidence Intervals, Clearly Explained|StatQuest||Built on the bootstrap you learned on Day 17.
+@video v:HDCOUXE3HMM|p-hacking: What it is and how to avoid it|StatQuest|14 min|Multiple testing and why it fools smart people.
+@video v:K8LQSvtjcEo|False Discovery Rates (FDR), Clearly Explained|StatQuest||The Benjamini–Hochberg idea from today's lesson.
 
 ## Interview questions
 ?! Interpret a 95% CI of [1.2%, 3.8%] for a conversion lift.
@@ -274,8 +282,10 @@ You check them with residual plots: residuals vs fitted values should look like 
 
 !> For prediction you care about out-of-sample error. For explanation you care about unbiased coefficients and their uncertainty. Phase 2 is about the first; Phase 3 is about the second.
 
-@video v:nk2CQITm_eo|Linear Regression, Clearly Explained|StatQuest|27 min|Least squares, R² and the p-value for regression.
-@video v:xZ_z8KWkhXE|Pearson's Correlation, Clearly Explained|StatQuest|19 min|What r and r² really mean.
+@video v:xZ_z8KWkhXE|Pearson's Correlation, Clearly Explained|StatQuest||What r and r² really mean.
+@video v:nk2CQITm_eo|Linear Regression, Clearly Explained|StatQuest||Least squares, R² and the regression p-value.
+@video v:bMccdk8EdGo|R-squared, Clearly Explained|StatQuest||What R² measures and its limits.
+@video v:EkAQAi3a4js|Multiple Regression, Clearly Explained|StatQuest||Several predictors at once, and 'holding others constant'.
 
 ## Interview questions
 ?! Ice-cream sales correlate with drowning deaths. Explain.
