@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>150-day data science plan</title>
-<meta name="claude:search" content="A day-by-day 150-day plan to become a top-tier data scientist, from Python, SQL and statistics through machine learning, experimentation, deep learning, LLMs, MLOps and interview preparation. Each day lists what to learn, practise, build and post, with direct links to the videos, courses, books, docs and practice problems for that day, and a tick box to track progress. Looks like a control-room panel with a 150-square progress grid, phase sections and today's mission card. Also a study roadmap, learning tracker or bootcamp syllabus.">
+<meta name="claude:search" content="A day-by-day 150-day plan to become a top-tier data scientist, from Python, SQL and statistics through machine learning, experimentation, deep learning, LLMs, MLOps and interview preparation. Each day lists what to learn, practise, build and post, with direct links to the videos, courses, books, docs and practice problems for that day, a built-in Python and SQL code lab that runs in the browser, and a tick box to track progress. Looks like a control-room panel with a 150-square progress grid, phase sections and today's mission card. Also a study roadmap, learning tracker or bootcamp syllabus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -84,6 +84,26 @@ details summary::-webkit-details-marker{display:none}
 .set input{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .note{font-size:13px;color:var(--mute)}
 .full{grid-column:1/-1}
+section.lab{background:var(--panel)}
+.sub{max-width:70ch;margin:10px 0 18px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.seg{display:flex}.seg button{border-width:2px}.seg button+button{border-left:0}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{min-height:44px;font:inherit;font-size:16px;padding:0 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.go{background:var(--red);border-color:var(--red);color:#fff}
+.go:disabled{opacity:.6;cursor:wait}
+.ide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:900px){.ide{grid-template-columns:minmax(0,1fr)}}
+#code{width:100%;min-height:340px;resize:vertical;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);tab-size:4}
+.out{min-height:340px;max-height:560px;overflow:auto;border:1px solid var(--line);background:var(--bg);padding:14px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.out pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.out .err{color:var(--red)}
+.out img{max-width:100%;background:#fff;margin-top:10px;display:block}
+.out table{border-collapse:collapse;font-size:14px;margin-top:6px}
+.out th,.out td{border:1px solid var(--line);padding:4px 10px;text-align:left;white-space:nowrap}
+.out th{background:var(--panel)}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .lks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .lk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
 .lk:hover{border-color:var(--ink)}
@@ -115,6 +135,26 @@ details summary::-webkit-details-marker{display:none}
 </header>
 
 <nav><div class="in"><div class="scroll" id="links"></div><input id="q" type="search" placeholder="Search days, e.g. SHAP" aria-label="Search days"></div></nav>
+
+<section class="band lab" id="lab">
+ <div class="in">
+  <h2 style="font-size:clamp(30px,4.4vw,48px)">Code lab</h2>
+  <p class="sub">Real Python and SQL running inside this page: pandas, NumPy, SciPy, scikit-learn, statsmodels and matplotlib. Nothing to install, and it works on a phone. The first run takes 10–30 seconds to load Python; after that it's instant.</p>
+  <div class="bar2">
+   <div class="seg" role="tablist"><button type="button" id="mPy" class="on" role="tab" aria-selected="true">Python</button><button type="button" id="mSql" role="tab" aria-selected="false">SQL</button></div>
+   <label for="pre" class="vh">Example</label><select id="pre"></select>
+   <button type="button" id="run" class="go">Run</button>
+   <span class="note" id="lst">Ctrl + Enter also runs</span>
+  </div>
+  <div class="ide">
+   <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea>
+   <div class="out" id="out" aria-live="polite"><span class="note">Output appears here.</span></div>
+  </div>
+  <p class="note" id="tbls">SQL mode has practice tables: <b>employees</b> (id, name, dept, salary, manager_id, hire_date), <b>users</b> (user_id, signup_date, city), <b>orders</b> (order_id, user_id, order_date, amount, category). This is sample data, made up for practice.</p>
+  <div class="lab" style="margin-top:22px">Free web compilers for bigger work</div>
+  <div class="lks" id="webc"></div>
+ </div>
+</section>
 
 <main id="phases"></main>
 
@@ -417,7 +457,7 @@ const LK=[
 "Take-home examples~g:data science take home assignment examples;Kaggle datasets~https://www.kaggle.com/datasets",
 "Pramp~https://www.pramp.com/;ML system design case studies (Evidently)~https://www.evidentlyai.com/ml-system-design",
 "Uber engineering blog~https://www.uber.com/blog/engineering/;Airbnb tech blog~https://medium.com/airbnb-engineering;Netflix tech blog~https://netflixtechblog.com/;Swiggy Bytes~https://bytes.swiggy.com/;Eugene Yan~https://eugeneyan.com/",
-"pandas contributing guide~https://pandas.pydata.org/docs/development/contributing.html;scikit-learn contributing guide~https://scikit-learn.org/stable/developers/contributing.html;scikit-learn good first issues~https://github.com/scikit-learn/scikit-learn/issues?q=is%3Aopen+label%3A%22good+first+issue%22;Your first open-source PR~y:first open source contribution github pull request tutorial",
+"pandas contributing guide~https://pandas.pydata.org/docs/development/contributing.html;scikit-learn contributing guide~https://scikit-learn.org/stable/developers/contributing.html;scikit-learn: issues to contribute to~https://github.com/scikit-learn/scikit-learn/contribute;Your first open-source PR~y:first open source contribution github pull request tutorial",
 "interviewing.io~https://interviewing.io/;Pramp~https://www.pramp.com/",
 "Make a README~https://www.makeareadme.com/",
 "levels.fyi~https://www.levels.fyi/;AmbitionBox~https://www.ambitionbox.com/;Salary negotiation guide (Kalzumeus)~https://www.kalzumeus.com/2012/01/23/salary-negotiation/;Negotiating an offer~y:how to negotiate a job offer",
@@ -490,7 +530,7 @@ function tog(d){st.done[d]=!st.done[d];if(!st.done[d])delete st.done[d];save();r
 function filter(){const q=$("q").value.trim().toLowerCase();document.querySelectorAll(".day").forEach(el=>{const m=!q||el.dataset.s.includes(q)||("d"+el.id.slice(1))===q;el.classList.toggle("hide",!m);if(q&&m)el.querySelector("details").open=true})}
 function all(){renderTop();renderPhases()}
 
-$("links").innerHTML=P.map((p,i)=>`<a href="#p${i+1}">${i+1}. ${p.n}</a>`).join("")+`<a href="#d${curDay()}" id="jump">Today</a><a href="#system">Daily system</a>`;
+$("links").innerHTML=P.map((p,i)=>`<a href="#p${i+1}">${i+1}. ${p.n}</a>`).join("")+`<a href="#d${curDay()}" id="jump">Today</a><a href="#lab">Code lab</a><a href="#system">Daily system</a>`;
 $("sch").innerHTML=[["Learn",2,"Deep work: new concept, coded from scratch"],["Practice",1,"SQL / Python / interview problems"],["Build",1.25,"Current project"],["Post",.33,"Teach it publicly"]].map(r=>`<div><b>${r[0]} · ${r[1]<1?"20 min":r[1]+" h"}</b><i style="width:${r[1]/2*100}%">${r[2]}</i></div>`).join("");
 $("phases").addEventListener("click",e=>{const b=e.target.closest(".ck");if(b)tog(+b.dataset.d)});
 $("q").addEventListener("input",filter);
@@ -511,6 +551,265 @@ all();
   $("saveNote").textContent="Progress syncs to your account on every device.";
  },()=>{});
 }catch(e){}})();
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const WEB=[["Google Colab: Python with free GPU","https://colab.research.google.com/"],["Kaggle Notebooks: datasets and GPU","https://www.kaggle.com/code"],["JupyterLite: Jupyter in the browser","https://jupyter.org/try-jupyter/lab/"],["DuckDB shell in the browser","https://shell.duckdb.org/"],["DB Fiddle: PostgreSQL and MySQL","https://www.db-fiddle.com/"],["SQLite Online","https://sqliteonline.com/"],["Programiz Python compiler","https://www.programiz.com/python-programming/online-compiler/"],["Hugging Face Spaces: host demos","https://huggingface.co/spaces"]];
+$("webc").innerHTML=WEB.map(([l,u])=>`<a class="lk" href="${u}" target="_blank" rel="noopener"><b>Web</b>${l}</a>`).join("");
+const EX={py:[
+["pandas: groupby and pivot",`import pandas as pd
+import numpy as np
+rng = np.random.default_rng(7)
+df = pd.DataFrame({
+    "city": rng.choice(["Delhi", "Mumbai", "Bengaluru", "Pune"], 500),
+    "category": rng.choice(["food", "grocery", "pharmacy"], 500),
+    "amount": rng.gamma(2.0, 180, 500).round(2),
+})
+summary = (df.groupby("city")["amount"]
+             .agg(orders="count", revenue="sum", avg_order="mean")
+             .sort_values("revenue", ascending=False)
+             .round(1))
+print(summary, "\\n")
+print(df.pivot_table(index="city", columns="category", values="amount", aggfunc="mean").round(0))`],
+["NumPy: loops vs vectorised",`import numpy as np, time
+x = np.random.rand(1_000_000)
+t = time.perf_counter()
+mu, sd = x.mean(), x.std()
+z_loop = [(v - mu) / sd for v in x[:100_000]]
+loop = (time.perf_counter() - t) * 10
+t = time.perf_counter()
+z_vec = (x - x.mean()) / x.std()
+vec = time.perf_counter() - t
+print(f"Loop (estimated for 1M): {loop:.2f}s")
+print(f"Vectorised: {vec:.4f}s")
+print(f"Speed-up: {loop / vec:,.0f}x")`],
+["Stats: bootstrap confidence interval",`import numpy as np
+rng = np.random.default_rng(42)
+delivery_minutes = rng.gamma(4, 8, 300)
+boots = [np.median(rng.choice(delivery_minutes, len(delivery_minutes))) for _ in range(5000)]
+lo, hi = np.percentile(boots, [2.5, 97.5])
+print(f"Median delivery time: {np.median(delivery_minutes):.1f} min")
+print(f"95% bootstrap CI: {lo:.1f} to {hi:.1f} min")`],
+["Stats: A/B test (two proportions)",`from statsmodels.stats.proportion import proportions_ztest, proportion_confint
+conversions = [482, 541]      # control, variant
+visitors    = [10000, 10000]
+z, p = proportions_ztest(conversions, visitors)
+for name, c, n in zip(["Control", "Variant"], conversions, visitors):
+    lo, hi = proportion_confint(c, n)
+    print(f"{name}: {c/n:.2%}  (95% CI {lo:.2%} to {hi:.2%})")
+print(f"z = {z:.2f}, p-value = {p:.4f}")
+print("Significant at 5%" if p < 0.05 else "Not significant at 5%")`],
+["ML: train and evaluate a model",`from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import classification_report, roc_auc_score
+X, y = load_breast_cancer(return_X_y=True)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, stratify=y, random_state=0)
+models = {
+    "Logistic regression": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
+    "Random forest": RandomForestClassifier(n_estimators=300, random_state=0),
+}
+for name, m in models.items():
+    cv = cross_val_score(m, X_tr, y_tr, cv=5, scoring="roc_auc")
+    m.fit(X_tr, y_tr)
+    auc = roc_auc_score(y_te, m.predict_proba(X_te)[:, 1])
+    print(f"{name}: CV AUC {cv.mean():.3f} ± {cv.std():.3f} | test AUC {auc:.3f}")
+print()
+print(classification_report(y_te, models["Random forest"].predict(X_te)))`],
+["ML: gradient descent from scratch",`import numpy as np
+rng = np.random.default_rng(0)
+X = rng.uniform(0, 10, 200)
+y = 3.5 * X + 12 + rng.normal(0, 4, 200)
+w, b, lr = 0.0, 0.0, 0.01
+for step in range(2001):
+    pred = w * X + b
+    dw = -2 * np.mean(X * (y - pred))
+    db = -2 * np.mean(y - pred)
+    w, b = w - lr * dw, b - lr * db
+    if step % 400 == 0:
+        print(f"step {step:4d}  loss {np.mean((y - pred) ** 2):8.2f}  w {w:.3f}  b {b:.3f}")
+print(f"\\nTrue: w=3.5, b=12  |  Learned: w={w:.2f}, b={b:.2f}")`],
+["Chart: matplotlib",`import numpy as np
+import matplotlib.pyplot as plt
+rng = np.random.default_rng(1)
+months = np.arange(1, 13)
+revenue = 100 + months * 8 + rng.normal(0, 6, 12)
+fig, ax = plt.subplots(figsize=(7, 3.6))
+ax.plot(months, revenue, marker="o", color="#e8251a", lw=2)
+ax.set_title("Revenue grew 70% in 12 months", loc="left", fontsize=13, weight="bold")
+ax.set_xlabel("Month"); ax.set_ylabel("Revenue (₹ lakh)")
+ax.spines[["top", "right"]].set_visible(False)
+plt.tight_layout()`]
+],sql:[
+["Top earner in each department (window)",`SELECT dept, name, salary
+FROM (
+  SELECT *, RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rnk
+  FROM employees
+)
+WHERE rnk = 1
+ORDER BY salary DESC;`],
+["Employees earning more than their manager (self-join)",`SELECT e.name AS employee, e.salary, m.name AS manager, m.salary AS manager_salary
+FROM employees e
+JOIN employees m ON e.manager_id = m.id
+WHERE e.salary > m.salary;`],
+["Month-over-month revenue (LAG)",`WITH monthly AS (
+  SELECT strftime('%Y-%m', order_date) AS month, ROUND(SUM(amount), 0) AS revenue
+  FROM orders
+  GROUP BY 1
+)
+SELECT month, revenue,
+       LAG(revenue) OVER (ORDER BY month) AS prev,
+       ROUND(100.0 * (revenue - LAG(revenue) OVER (ORDER BY month))
+             / LAG(revenue) OVER (ORDER BY month), 1) AS growth_pct
+FROM monthly;`],
+["Cohort retention",`WITH first AS (
+  SELECT u.user_id, strftime('%Y-%m', u.signup_date) AS cohort
+  FROM users u
+),
+activity AS (
+  SELECT DISTINCT o.user_id, strftime('%Y-%m', o.order_date) AS month
+  FROM orders o
+)
+SELECT f.cohort,
+       COUNT(DISTINCT f.user_id) AS users,
+       COUNT(DISTINCT CASE WHEN a.month = f.cohort THEN a.user_id END) AS m0,
+       COUNT(DISTINCT CASE WHEN a.month = strftime('%Y-%m', date(f.cohort || '-01', '+1 month')) THEN a.user_id END) AS m1,
+       COUNT(DISTINCT CASE WHEN a.month = strftime('%Y-%m', date(f.cohort || '-01', '+2 month')) THEN a.user_id END) AS m2
+FROM first f
+LEFT JOIN activity a ON a.user_id = f.user_id
+GROUP BY f.cohort
+ORDER BY f.cohort;`],
+["Running total per user",`SELECT user_id, order_date, amount,
+       ROUND(SUM(amount) OVER (PARTITION BY user_id ORDER BY order_date
+                         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW), 2) AS running_total
+FROM orders
+WHERE user_id <= 3
+ORDER BY user_id, order_date;`],
+["Revenue by city and category",`SELECT u.city, o.category,
+       COUNT(*) AS orders,
+       ROUND(SUM(o.amount), 0) AS revenue,
+       ROUND(AVG(o.amount), 0) AS avg_order
+FROM orders o
+JOIN users u USING (user_id)
+GROUP BY 1, 2
+HAVING COUNT(*) >= 10
+ORDER BY revenue DESC;`]
+]};
+const SEED=`
+import sqlite3, random, datetime
+_con = sqlite3.connect(":memory:")
+_r = random.Random(16)
+_c = _con.cursor()
+_c.executescript("""
+CREATE TABLE employees(id INTEGER PRIMARY KEY, name TEXT, dept TEXT, salary INTEGER, manager_id INTEGER, hire_date TEXT);
+CREATE TABLE users(user_id INTEGER PRIMARY KEY, signup_date TEXT, city TEXT);
+CREATE TABLE orders(order_id INTEGER PRIMARY KEY, user_id INTEGER, order_date TEXT, amount REAL, category TEXT);
+""")
+_names = ["Aarav","Diya","Kabir","Meera","Rohan","Isha","Vihaan","Anaya","Arjun","Saanvi","Reyansh","Kiara","Advait","Myra","Dhruv","Tara","Ishaan","Zara","Arnav","Riya"]
+_depts = ["Data","Engineering","Marketing","Finance"]
+for i, n in enumerate(_names, 1):
+    d = _depts[(i - 1) % 4]
+    mgr = None if i <= 4 else ((i - 1) % 4) + 1
+    sal = (120000 if i <= 4 else 70000) + _r.randrange(0, 120000, 1000)
+    hd = datetime.date(2018, 1, 1) + datetime.timedelta(days=_r.randrange(0, 2400))
+    _c.execute("INSERT INTO employees VALUES (?,?,?,?,?,?)", (i, n, d, sal, mgr, hd.isoformat()))
+_c.execute("UPDATE employees SET salary = salary + 95000 WHERE id IN (7, 12, 18)")
+_cities = ["Delhi","Mumbai","Bengaluru","Pune","Hyderabad"]
+_cats = ["food","grocery","pharmacy","electronics"]
+_start = datetime.date(2026, 1, 1)
+oid = 1
+for u in range(1, 201):
+    sd = _start + datetime.timedelta(days=_r.randrange(0, 150))
+    _c.execute("INSERT INTO users VALUES (?,?,?)", (u, sd.isoformat(), _r.choice(_cities)))
+    d = sd
+    for _ in range(_r.randrange(1, 9)):
+        if d > datetime.date(2026, 7, 31): break
+        _c.execute("INSERT INTO orders VALUES (?,?,?,?,?)", (oid, u, d.isoformat(), round(_r.gammavariate(2, 220), 2), _r.choice(_cats)))
+        oid += 1
+        d = d + datetime.timedelta(days=_r.randrange(1, 40))
+_con.commit()
+def _run_sql(q):
+    import json
+    parts = [p for p in q.split(";") if p.strip()]
+    if not parts: return json.dumps({"cols": [], "rows": []})
+    for p in parts[:-1]: _con.execute(p)
+    cur = _con.execute(parts[-1])
+    _con.commit()
+    cols = [d[0] for d in cur.description] if cur.description else []
+    rows = cur.fetchmany(500) if cols else []
+    return json.dumps({"cols": cols, "rows": rows, "changed": _con.total_changes})
+`;
+const PLOT=`
+import sys
+_imgs = []
+if "matplotlib.pyplot" in sys.modules:
+    import io, base64
+    import matplotlib.pyplot as plt
+    for _n in plt.get_fignums():
+        _b = io.BytesIO()
+        plt.figure(_n).savefig(_b, format="png", dpi=110, bbox_inches="tight")
+        _imgs.append(base64.b64encode(_b.getvalue()).decode())
+    plt.close("all")
+"\\n".join(_imgs)
+`;
+let mode="py",py=null,loading=null,sqlReady=false;
+const KEY="ds150lab";let saved={py:null,sql:null,mode:"py"};
+try{saved=Object.assign(saved,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const code=$("code"),out=$("out"),st=$("lst"),runB=$("run"),pre=$("pre");
+function fillPre(){pre.innerHTML=`<option value="">Load an example…</option>`+EX[mode].map((e,i)=>`<option value="${i}">${e[0]}</option>`).join("")}
+function setMode(m){mode=m;saved.mode=m;$("mPy").classList.toggle("on",m==="py");$("mSql").classList.toggle("on",m==="sql");$("mPy").setAttribute("aria-selected",m==="py");$("mSql").setAttribute("aria-selected",m==="sql");$("tbls").style.display=m==="sql"?"":"none";fillPre();code.value=saved[m]??EX[m][0][1];persist()}
+function persist(){saved[mode]=code.value;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+function boot(){
+ if(py)return Promise.resolve(py);
+ if(loading)return loading;
+ st.textContent="Loading Python (about 10 MB, first time only)…";
+ loading=new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";s.onload=res;s.onerror=()=>rej(new Error("Could not load Python. Check your connection and try again."));document.head.appendChild(s)})
+ .then(()=>loadPyodide()).then(async p=>{py=p;st.textContent="Python ready.";await p.runPythonAsync("import os; os.environ['MPLBACKEND']='Agg'");return p}).catch(e=>{loading=null;throw e});
+ return loading;
+}
+function show(nodes){out.replaceChildren(...nodes)}
+function pre_(t,cls){const e=document.createElement("pre");e.textContent=t;if(cls)e.className=cls;return e}
+function table(cols,rows){const t=document.createElement("table");const h=t.createTHead().insertRow();cols.forEach(c=>{const th=document.createElement("th");th.textContent=c;h.appendChild(th)});const b=t.createTBody();rows.forEach(r=>{const tr=b.insertRow();r.forEach(v=>{tr.insertCell().textContent=v===null?"NULL":String(v)})});return t}
+async function run(){
+ persist();runB.disabled=true;const t0=performance.now();
+ try{
+  const p=await boot();
+  if(mode==="py"){
+   let buf="";p.setStdout({batched:s=>{buf+=s+"\n"}});p.setStderr({batched:s=>{buf+=s+"\n"}});
+   st.textContent="Loading the packages your code imports…";
+   await p.loadPackagesFromImports(code.value);
+   st.textContent="Running…";
+   let r;try{r=await p.runPythonAsync(code.value)}catch(e){show([pre_(buf),pre_(String(e.message||e).split("\n").filter(l=>!l.includes("/lib/python")||l.includes("Error")).slice(-12).join("\n"),"err")]);st.textContent="Error";return}
+   if(r!==undefined&&r!==null){buf+=String(r)+"\n";if(r.destroy)r.destroy()}
+   const nodes=[pre_(buf||"(no output — use print() to show results)")];
+   const imgs=await p.runPythonAsync(PLOT);
+   if(imgs)imgs.split("\n").forEach(b=>{const i=document.createElement("img");i.alt="Chart output";i.src="data:image/png;base64,"+b;nodes.push(i)});
+   show(nodes);
+  }else{
+   if(!sqlReady){st.textContent="Creating practice tables…";await p.loadPackage("sqlite3");await p.runPythonAsync(SEED);sqlReady=true}
+   st.textContent="Running…";
+   p.globals.set("_q",code.value);
+   let j;try{j=JSON.parse(await p.runPythonAsync("_run_sql(_q)"))}catch(e){show([pre_(String(e.message||e).split("\n").filter(l=>l.trim()).slice(-2).join("\n"),"err")]);st.textContent="Error";return}
+   show(j.cols.length?[pre_(j.rows.length+" row"+(j.rows.length===1?"":"s")+(j.rows.length===500?" (first 500 shown)":"")),table(j.cols,j.rows)]:[pre_("Done. Statement ran with no rows to show.")]);
+  }
+  st.textContent=`Finished in ${((performance.now()-t0)/1000).toFixed(1)} s`;
+ }catch(e){show([pre_(String(e.message||e),"err")]);st.textContent="Error"}
+ finally{runB.disabled=false}
+}
+$("mPy").onclick=()=>setMode("py");$("mSql").onclick=()=>setMode("sql");
+pre.onchange=()=>{if(pre.value!==""){code.value=EX[mode][+pre.value][1];persist();pre.value=""}};
+runB.onclick=run;
+code.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();run();return}
+ if(e.key==="Tab"&&!e.shiftKey){e.preventDefault();const s=code.selectionStart;code.setRangeText("    ",s,code.selectionEnd,"end")}
+});
+code.addEventListener("input",()=>{clearTimeout(code._t);code._t=setTimeout(persist,400)});
+setMode(saved.mode==="sql"?"sql":"py");
 }
 </script>
 </body>
