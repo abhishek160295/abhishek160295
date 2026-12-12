@@ -1,4 +1,8 @@
 === 22
+@key A vector is a row of numbers; a matrix is a block of rows.
+@key Dot product = SUMPRODUCT; it measures how similar two vectors are.
+@key Data × weights = one prediction per row. That's linear regression.
+@key Duplicate features break the maths (multicollinearity).
 ## In plain words: why linear algebra?
 Linear algebra is the maths of **tables of numbers**. Every dataset is a table, and every machine learning model, from regression to ChatGPT, is mostly multiplying tables of numbers together. You don't need to be a mathematician, but you do need three ideas: **vectors, dot products and matrix multiplication**.
 
@@ -51,6 +55,10 @@ If two features carry the same information (price in ₹ and price in $), XᵀX 
 > XᵀX loses rank, so it has no inverse and the coefficients aren't uniquely defined. Drop one feature or use Ridge regression.
 
 === 23
+@key PCA finds the few main directions your data varies along.
+@key Eigenvectors are directions a matrix only stretches.
+@key Always scale features before PCA.
+@key PCA ignores the target, so it may drop what predicts.
 ## In plain words: finding the main directions in data
 Imagine 64 columns describing each image, or 300 columns describing each customer. Many columns move together (they're correlated), so the data really lives in far fewer "directions". **PCA** finds those main directions and lets you describe each row with, say, 10 numbers instead of 64, while keeping most of the information. It's compression for tables.
 
@@ -93,6 +101,10 @@ Every matrix can be factored as X = U Σ Vᵀ (**singular value decomposition**)
 > The direction in the data with the largest variance: the eigenvector of the covariance matrix with the largest eigenvalue.
 
 === 24
+@key A derivative is the slope: how fast the output changes.
+@key Gradient descent: step against the slope, repeat until the error stops falling.
+@key Learning rate too big = loss explodes; too small = slow.
+@key The chain rule is how neural networks learn.
 ## In plain words: calculus is about change
 Machine learning models learn by **adjusting their settings a little at a time to reduce their error**. To know which way to adjust, they need to know how the error changes when a setting changes. That rate of change is the **derivative**, and it's all the calculus you need for most of data science.
 
@@ -147,6 +159,10 @@ For linear regression the loss surface is a single bowl (**convex**), so gradien
 > Lower the learning rate: the steps are overshooting the minimum and growing until the numbers overflow.
 
 === 25
+@key A chart makes one point; its title states that point.
+@key Pick the chart by the question: trend = line, compare = sorted bar.
+@key One highlight colour, everything else grey.
+@key Bar charts start at zero.
 ## In plain words: a chart is an argument
 You make a chart to make one point quickly. If the reader needs more than five seconds to get it, the chart has failed. The best analysts **write the finding as the title** ("UPI is used for over half of all rides") and design everything else to support that sentence.
 
@@ -195,6 +211,9 @@ A **Figure** is the whole image; **Axes** are the individual plots inside it. Pr
 > For line charts showing change over time, where the trend is the point. Never for bar charts, because bar length encodes the value.
 
 === 26
+@key Cleaning is most of the job; do it in code so it can be rerun.
+@key Never edit raw data; log what every step changes.
+@key Judge data quality on completeness, validity, accuracy, consistency, uniqueness and timeliness.
 ## In plain words: cleaning is most of the job
 Real data is messy: misspelt cities, duplicate rows, impossible values, missing entries, dates stored as text. Surveys of data scientists consistently report that preparing data takes the **majority** of project time. The difference between a junior and a senior isn't avoiding this work; it's doing it **reproducibly**, so it can be checked and rerun.
 
@@ -241,6 +260,9 @@ Data teams judge quality along six dimensions. Use them to structure your data-q
 > Counts of each problem found (missing, invalid, inconsistent, duplicate values), what was done about each, and rows before and after, organised by quality dimension.
 
 === 27
+@key Every finding: question → method → number → caveat.
+@key Exploring finds hypotheses; only a pre-planned test confirms them.
+@key Prefer medians and robust tests on skewed business data.
 ## In plain words: from numbers to answers
 Analysis isn't making lots of charts. It's answering specific questions with evidence that would convince a sceptical manager. Every finding follows one structure: **question → method → result with a number → caveat**.
 
@@ -273,6 +295,9 @@ Every finding has limits: the period covered, missing groups, possible confounde
 > Only as an exploratory hypothesis. It came from slicing many ways, so it may be chance. Test it on new data, or pre-register it, before treating it as real.
 
 === 29
+@key Lead with the answer: finding, money impact, action.
+@key Impact estimates need stated assumptions and a range.
+@key A README shows the result first; a live Streamlit app proves you can deliver.
 ## In plain words: if nobody acts, it didn't happen
 Your analysis creates value only when someone understands it and makes a decision. Busy managers read the first three lines, so put the answer **first**: what you found, why it matters in money, and what to do.
 

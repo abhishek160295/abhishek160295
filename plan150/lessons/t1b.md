@@ -1,4 +1,8 @@
 === 8
+@key groupby is the pivot table: split into groups, calculate, combine.
+@key agg gives one row per group; transform keeps every row (great for features).
+@key An average of averages is wrong unless groups are the same size.
+@key Simpson's paradox: a trend can reverse when groups are combined.
 ## Split-apply-combine
 Hadley Wickham named the pattern behind every groupby: **split** the data into groups by a key, **apply** a function to each group, **combine** the results. Once you see it, you see it everywhere: SQL `GROUP BY`, Excel pivot tables, Spark aggregations and MapReduce are all the same idea.
 
@@ -43,6 +47,10 @@ Many of the best features in real models are **"this row compared with its group
 > A new checkout converts better than the old one on both mobile and desktop, but worse overall, because most of its traffic came from mobile, which converts lower for both. The mix of segments, not the checkout, drives the aggregate. Always break results down by key segments.
 
 === 9
+@key merge is VLOOKUP done properly; a left merge keeps every row.
+@key Always check row counts after a join: duplicate keys multiply rows.
+@key An anti-join finds what's missing: customers who never ordered.
+@key Convert dates with pd.to_datetime and clean text before joining.
 ## The theory of joins
 A join combines two tables by matching **keys**. Before any join, answer two questions:
 1. **What's the grain of each table?** (What does one row represent: a user, an order, an order line?)
@@ -91,6 +99,10 @@ Dates are where analyses quietly break: time zones, mixed formats, and timestamp
 > An anti-join: left join customers to orders and keep rows where the order key is NULL. In SQL, `NOT EXISTS` is equivalent and safe with NULLs, unlike `NOT IN`.
 
 === 10
+@key SQL asks a database a question in words: SELECT what, FROM where, WHERE which rows.
+@key SQL runs in this order: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.
+@key WHERE filters rows; HAVING filters groups.
+@key COUNT(*) counts rows; COUNT(col) skips blanks.
 ## Why SQL is the most important skill on this list
 Most company data lives in relational databases and warehouses (Postgres, MySQL, BigQuery, Snowflake, Redshift). SQL is the one language every data role uses, and it's tested in nearly every data science interview, often in the first round. A data scientist who can't write SQL fluently depends on others for every number.
 
@@ -136,6 +148,10 @@ An index is a sorted lookup structure (usually a B-tree) on one or more columns,
 > All rows; rows where col isn't NULL; and the number of distinct non-NULL values of col.
 
 === 11
+@key INNER JOIN keeps matches; LEFT JOIN keeps every row from the left table.
+@key NULL isn't a value: use IS NULL, never = NULL.
+@key NOT IN breaks if the list contains NULL; use NOT EXISTS.
+@key A self-join compares a table with itself, like employees and their managers.
 ## Going deeper: join algorithms (what the database actually does)
 Knowing how joins execute helps you write fast queries and answer senior-level questions:
 - **Nested loop join**: for each row of one table, look up matches in the other. Fast when one side is small and the other has an index on the key.
@@ -176,6 +192,10 @@ A self-join treats one table as two: employees and their managers, consecutive e
 > Self-join employees `e` to employees `m` on `e.manager_id = m.id` and filter `e.salary > m.salary`.
 
 === 12
+@key Window functions calculate across rows without collapsing them.
+@key PARTITION BY = per group; ORDER BY inside OVER = running calculations.
+@key ROW_NUMBER, RANK and DENSE_RANK differ only in how they treat ties.
+@key CTEs (WITH) name each step so long queries stay readable.
 ## Why window functions exist
 GROUP BY collapses rows. Often you need the aggregate **and** the detail: each order alongside the user's total, each day's sales alongside the 7-day average, each employee's rank within their department. Window functions compute over a set of rows related to the current row **without collapsing them**.
 
@@ -229,6 +249,10 @@ Window functions are evaluated after WHERE, GROUP BY and HAVING, so you can't fi
 > No. It's evaluated after WHERE. Compute it in a subquery or CTE, then filter.
 
 === 13
+@key A cohort groups users by when they started; retention shows who stays.
+@key Funnels measure drop-off between ordered steps.
+@key Streaks: date minus ROW_NUMBER is constant within a run of days.
+@key Report medians and P90 for skewed metrics.
 ## The analytics queries interviews actually ask
 Product analytics interviews at consumer companies rotate through a small set of patterns: **retention cohorts, funnels, DAU/WAU/MAU, streaks (gaps and islands), top-N per group, period-over-period growth, and medians/percentiles**. Mastering these seven covers most SQL rounds.
 

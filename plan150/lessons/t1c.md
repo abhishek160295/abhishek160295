@@ -1,4 +1,8 @@
 === 15
+@key Describe data by centre, spread and shape.
+@key Mean far above median = right skew; report the median.
+@key Standard deviation measures typical distance from the mean; IQR is the robust version.
+@key Investigate outliers before deleting them: error, fraud or your best customer?
 ## Why descriptive statistics come first
 Before any model or test, you summarise. Three questions describe any numeric variable: **where is the centre, how spread out is it, and what shape is it?** Getting these wrong leads to the most common analytics mistake: reporting an average that describes nobody.
 
@@ -57,6 +61,10 @@ The z-score rule (|z| > 3) assumes normality and is itself distorted by the outl
 > Poisson, if orders arrive independently at a constant average rate. Check whether variance ≈ mean; if variance is much larger (overdispersion), use a negative binomial.
 
 === 16
+@key Probability is "what share of rows?"; conditional probability narrows the sheet first.
+@key Bayes flips P(B|A) into P(A|B) using the base rate.
+@key With rare events, most alarms are false alarms.
+@key Expected value is the long-run average outcome of a decision.
 ## Probability: the language of uncertainty
 Probability assigns numbers between 0 and 1 to events. Data science uses it everywhere: predicted churn probability, conversion rates, spam scores, the uncertainty around every estimate. Three rules do most of the work:
 
@@ -102,6 +110,10 @@ When the maths gets hard, simulate: generate many random scenarios and count. Wi
 > Sums of 10, 11 and 12 occur in 3 + 2 + 1 = 6 of 36 outcomes, so 1/6.
 
 === 17
+@key A sample's answer varies from sample to sample; the standard error measures how much.
+@key 4× the data halves the uncertainty (√n).
+@key The central limit theorem: averages are roughly normal even if data isn't.
+@key The bootstrap: resample your data to see how much a number could move.
 ## The core problem of statistics
 You almost never see the whole population: all customers, all future orders. You see a **sample**, and you compute a statistic (a mean, a conversion rate) that will differ from sample to sample. Inference is about quantifying that variation so you know how much to trust your number.
 
@@ -146,6 +158,10 @@ Efron's bootstrap (1979) estimates a sampling distribution **from the sample its
 > Only if the sample is representative. A tiny SE says nothing about selection or non-response bias. Check who responded versus the full user base.
 
 === 18
+@key A test asks: if nothing were going on, how surprising is this data?
+@key The p-value is NOT the probability the result is a fluke.
+@key Power is the chance of detecting a real effect; plan sample size for it.
+@key Default to Welch's t-test for means and the z-test for conversion rates.
 ## The logic of a hypothesis test
 A hypothesis test is **proof by contradiction with probabilities**. Assume nothing is going on (the **null hypothesis**, H₀: the new checkout has the same conversion as the old). Ask how surprising your data would be if that were true. If it's very surprising, reject H₀.
 
@@ -200,6 +216,10 @@ For two conversion rates: z = (p₂ − p₁) / SE. A z of 2 means the observed 
 > Larger samples, larger true effects, less noise (variance reduction such as CUPED, better metrics), and a higher α.
 
 === 19
+@key A confidence interval gives the size of the effect and the uncertainty around it.
+@key Significant isn't the same as important: always translate into money.
+@key Testing many things guarantees false positives; correct for it.
+@key Rank-based tests handle skewed and small data.
 ## Confidence intervals: the better answer
 A p-value answers "is there an effect?". A confidence interval answers the question the business actually asks: **"how big is it, and how sure are we?"**
 
@@ -242,6 +262,10 @@ Rank-based tests (Mann–Whitney, Wilcoxon, Kruskal–Wallis) replace values wit
 > Not on that basis. With 15 tests you'd expect about 0.75 false positives. Apply a correction (Holm or BH), check whether it was the pre-registered primary metric, and look for a plausible mechanism. Otherwise treat it as a hypothesis for a follow-up test.
 
 === 20
+@key Correlation measures linear association, not causation. Always plot.
+@key Regression coefficient = change in y per unit of x, holding the rest constant.
+@key R² always rises with more variables; judge models on new data.
+@key Check residual plots before trusting regression output.
 ## Correlation
 Pearson's r measures the strength of a **linear** relationship, from −1 to +1. It's the covariance scaled by both standard deviations, so it has no units.
 

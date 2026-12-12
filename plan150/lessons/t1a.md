@@ -1,4 +1,9 @@
 === 1
+@key Python runs your instructions top to bottom, like Excel formulas you can save and rerun.
+@key A variable is a name for a value, like a named cell. You only see it when you print() it.
+@key if is Excel's IF(); a for loop is dragging a formula down every row.
+@key Read errors from the bottom line up: the last line says what went wrong.
+@key Git saves snapshots of your project; GitHub stores them online for employers to see.
 ## Start here: you already know more than you think
 If you've used Excel, you've already done programming without calling it that. A cell formula like `=B2*C2` is an instruction to a computer. Dragging it down 1,000 rows is a loop. `=IF(B2>1000,"big","small")` is an if-statement. A named range is a variable. Python simply lets you write those instructions as text, so they can be saved, repeated, shared and scaled to millions of rows without the sheet freezing.
 
@@ -81,6 +86,10 @@ The flow: edit files → `git add` (choose what goes into the snapshot) → `git
 > Decimals are stored in binary and 0.1 can't be stored exactly, so the sum is 0.30000000000000004. Compare with a tolerance using `math.isclose`.
 
 === 2
+@key list = ordered column of values; tuple = locked list; set = unique values; dict = a VLOOKUP table.
+@key Looking something up in a set or dict is instant; in a list it checks every item.
+@key A comprehension builds a new list in one line, like a formula column.
+@key Counting with a dict solves a huge share of interview warm-ups.
 ## In plain words: containers for many values
 Real data is never one value; it's many. Python has four built-in containers, and choosing the right one is your first design decision as a programmer:
 
@@ -131,6 +140,10 @@ Dict keys must be things that can't change (text, numbers, tuples), because the 
 > A set uses hashing to jump straight to where x would be stored, in constant time. A list has to compare x with every item, so the time grows with the list's length.
 
 === 3
+@key A function is your own reusable formula: inputs in, one result out.
+@key assert is a check that stops the program when a number is wrong.
+@key Functions can be passed to other functions, as with sorted(key=...).
+@key Never use a list as a default argument; use None and create it inside.
 ## In plain words: a function is a reusable recipe
 A function packages steps under a name so you can reuse them. You give it inputs, it gives back an output. You've used dozens already in Excel: `SUM`, `ROUND`, `VLOOKUP`. In Python you can **write your own**: `def gst(amount): return amount * 0.18`. Now `gst(500)` works anywhere, like a custom Excel formula you invented.
 
@@ -181,6 +194,10 @@ A **pure** function depends only on its inputs and changes nothing outside itsel
 > The default list is created once and shared across calls, so values pile up between calls. Use `acc=None` and create a new list inside the function.
 
 === 4
+@key An object bundles data with actions; the dot (model.fit) calls an action.
+@key Every scikit-learn model follows fit, then predict.
+@key try/except is IFERROR, but catch only the error you expect.
+@key CSV has no types; Parquet keeps them and is far smaller and faster.
 ## In plain words: objects bundle data with actions
 An **object** is a thing that holds data and knows how to do things with it. You've used objects without knowing it: a pandas table "knows" how to sort itself (`df.sort_values(...)`), a machine learning model "knows" how to learn (`model.fit(...)`). A **class** is the blueprint; an object is one thing built from it.
 
@@ -226,6 +243,10 @@ A CSV has no types: everything is text until a program guesses. That's why a PIN
 > CSVs store everything as text, and the loader guessed it was a number, dropping the leading zero. Tell the loader the column is text (`dtype={"pin": str}`).
 
 === 5
+@key NumPy does maths on whole columns at once, 50–100× faster than loops.
+@key axis=0 gives one answer per column; axis=1 one per row.
+@key Filtering is a True/False mask: prices[prices > 500].
+@key Broadcasting lets a column of means subtract from a whole table in one line.
 ## In plain words: NumPy does maths on whole columns at once
 In Excel, to multiply a column by 1.18 you write the formula once and drag it down: the formula is applied to every cell. NumPy works the same way: `prices * 1.18` multiplies **every** value in the array at once. No loop needed. This is called **vectorisation**, and it's why Python can handle millions of rows that would freeze Excel.
 
@@ -280,6 +301,10 @@ Slicing an array (`a[10:20]`) gives a **view**: a window onto the same memory. C
 > Numbers sit together in one block of memory with one type, and the maths runs in compiled code instead of Python handling one value at a time.
 
 === 6
+@key pandas is Excel inside Python: a DataFrame is a sheet, a Series is a column.
+@key loc picks by name; iloc picks by position.
+@key Run the 10-minute checklist on every new dataset before any analysis.
+@key Ask why values are missing before filling them; add a "was missing" flag.
 ## In plain words: pandas is Excel inside Python
 pandas gives Python **tables**, called DataFrames, with named columns and rows, just like a sheet. Everything you do in Excel (filter, sort, add a calculated column, remove duplicates, pivot) has a pandas command. The difference is that pandas handles millions of rows, and every step is written down, so you can rerun the whole analysis on new data in a second.
 
