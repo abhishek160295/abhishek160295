@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>150-day data science plan</title>
-<meta name="claude:search" content="A self-contained 150-day course to become a top-tier data scientist, from Python, SQL and statistics through machine learning, experimentation, deep learning, LLMs, MLOps and interview preparation. Every day opens a full written lesson inside the page with runnable Python and SQL examples, auto-checked coding exercises, quizzes, built-in practice datasets, weekly reviews, phase exams and a Claude tutor for hints and mock interviews, plus a code lab that runs in the browser and a tick box to track progress. Looks like a control-room panel with a 150-square progress grid, phase sections and today's mission card. Also a study roadmap, learning tracker or bootcamp syllabus.">
+<meta name="claude:search" content="A self-contained 150-day course that takes a learner from basic Excel to top-tier data scientist: Python, SQL, statistics, machine learning, experimentation, deep learning, LLMs, MLOps and interview preparation. Every day opens a full lesson with beginner-first theory and Excel comparisons, worked code, curated video cards, interview questions with model answers, quizzes, a read-aloud mode and a Claude tutor, while one in-page code lab runs and checks every example and exercise. Looks like a control-room panel with a 150-square progress grid. Also a study roadmap, learning tracker or bootcamp syllabus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -101,6 +101,19 @@ a.btn.go,button.go{background:var(--red);border-color:var(--red);color:#fff}
 .lesson h3{font-size:20px;margin:24px 0 6px}
 .lesson p,.lesson li{font-size:17px}
 .lesson code{background:var(--panel);padding:1px 5px;font-size:.92em}
+.vid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px;align-items:center;margin:22px 0;padding:14px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:inherit}
+.vid:hover .pl{background:var(--red)}.vid .sc{aspect-ratio:16/9;background:#111;display:grid;place-items:center;position:relative}.vid .pl{width:58px;height:58px;border-radius:50%;background:#000;border:2px solid #fff;display:grid;place-items:center}.vid .pl::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.vid .du{position:absolute;right:8px;bottom:8px;background:#000;color:#fff;font-size:13px;padding:1px 6px}.vid .vt{font:600 19px/1.25 "Inter Tight",Inter,sans-serif;margin:2px 0}.vid .vc{font-size:14px;color:var(--mute)}.vid .vw{margin:6px 0 0;font-size:15px}.vid .vo{font-size:13px;color:var(--red);font-weight:600;margin-top:6px}
+@media(max-width:600px){.vid{grid-template-columns:1fr}}
+.fx{font:17px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);padding:12px 16px;margin:16px 0;overflow-x:auto;text-align:center}
+.iq{border:1px solid var(--line);margin:10px 0;background:var(--card)}.iq summary{cursor:pointer;padding:12px 14px;font-weight:600;min-height:44px}.iq div{padding:0 14px 12px}
+.thy{border-bottom:2px solid var(--ink);margin-bottom:28px;padding-bottom:8px}.thy>.k{margin-top:0}
+.listen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}.listen select{font:inherit;font-size:16px;min-height:44px}
+.reading{background:color-mix(in srgb,var(--red) 14%,transparent);outline:2px solid var(--red);outline-offset:4px}
+body.notts .listen{display:none}
+pre.code{margin:0;padding:12px 14px;overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;background:var(--card);white-space:pre}
+.cxb{display:flex;gap:6px;flex-wrap:wrap}.cxb button{min-height:36px;padding:4px 10px;font-size:14px}
+.ltask{border:2px solid var(--red);background:var(--card);padding:14px 16px;margin:0 0 16px}.ltask p{margin:6px 0 10px;font-size:17px}#lres{margin-top:10px}
 .call{border-left:4px solid var(--red);background:var(--panel);padding:12px 16px;margin:18px 0;font-size:17px}
 .lt{border-collapse:collapse;margin:12px 0}.lt th,.lt td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}.lt th{background:var(--panel)}
 pre.static{background:var(--panel);padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
@@ -193,7 +206,8 @@ select{min-height:44px;font:inherit;font-size:16px;padding:0 10px;border:1px sol
 <section class="band lab" id="lab">
  <div class="in">
   <h2 style="font-size:clamp(30px,4.4vw,48px)">Code lab</h2>
-  <p class="sub">A free scratchpad. Every lesson also has its own runnable examples and auto-checked exercises. Real Python and SQL running inside this page, with built-in practice datasets (type <code>import dsdata; help(dsdata)</code>): pandas, NumPy, SciPy, scikit-learn, statsmodels and matplotlib. Nothing to install, and it works on a phone. The first run takes 10–30 seconds to load Python; after that it's instant.</p>
+  <p class="sub">The one place where code runs. Every example and exercise in the lessons has an "Open in Code lab" button that brings it here; exercises are checked here too. Real Python and SQL running inside this page, with built-in practice datasets (type <code>import dsdata; help(dsdata)</code>): pandas, NumPy, SciPy, scikit-learn, statsmodels and matplotlib. Nothing to install, and it works on a phone. The first run takes 10–30 seconds to load Python; after that it's instant.</p>
+  <div class="ltask" id="ltask" hidden></div>
   <div class="bar2">
    <div class="seg" role="tablist"><button type="button" id="mPy" class="on" role="tab" aria-selected="true">Python</button><button type="button" id="mSql" role="tab" aria-selected="false">SQL</button></div>
    <label for="pre" class="vh">Example</label><select id="pre"></select>
@@ -692,12 +706,29 @@ function showSql(el,r){if(r.err){el.replaceChildren(pre(r.err,"err"));return}el.
 const norm=r=>r.rows.map(x=>JSON.stringify(x.map(v=>typeof v==="number"?Math.round(v*100)/100:v)));
 function sameRes(a,b,ordered){if(a.err||b.err)return false;if(a.cols.length!==b.cols.length||a.rows.length!==b.rows.length)return false;let x=norm(a),y=norm(b);if(!ordered){x=x.sort();y=y.sort()}return x.every((v,i)=>v===y[i])}
 
+
+/* ---------------- Listen (Claude voice) ---------------- */
+let tts=null,rd=[];
+(async()=>{try{if(window.claude&&window.claude.use)tts=await window.claude.use("tts")}catch(e){}document.body.classList.toggle("notts",!tts);
+ if(tts){tts.onState(({state})=>{const on=state==="speaking"||state==="paused";const a=$("lsn"),z=$("lpz"),t=$("lst");if(!a)return;a.hidden=on;z.hidden=t.hidden=!on;z.textContent=state==="paused"?"Resume":"Pause";if(state==="idle"){rd.forEach(e=>e.classList.remove("reading"));$("lsm").textContent=""}});
+  tts.onLine(({id})=>{rd.forEach(e=>e.classList.remove("reading"));const el=rd[+id];if(el){el.classList.add("reading");el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}})}})();
+function speakable(){const out=[];$("lbody").querySelectorAll("h2,h3,p,li,.call,.fx,.vid .vt").forEach(e=>{if(e.closest(".exb,.qzb,.cx,.iq,.solb"))return;if(e.tagName==="P"&&e.closest(".vid"))return;const t=e.innerText.replace(/\s+/g," ").trim();if(t.length>1)out.push([e,t])});return out}
+async function listen(){if(!tts)return;const L=speakable();rd=L.map(x=>x[0]);if(!L.length)return;
+ const lines=[];L.forEach(([e,t],i)=>{for(let k=0;k<t.length;k+=1900)lines.push({text:t.slice(k,k+1900),id:String(i),rate:+$("lrt").value})});
+ $("lsm").textContent=`Reading ${L.length} parts. Code, exercises and quizzes are skipped.`;
+ try{await tts.speak(lines,{rate:+$("lrt").value})}catch(e){if(e&&e.code==="not_granted")document.body.classList.add("notts");else if(e&&e.code==="rate_limited")$("lsm").textContent="Voice is busy. Try again in a minute."}}
+document.addEventListener("click",e=>{const id=e.target.id;if(!tts)return;
+ if(id==="lsn")listen();else if(id==="lpz"){e.target.textContent==="Pause"?tts.pause():tts.resume()}else if(id==="lst")tts.stop()});
+document.addEventListener("change",e=>{if(e.target.id==="lrt"&&tts)try{tts.setRate(+e.target.value)}catch(_){}});
+window.addEventListener("hashchange",()=>{if(tts)try{tts.stop()}catch(_){}});
 /* ---------------- Lesson files ---------------- */
 const cache={};
 function loadPhase(i){
  if(!cache[i])cache[i]=fetch(`lessons/p${i+1}.md`).then(r=>r.ok?r.text():"").then(parseFile).catch(()=>({}));
  return cache[i];
 }
+const tcache={};
+function loadTheory(i){if(!tcache[i])tcache[i]=fetch(`lessons/t${i+1}.md`).then(r=>r.ok?r.text():"").then(parseFile).catch(()=>({}));return tcache[i]}
 function parseFile(t){const out={};t.split(/^=== /m).slice(1).forEach(ch=>{const nl=ch.indexOf("\n");const d=parseInt(ch.slice(0,nl));out[d]=parse(ch.slice(nl+1))});return out}
 function inl(s){return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")}
 function parse(src){
@@ -716,6 +747,9 @@ function parse(src){
   if(/^#{2,3} /.test(l)){flush();close();ex=null;B.push({t:l.startsWith("###")?"h3":"h2",x:l.replace(/^#+ /,"")});i++;continue}
   if(l.startsWith("!> ")){flush();close();const c=[l.slice(3)];i++;while(i<L.length&&L[i].startsWith("!> ")){c.push(L[i].slice(3));i++}B.push({t:"note",x:c.join(" ")});continue}
   if(l.startsWith("?? ")){flush();close();ex={t:"ex",q:l.slice(3),lang:"",starter:"",check:"",solution:""};B.push(ex);i++;while(i<L.length&&L[i].trim()&&!L[i].startsWith("```")){ex.q+=" "+L[i];i++}continue}
+  if(l.startsWith("@video ")){flush();close();ex=null;const [id,ti,by,mn,why]=l.slice(7).split("|").map(z=>(z||"").trim());B.push({t:"vid",id,ti,by,mn,why});i++;continue}
+  if(l.startsWith("$$ ")){flush();close();const c=[l.slice(3)];i++;while(i<L.length&&L[i].startsWith("$$ ")){c.push(L[i].slice(3));i++}B.push({t:"fx",x:c.join("\n")});continue}
+  if(l.startsWith("?! ")){flush();close();ex=null;const iq={t:"iq",q:l.slice(3),a:[]};i++;while(i<L.length&&L[i].startsWith("> ")){iq.a.push(L[i].slice(2));i++}B.push(iq);continue}
   if(l.startsWith("Q: ")){flush();close();ex=null;qz={t:"qz",q:l.slice(3),o:[],a:-1,why:""};i++;continue}
   if(qz&&/^- \[[ x]\] /.test(l)){if(l[3]==="x")qz.a=qz.o.length;qz.o.push(l.slice(6));i++;continue}
   if(qz&&l.startsWith("> ")){qz.why+=(qz.why?" ":"")+l.slice(2);i++;continue}
@@ -730,7 +764,8 @@ function parse(src){
 
 /* ---------------- Lesson view ---------------- */
 const LV=$("lv"),PLAN=[...document.querySelectorAll("header,nav,main,#lab,#system")];
-let cur=null,lns=null,chat=[];
+let cur=null,lns=null,chat=[],pendingLab=null;
+function toLab(x){pendingLab=x;location.hash="#lab"}
 const rowsOf=c=>Math.min(28,Math.max(3,c.split("\n").length+1));
 const ed=(cls,code,lang)=>`<textarea class="ed ${cls}" spellcheck="false" autocapitalize="off" autocomplete="off" rows="${rowsOf(code)}" data-lang="${lang}" aria-label="${lang} code">${esc(code)}</textarea>`;
 const LANG={python:"Python",sql:"SQL",prompt:"Prompt to Claude",text:"Text"};
@@ -740,13 +775,18 @@ function renderBlocks(B,d){
   if(b.t==="h2")return `<h2>${inl(b.x)}</h2>`;
   if(b.t==="h3")return `<h3>${inl(b.x)}</h3>`;
   if(b.t==="p")return `<p>${inl(b.x)}</p>`;
+  if(b.t==="vid"){const [k,v]=b.id.split(/:(.*)/s);const u=k==="v"?`https://www.youtube.com/watch?v=${encodeURIComponent(v)}`:k==="pl"?`https://www.youtube.com/playlist?list=${encodeURIComponent(v)}`:`https://www.youtube.com/results?search_query=${encodeURIComponent(v)}`;
+   return `<a class="vid" href="${u}" target="_blank" rel="noopener"><div class="sc"><span class="pl" aria-hidden="true"></span>${b.mn?`<span class="du">${esc(b.mn)}</span>`:""}</div><div><div class="lab">Watch</div><div class="vt">${inl(b.ti)}</div><div class="vc">${inl(b.by)}</div>${b.why?`<p class="vw">${inl(b.why)}</p>`:""}<div class="vo">${k==="s"?"Opens the search on YouTube (top result) ↗":k==="pl"?"Opens the playlist on YouTube ↗":"Opens on YouTube ↗"}</div></div></a>`}
+  if(b.t==="fx")return `<div class="fx">${esc(b.x).replace(/\n/g,"<br>")}</div>`;
+  if(b.t==="iq")return `<details class="iq"><summary>${inl(b.q)}</summary><div>${b.a.map(x=>`<p>${inl(x)}</p>`).join("")}</div></details>`;
+  if(b.t==="thy")return `<section class="thy"><div class="k">Theory</div>${renderBlocks(b.B,d)}</section>`;
   if(b.t==="note")return `<aside class="call">${inl(b.x)}</aside>`;
   if(b.t==="ul"||b.t==="ol")return `<${b.t}>${b.it.map(x=>`<li>${inl(x)}</li>`).join("")}</${b.t}>`;
   if(b.t==="tbl")return `<div class="scroll"><table class="lt"><thead><tr>${b.rows[0].map(c=>`<th>${inl(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   if(b.t==="code"){if(b.lang==="text")return `<pre class="static">${esc(b.code)}</pre>`;
-   return `<div class="cx" data-lang="${b.lang}"><div class="cxh"><span>${LANG[b.lang]||b.lang}</span><button type="button" class="run">${b.lang==="prompt"?"Ask Claude":"Run"}</button></div>${ed("",b.code,b.lang)}<div class="o"></div></div>`}
+   return `<div class="cx" data-lang="${b.lang}"><div class="cxh"><span>${LANG[b.lang]||b.lang}</span><span class="cxb"><button type="button" class="cpy">Copy</button>${b.lang==="prompt"?'<button type="button" class="askc ai">Ask the tutor</button>':'<button type="button" class="tolab">Open in Code lab</button>'}</span></div><pre class="code">${esc(b.code)}</pre></div>`}
   if(b.t==="ex"){const k=`${d}:e${e++}`,ok=PL.get().ex[k];
-   return `<div class="exb${ok?" pass":""}" data-k="${k}" data-i="${e-1}"><div class="cxh"><span>Exercise ${e}${ok?' · <b class="okb">Passed</b>':""}</span></div><p>${inl(b.q)}</p>${ed("",b.starter||"",b.lang||"python")}<div class="ops"><button type="button" class="go chk">Check my answer</button><button type="button" class="hint ai">Hint from Claude</button><button type="button" class="sol">Show solution</button></div><div class="o"></div><div class="solb" hidden><div class="lab">Solution</div><pre>${esc(b.solution)}</pre></div></div>`}
+   return `<div class="exb${ok?" pass":""}" data-k="${k}" data-i="${e-1}"><div class="cxh"><span>Exercise ${e}${ok?' · <b class="okb">Passed</b>':""}</span></div><p>${inl(b.q)}</p><div class="lab">Starter code · ${LANG[b.lang||"python"]}</div><pre class="code">${esc(b.starter||"")}</pre><div class="ops"><button type="button" class="go tolab">Solve and check in Code lab</button><button type="button" class="sol">Show solution</button></div><div class="solb" hidden><div class="lab">Solution</div><pre>${esc(b.solution)}</pre></div></div>`}
   if(b.t==="qz"){const k=`${d}:q${q++}`,st=PL.get().qz[k];
    return `<div class="qzb" data-k="${k}" data-a="${b.a}"><p class="qq">${inl(b.q)}</p><div class="qo">${b.o.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${inl(o)}</button>`).join("")}</div><p class="why" hidden>${inl(b.why)}</p>${st?'<p class="mute">You got this right before.</p>':""}</div>`}
   return "";
@@ -773,16 +813,18 @@ async function openLesson(d){
  LV.innerHTML=`<div class="lvh band"><div class="in"><div class="lvn"><a class="btn" href="#plan">← Plan</a><span class="sp"></span>${d>1?`<a class="btn" href="#day-${d-1}" aria-label="Previous day">← Day ${d-1}</a>`:""}${d<150?`<a class="btn" href="#day-${d+1}" aria-label="Next day">Day ${d+1} →</a>`:""}</div>
  <div class="k">Day ${d} of 150 · ${PL.fmt(PL.dateOf(d))} · Phase ${x.ph+1}: ${ph.n}</div><h1 class="lt1">${x.t}</h1>
  <div class="b4 lb4"><div><div class="lab">Learn · 2 h</div><p>${x.l}</p></div><div><div class="lab">Practice · 1 h</div><p>${x.p}</p></div><div><div class="lab">Build · 1–1.5 h</div><p>${x.b}</p></div><div><div class="lab">Post · 20 min</div><p>${x.x}</p></div></div>
+ <div class="listen"><button type="button" id="lsn" class="go">▶ Listen to this lesson</button><button type="button" id="lpz" hidden>Pause</button><button type="button" id="lst" hidden>Stop</button><label for="lrt" class="vh">Speed</label><select id="lrt"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select><span class="mute" id="lsm"></span></div>
  <div class="prog" id="lprog"></div></div></div>
  <article class="band"><div class="in lesson" id="lbody"><p class="mute">Loading the lesson…</p></div></article>
  <section class="band tutor"><div class="in"><h2>Ask your tutor</h2><p class="mute">Claude knows today's lesson. Ask anything, paste an error, or use a quick start. <span class="noai-t">The tutor needs this page open on claude.ai while signed in.</span></p>
- <div class="ops"><button type="button" class="tq" data-q="Explain today's main idea again in simpler words, with an everyday Indian example.">Explain it simpler</button><button type="button" class="tq" data-q="Quiz me on today's lesson: ask me one question at a time and wait for my answer.">Quiz me</button><button type="button" class="tq" data-q="Act as a senior data science interviewer. Interview me on today's topic: one question at a time, then score my answer out of 10 and say how to improve it.">Mock interview</button><button type="button" class="tq" data-q="How is today's topic used in a real job at an Indian tech company? Give two concrete examples.">Real-world use</button></div>
+ <div class="ops"><button type="button" class="tq" data-q="Explain today's main idea again in simpler words, with an everyday Indian example.">Explain it simpler</button><button type="button" class="tq" data-q="Explain today's topic using Excel: what would I do in Excel, and how does that map to today's code?">Explain it with Excel</button><button type="button" class="tq" data-q="Quiz me on today's lesson: ask me one question at a time and wait for my answer.">Quiz me</button><button type="button" class="tq" data-q="Act as a senior data science interviewer. Interview me on today's topic: one question at a time, then score my answer out of 10 and say how to improve it.">Mock interview</button><button type="button" class="tq" data-q="How is today's topic used in a real job at an Indian tech company? Give two concrete examples.">Real-world use</button></div>
  <div class="chat" id="chat" aria-live="polite"></div>
  <form id="tf" class="tf"><label for="tin" class="vh">Your question</label><textarea id="tin" rows="3" placeholder="Type your question or paste your code and error…"></textarea><div class="ops"><button class="go" type="submit">Send</button><button type="button" id="tnew">New chat</button></div></form></div></section>
  <section class="band"><div class="in"><div class="tb"><button type="button" id="ldone" class="${PL.get().done[d]?"on":""}">${PL.get().done[d]?"Day done ✓":"Mark this day done"}</button>${d<150?`<a class="btn go" href="#day-${d+1}">Next: Day ${d+1} →</a>`:""}</div>
  <details class="xtra"><summary>Optional extra resources (not needed: everything is in this lesson)</summary><div class="lks">${PL.links(x.k)}</div></details></div></section>`;
- const B=x.rv?await weekly(d):(await loadPhase(x.ph))[d];
+ const [B0,T]=x.rv?[await weekly(d),null]:await Promise.all([loadPhase(x.ph).then(f=>f[d]),loadTheory(x.ph).then(f=>f[d])]);
  if(cur!==x)return;
+ const B=T&&T.length?[{t:"thy",B:T},...(B0||[])]:B0;
  lns=null;
  $("lbody").innerHTML=B&&B.length?renderBlocks(B,d):`<p>This lesson is being written and will appear here soon. Meanwhile, use the summary above and the tutor below.</p>`;
  prog();
@@ -803,40 +845,38 @@ async function runBlock(box){
  }catch(e){o.replaceChildren(pre(String(e.message||e),"err"))}
  b.disabled=false;
 }
-async function check(el){
- const def=await exDef(el),code=el.querySelector("textarea").value,o=el.querySelector(".o"),b=el.querySelector(".chk");
- b.disabled=true;o.replaceChildren(pre("Checking…","mute"));
+async function checkCore(def,code,o){let ok=false;
+ o.replaceChildren(pre("Checking… (the first check loads Python, 10–30 s)","mute"));
  try{
   if(def.lang==="sql"){
    const [u,s]=[await runSql(code),await runSql(def.solution)];
-   const ok=sameRes(u,s,/order\s+by/i.test(def.solution));
+   ok=sameRes(u,s,/order\s+by/i.test(def.solution));
    const n=[];if(ok)n.push(pre("Correct! Your query returns exactly the expected result.","good"));else n.push(pre(u.err?"Your query has an error:":"Not quite. Your result differs from the expected one (number of columns, rows or values). Your output:","err"));
    if(!ok&&u.err)n.push(pre(u.err,"err"));else if(!u.err)n.push(table(u.cols,u.rows.slice(0,50)));
-   o.replaceChildren(...n);if(ok)pass(el);
+   o.replaceChildren(...n);
   }else{
    const r=await runPy(code,null,def.check||"");
    const n=[];if(r.text)n.push(pre(r.text));
    r.imgs.forEach(bb=>{const i=document.createElement("img");i.alt="Chart output";i.src="data:image/png;base64,"+bb;n.push(i)});
    if(r.err)n.push(pre("Your code raised an error:\n"+r.err,"err"));
    else if(r.aerr){const m=r.aerr.split("\n").pop().replace(/^AssertionError:?\s*/,"");n.push(pre("Not yet. "+(m||"Your result doesn't match what's expected. Re-read the task."),"err"))}
-   else{n.push(pre("Correct! All checks passed.","good"));pass(el)}
+   else{n.push(pre("Correct! All checks passed.","good"));ok=true}
    o.replaceChildren(...n);
   }
  }catch(e){o.replaceChildren(pre(String(e.message||e),"err"))}
- b.disabled=false;
+ return ok;
 }
 function pass(el){mark("ex",el.dataset.k);el.classList.add("pass");const h=el.querySelector(".cxh span");if(!h.querySelector(".okb"))h.insertAdjacentHTML("beforeend",' · <b class="okb">Passed</b>')}
-async function hint(el){
- const def=await exDef(el),code=el.querySelector("textarea").value,o=el.querySelector(".o"),last=o.textContent.slice(0,1500);
+async function hintCore(def,code,o,d,t){const last=o.textContent.slice(0,1500);
  const e=pre("Thinking…","ans");o.replaceChildren(e);
- try{await ask(`You are a data science tutor. The learner is on Day ${cur.d} (${cur.t}) and is stuck on this exercise.\n\nExercise: ${def.q}\n\nTheir current code:\n${code}\n\nLatest output or error:\n${last}\n\nReference solution (do NOT reveal it or paste code from it):\n${def.solution}\n\nGive ONE short hint (2-4 sentences) that moves them forward. Point at the specific mistake if there is one. Plain text only, no markdown.`,t=>{e.textContent=t})}
+ try{await ask(`You are a data science tutor. The learner is on Day ${d} (${t}) and is stuck on this exercise.\n\nExercise: ${def.q}\n\nTheir current code:\n${code}\n\nLatest output or error:\n${last}\n\nReference solution (do NOT reveal it or paste code from it):\n${def.solution}\n\nThe learner started with only basic Excel, so use plain words and, where useful, an Excel comparison. Give ONE short hint (2-4 sentences) that moves them forward. Point at the specific mistake if there is one. Plain text only, no markdown.`,t=>{e.textContent=t})}
  catch(er){e.textContent=String(er.message||er);e.className="err"}
 }
 function lessonText(){return($("lbody")?.innerText||"").slice(0,5000)}
 async function tutor(msg){
  if(!msg.trim())return;
  const c=$("chat");
- if(!chat.length)chat.push({role:"user",content:`You are an expert, warm data science tutor inside a 150-day study plan for an Indian learner who wants to become a top 1% data scientist. Today is Day ${cur.d}: ${cur.t}. Here is the start of today's lesson for context:\n---\n${lessonText()}\n---\nRules: answer clearly and concretely; use short examples; prefer Indian contexts (rupees, Indian cities and apps). Write plain text without markdown symbols like ** or #. Put any code on its own lines. If they ask for a quiz or interview, ask one question at a time and wait.\n\nLearner: ${msg}`});
+ if(!chat.length)chat.push({role:"user",content:`You are an expert, warm data science tutor inside a 150-day study plan for an Indian learner who wants to become a top 1% data scientist. They started this plan knowing only basic Excel and no coding, so never assume prior programming or maths: define every term the first time, and when it helps, explain the idea through its Excel equivalent (cells, formulas, filters, VLOOKUP, pivot tables) before going deeper. Today is Day ${cur.d}: ${cur.t}. Here is the start of today's lesson for context:\n---\n${lessonText()}\n---\nRules: answer clearly and concretely; use short examples; prefer Indian contexts (rupees, Indian cities and apps). Write plain text without markdown symbols like ** or #. Put any code on its own lines. If they ask for a quiz or interview, ask one question at a time and wait.\n\nLearner: ${msg}`});
  else chat.push({role:"user",content:msg});
  const me=document.createElement("div");me.className="msg me";me.textContent=msg;c.appendChild(me);
  const a=document.createElement("div");a.className="msg ai";a.textContent="Thinking…";c.appendChild(a);
@@ -845,9 +885,11 @@ async function tutor(msg){
 }
 LV.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t)return;
- if(t.classList.contains("run"))runBlock(t.closest(".cx"));
- else if(t.classList.contains("chk"))check(t.closest(".exb"));
- else if(t.classList.contains("hint"))hint(t.closest(".exb"));
+ if(t.classList.contains("cpy")){const c=t.closest(".cx").querySelector("pre").textContent;navigator.clipboard.writeText(c).then(()=>{t.textContent="Copied";setTimeout(()=>t.textContent="Copy",1500)}).catch(()=>{t.textContent="Select and copy"})}
+ else if(t.classList.contains("askc")){tutor(t.closest(".cx").querySelector("pre").textContent);$("chat").scrollIntoView({block:"start"})}
+ else if(t.classList.contains("tolab")){const x=t.closest(".cx,.exb");
+  if(x.classList.contains("cx"))toLab({lang:x.dataset.lang,code:x.querySelector("pre").textContent,d:cur.d,t:cur.t});
+  else exDef(x).then(def=>toLab({lang:def.lang||"python",code:def.starter||"",d:cur.d,t:cur.t,ex:{def,k:x.dataset.k,n:+x.dataset.i+1}}))}
  else if(t.classList.contains("sol")){const s=t.closest(".exb").querySelector(".solb");s.hidden=!s.hidden;t.textContent=s.hidden?"Show solution":"Hide solution"}
  else if(t.classList.contains("opt")){const q=t.closest(".qzb");if(q.dataset.done)return;q.dataset.done=1;const ok=+t.dataset.j===+q.dataset.a;t.classList.add(ok?"right":"wrong");q.querySelectorAll(".opt")[+q.dataset.a].classList.add("right");q.querySelector(".why").hidden=false;if(ok)mark("qz",q.dataset.k)}
  else if(t.classList.contains("tq"))tutor(t.dataset.q);
@@ -865,6 +907,7 @@ function route(){
  if(m){openLesson(Math.min(150,Math.max(1,+m[1])));return}
  if(!LV.hidden){LV.hidden=true;LV.innerHTML="";cur=null;PLAN.forEach(e=>e.hidden=false);PL.refresh();
   const t=location.hash&&location.hash!=="#plan"&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0)}
+ if(location.hash==="#lab"&&pendingLab){applyLab(pendingLab);pendingLab=null;$("lab").scrollIntoView()}
 }
 window.addEventListener("hashchange",route);route();
 PL.onSync=()=>{if(cur)prog()};
@@ -955,6 +998,17 @@ code.addEventListener("keydown",e=>{
 });
 code.addEventListener("input",()=>{clearTimeout(code._t);code._t=setTimeout(persist,400)});
 setMode(saved.mode==="sql"?"sql":"py");
+let task=null;
+function applyLab(x){task=x;setMode(x.lang==="sql"?"sql":"py");code.value=x.code;persist();out.replaceChildren(pre(x.ex?"Write your answer, press Run to test it, then Check answer.":"Press Run to see the output. Change anything and run again.","mute"));
+ const b=$("ltask");b.hidden=false;
+ b.innerHTML=x.ex?`<div class="lab">Day ${x.d} · ${esc(x.t)} · Exercise ${x.ex.n}</div><p>${inl(x.ex.def.q)}</p><div class="ops"><button type="button" class="go" id="lchk">Check answer</button><button type="button" class="ai" id="lhint">Hint from Claude</button><button type="button" id="lreset">Reset starter</button><a class="btn" href="#day-${x.d}">← Back to Day ${x.d}</a><button type="button" id="lclose">Close task</button></div><div id="lres"></div>`
+ :`<div class="lab">Example from Day ${x.d} · ${esc(x.t)}</div><div class="ops"><a class="btn" href="#day-${x.d}">← Back to Day ${x.d}</a><button type="button" id="lclose">Close</button></div>`;
+ if(PL.get().ex[x.ex?.k])$("lres").replaceChildren(pre("You've already passed this one. Try it again for practice.","good"))}
+$("ltask").addEventListener("click",async e=>{const id=e.target.id;if(!task)return;
+ if(id==="lchk"){persist();e.target.disabled=true;const ok=await checkCore(task.ex.def,code.value,$("lres"));e.target.disabled=false;if(ok)mark("ex",task.ex.k)}
+ else if(id==="lhint"){$("lres").textContent=out.textContent.slice(0,1500);hintCore(task.ex.def,code.value,$("lres"),task.d,task.t)}
+ else if(id==="lreset"){code.value=task.ex.def.starter||"";persist()}
+ else if(id==="lclose"){task=null;$("ltask").hidden=true}});
 }
 </script>
 </body>
