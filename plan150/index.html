@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>150-day data science plan</title>
-<meta name="claude:search" content="A day-by-day 150-day plan to become a top-tier data scientist, from Python, SQL and statistics through machine learning, experimentation, deep learning, LLMs, MLOps and interview preparation. Each day lists what to learn, practise, build and post, with direct links to the videos, courses, books, docs and practice problems for that day, a built-in Python and SQL code lab that runs in the browser, and a tick box to track progress. Looks like a control-room panel with a 150-square progress grid, phase sections and today's mission card. Also a study roadmap, learning tracker or bootcamp syllabus.">
+<meta name="claude:search" content="A self-contained 150-day course to become a top-tier data scientist, from Python, SQL and statistics through machine learning, experimentation, deep learning, LLMs, MLOps and interview preparation. Every day opens a full written lesson inside the page with runnable Python and SQL examples, auto-checked coding exercises, quizzes, built-in practice datasets, weekly reviews, phase exams and a Claude tutor for hints and mock interviews, plus a code lab that runs in the browser and a tick box to track progress. Looks like a control-room panel with a 150-square progress grid, phase sections and today's mission card. Also a study roadmap, learning tracker or bootcamp syllabus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -84,6 +84,60 @@ details summary::-webkit-details-marker{display:none}
 .set input{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .note{font-size:13px;color:var(--mute)}
 .full{grid-column:1/-1}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid currentColor;color:inherit;text-decoration:none;font-weight:600}
+a.btn.go,button.go{background:var(--red);border-color:var(--red);color:#fff}
+.tb{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.xtra{margin-top:16px}.xtra summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.lvh{background:var(--panel)}
+.lvn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}.lvn .sp{flex:1}
+.k{color:var(--red);font-weight:600}
+.lt1{font-size:clamp(32px,5vw,52px);margin:6px 0 4px}
+.lb4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px;margin-top:16px}
+@media(max-width:900px){.lb4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.lb4{grid-template-columns:minmax(0,1fr)}}
+.lb4 p{margin:0}
+.prog{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px}.prog b{font-family:"Inter Tight",sans-serif;font-size:20px}
+.lesson{max-width:860px}
+.lesson h2{font-size:clamp(24px,3vw,32px);margin:36px 0 10px}
+.lesson h3{font-size:20px;margin:24px 0 6px}
+.lesson p,.lesson li{font-size:17px}
+.lesson code{background:var(--panel);padding:1px 5px;font-size:.92em}
+.call{border-left:4px solid var(--red);background:var(--panel);padding:12px 16px;margin:18px 0;font-size:17px}
+.lt{border-collapse:collapse;margin:12px 0}.lt th,.lt td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}.lt th{background:var(--panel)}
+pre.static{background:var(--panel);padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.cx,.exb{border:1px solid var(--line);margin:18px 0;background:var(--card)}
+.exb{border-width:2px;border-color:var(--ink);padding:0 14px 14px}.exb.pass{border-color:#1f8a4c}
+.exb .cxh{margin:0 -14px 10px}
+.cxh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 6px 6px 14px;background:var(--panel);font-weight:600;font-size:14px}
+.cxh button{min-height:40px}
+.okb{color:#1f8a4c}
+textarea.ed{display:block;width:100%;border:0;border-top:1px solid var(--line);background:var(--card);color:var(--ink);font:14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:12px 14px;resize:vertical;tab-size:4}
+.exb textarea.ed{border:1px solid var(--line)}
+.cx .o:not(:empty),.exb .o:not(:empty){border-top:1px solid var(--line);padding:10px 14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:520px;overflow:auto}
+.exb .o:not(:empty){border:1px solid var(--line);margin-top:10px}
+.o pre,.chat pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.o img{max-width:100%;background:#fff;display:block;margin-top:8px}
+.o table{border-collapse:collapse;font-size:13.5px;margin-top:6px}.o th,.o td{border:1px solid var(--line);padding:3px 9px;text-align:left;white-space:nowrap}.o th{background:var(--panel)}
+.err{color:var(--red)}.good{color:#1f8a4c;font-weight:600}.mute{color:var(--mute)}
+.ans{white-space:pre-wrap;font-family:Inter,sans-serif;font-size:16px}
+.solb pre{background:var(--panel);padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:4px 0 0}
+.qzb{border-top:1px solid var(--line);padding:14px 0}
+.qq{font-weight:600}
+.qo{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);font-weight:500;padding:8px 14px;min-height:44px;background:var(--card)}
+.opt.right{border:2px solid #1f8a4c;background:color-mix(in srgb,#1f8a4c 12%,var(--card))}
+.opt.wrong{border:2px solid var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.why{background:var(--panel);padding:10px 14px;margin-top:10px}
+.tutor{background:var(--ink);color:var(--bg)}
+.tutor .mute{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.tutor h2{font-size:clamp(26px,3.4vw,36px)}
+.tutor button{color:var(--bg)}
+.chat{display:grid;gap:10px;margin:16px 0}
+.msg{padding:12px 16px;white-space:pre-wrap;max-width:860px;line-height:1.55}
+.msg.me{background:color-mix(in srgb,var(--bg) 15%,transparent);justify-self:end}
+.msg.ai{background:var(--bg);color:var(--ink)}
+.tf textarea{width:100%;max-width:860px;font:16px/1.5 Inter,sans-serif;padding:10px 12px;border:0;background:var(--bg);color:var(--ink)}
+body.noai .ai{display:none}.noai-t{display:none}body.noai .noai-t{display:inline}
+
 section.lab{background:var(--panel)}
 .sub{max-width:70ch;margin:10px 0 18px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -139,24 +193,23 @@ select{min-height:44px;font:inherit;font-size:16px;padding:0 10px;border:1px sol
 <section class="band lab" id="lab">
  <div class="in">
   <h2 style="font-size:clamp(30px,4.4vw,48px)">Code lab</h2>
-  <p class="sub">Real Python and SQL running inside this page: pandas, NumPy, SciPy, scikit-learn, statsmodels and matplotlib. Nothing to install, and it works on a phone. The first run takes 10–30 seconds to load Python; after that it's instant.</p>
+  <p class="sub">A free scratchpad. Every lesson also has its own runnable examples and auto-checked exercises. Real Python and SQL running inside this page, with built-in practice datasets (type <code>import dsdata; help(dsdata)</code>): pandas, NumPy, SciPy, scikit-learn, statsmodels and matplotlib. Nothing to install, and it works on a phone. The first run takes 10–30 seconds to load Python; after that it's instant.</p>
   <div class="bar2">
    <div class="seg" role="tablist"><button type="button" id="mPy" class="on" role="tab" aria-selected="true">Python</button><button type="button" id="mSql" role="tab" aria-selected="false">SQL</button></div>
    <label for="pre" class="vh">Example</label><select id="pre"></select>
    <button type="button" id="run" class="go">Run</button>
-   <span class="note" id="lst">Ctrl + Enter also runs</span>
+   <span class="note" id="lst">Ctrl + Enter also runs</span> <span class="note pyst"></span>
   </div>
   <div class="ide">
    <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea>
    <div class="out" id="out" aria-live="polite"><span class="note">Output appears here.</span></div>
   </div>
   <p class="note" id="tbls">SQL mode has practice tables: <b>employees</b> (id, name, dept, salary, manager_id, hire_date), <b>users</b> (user_id, signup_date, city), <b>orders</b> (order_id, user_id, order_date, amount, category). This is sample data, made up for practice.</p>
-  <div class="lab" style="margin-top:22px">Free web compilers for bigger work</div>
-  <div class="lks" id="webc"></div>
  </div>
 </section>
 
 <main id="phases"></main>
+<div id="lv" hidden></div>
 
 <section class="band rules" id="system">
  <div class="in">
@@ -481,8 +534,8 @@ for(let d=1;d<=150;d++){
 if(ci!==C.length)console.warn("content mismatch",ci,C.length);
 
 const KEY="ds150v1";
-let st={start:"2026-12-12",done:{}};
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.done)st=s;}catch(e){}
+let st={start:"2026-12-12",done:{},ex:{},qz:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.done)st=Object.assign(st,s);}catch(e){}
 const $=id=>document.getElementById(id);
 const pd=s=>{const [y,m,dd]=s.split("-").map(Number);return new Date(y,m-1,dd)};
 const dateOf=d=>{const x=pd(st.start);x.setDate(x.getDate()+d-1);return x};
@@ -495,7 +548,7 @@ function save(){
  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
  if(!ref||!ready)return;
  if(busy){again=true;return}
- busy=true;ref.set({start:st.start,done:st.done}).catch(()=>{}).finally(()=>{busy=false;if(again){again=false;save()}});
+ busy=true;ref.set({start:st.start,done:st.done,ex:st.ex,qz:st.qz}).catch(()=>{}).finally(()=>{busy=false;if(again){again=false;save()}});
 }
 
 function streak(){let n=0,d=curDay();if(!st.done[d])d--;while(d>=1&&st.done[d]){n++;d--}return n}
@@ -507,7 +560,7 @@ function renderTop(){
  $("sStreak").textContent=streak();$("sEnd").textContent=fmt(dateOf(150));
  $("grid").innerHTML=P.map((p,i)=>`<div class="row"><span>${i+1}. ${p.n}</span><div class="cells">${DAYS.filter(x=>x.ph===i).map(x=>`<a href="#d${x.d}" title="Day ${x.d}: ${x.t}" class="${st.done[x.d]?"d":""}${x.rv?" r":""}${x.d===c&&!st.done[x.d]?" t":""}" aria-label="Day ${x.d}"></a>`).join("")}</div></div>`).join("");
  const x=DAYS[c-1];
- $("today").innerHTML=`<div class="h"><div><div class="k">${t<1?"First up":"Today"} · Day ${x.d} · ${fmt(dateOf(x.d))} · ${P[x.ph].n}</div><h2>${x.t}</h2></div><button type="button" id="tBtn" class="${st.done[x.d]?"on":""}">${st.done[x.d]?"Done ✓":"Mark done"}</button></div><div class="b4">${blk("Learn · 2 h",x.l)}${blk("Practice · 1 h",x.p)}${blk("Build · 1–1.5 h",x.b)}${blk("Post · 20 min",x.x)}</div><div class="lab" style="margin-top:16px">Links and videos for today</div><div class="lks">${links(x.k)}</div>`;
+ $("today").innerHTML=`<div class="h"><div><div class="k">${t<1?"First up":"Today"} · Day ${x.d} · ${fmt(dateOf(x.d))} · ${P[x.ph].n}</div><h2>${x.t}</h2></div><div class="tb"><a class="btn go" href="#day-${x.d}">${x.rv?"Open weekly review":"Start today's lesson"}</a><button type="button" id="tBtn" class="${st.done[x.d]?"on":""}">${st.done[x.d]?"Done ✓":"Mark done"}</button></div></div><div class="b4">${blk("Learn · 2 h",x.l)}${blk("Practice · 1 h",x.p)}${blk("Build · 1–1.5 h",x.b)}${blk("Post · 20 min",x.x)}</div><details class="xtra"><summary>Optional extra resources</summary><div class="lks">${links(x.k)}</div></details>`;
  $("tBtn").onclick=()=>tog(x.d);
 }
 const blk=(h,v)=>`<div><div class="lab">${h}</div><p>${v}</p></div>`;
@@ -518,7 +571,7 @@ function renderPhases(){
   const ds=DAYS.filter(x=>x.ph===i),dn=ds.filter(x=>st.done[x.d]).length;
   return `<section class="band ph" id="p${i+1}"><div class="in"><h2>Phase ${i+1}: ${p.n}</h2><div class="note">Days ${p.s}–${p.e} · ${fmt(dateOf(p.s))} to ${fmt(dateOf(p.e))} · ${dn} of ${ds.length} done</div><div class="bar"><i style="width:${dn/ds.length*100}%"></i></div>
   <div class="meta"><div><div class="lab">Goal</div><p>${p.goal}</p></div><div><div class="lab">Resources</div><p>${p.res}</p></div><div><div class="lab">Ship by day ${p.e}</div><p>${p.ship}</p></div></div>
-  ${ds.map(x=>`<div class="day${x.rv?" rv":""}${x.d===c?" cur":""}" id="d${x.d}" data-s="${(x.t+" "+x.l+" "+x.p+" "+x.b).toLowerCase().replace(/"/g,"")}"><button type="button" class="ck${st.done[x.d]?" on":""}" data-d="${x.d}" aria-label="Mark day ${x.d} done" aria-pressed="${!!st.done[x.d]}">${st.done[x.d]?"✓":""}</button><details${x.d===c?" open":""}><summary><span class="dn">D${x.d}</span><span class="tt">${x.t}${x.cp?'<span class="tag">Checkpoint</span>':""}${x.d===c?'<span class="tag">Today</span>':""}</span><span class="dt">${fmt(dateOf(x.d))}</span></summary><div class="body">${blk("Learn · 2 h",x.l)}${blk("Practice · 1 h",x.p)}${blk("Build · 1–1.5 h",x.b)}${blk("Post · 20 min",x.x)}<div class="full"><div class="lab">Links and videos</div><div class="lks">${links(x.k)}</div></div></div></details></div>`).join("")}
+  ${ds.map(x=>`<div class="day${x.rv?" rv":""}${x.d===c?" cur":""}" id="d${x.d}" data-s="${(x.t+" "+x.l+" "+x.p+" "+x.b).toLowerCase().replace(/"/g,"")}"><button type="button" class="ck${st.done[x.d]?" on":""}" data-d="${x.d}" aria-label="Mark day ${x.d} done" aria-pressed="${!!st.done[x.d]}">${st.done[x.d]?"✓":""}</button><details${x.d===c?" open":""}><summary><span class="dn">D${x.d}</span><span class="tt">${x.t}${x.cp?'<span class="tag">Checkpoint</span>':""}${x.d===c?'<span class="tag">Today</span>':""}</span><span class="dt">${fmt(dateOf(x.d))}</span></summary><div class="body">${blk("Learn · 2 h",x.l)}${blk("Practice · 1 h",x.p)}${blk("Build · 1–1.5 h",x.b)}${blk("Post · 20 min",x.x)}<div class="full"><a class="btn go" href="#day-${x.d}">Open the full lesson</a></div></div></details></div>`).join("")}
   </div></section>`}).join("");
  filter();
 }
@@ -540,13 +593,14 @@ let armed=false;
 $("reset").addEventListener("click",e=>{if(!armed){armed=true;e.target.textContent="Tap again to clear";setTimeout(()=>{armed=false;e.target.textContent="Clear all ticks"},3000);return}armed=false;e.target.textContent="Clear all ticks";st.done={};save();all()});
 all();
 
+window.DSPLAN={get:()=>st,save,DAYS,P,tog,links,fmt,dateOf,curDay,refresh:()=>{renderTop();renderPhases()},onSync:null};
 (async()=>{try{
  if(!window.claude||!window.claude.use)return;
  const u=await window.claude.use("user");db=await window.claude.use("db");
  if(!u||!db)return;const id=await u.id();if(!id)return;
  ref=db.doc("data/users/"+id+"/state");
  ref.onSnapshot(s=>{
-  if(s.exists){const v=s.data();st={start:v.start||st.start,done:{...(v.done||{})}};try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}$("start").value=st.start;all();ready=true}
+  if(s.exists){const v=s.data();st={start:v.start||st.start,done:{...(v.done||{})},ex:{...(v.ex||{})},qz:{...(v.qz||{})}};try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}$("start").value=st.start;all();ready=true;if(window.DSPLAN.onSync)window.DSPLAN.onSync()}
   else if(!s.metadata||!s.metadata.fromCache){ready=true;save()}
   $("saveNote").textContent="Progress syncs to your account on every device.";
  },()=>{});
@@ -556,95 +610,300 @@ all();
 <script>
 {
 const $=id=>document.getElementById(id);
-const WEB=[["Google Colab: Python with free GPU","https://colab.research.google.com/"],["Kaggle Notebooks: datasets and GPU","https://www.kaggle.com/code"],["JupyterLite: Jupyter in the browser","https://jupyter.org/try-jupyter/lab/"],["DuckDB shell in the browser","https://shell.duckdb.org/"],["DB Fiddle: PostgreSQL and MySQL","https://www.db-fiddle.com/"],["SQLite Online","https://sqliteonline.com/"],["Programiz Python compiler","https://www.programiz.com/python-programming/online-compiler/"],["Hugging Face Spaces: host demos","https://huggingface.co/spaces"]];
-$("webc").innerHTML=WEB.map(([l,u])=>`<a class="lk" href="${u}" target="_blank" rel="noopener"><b>Web</b>${l}</a>`).join("");
-const EX={py:[
-["pandas: groupby and pivot",`import pandas as pd
-import numpy as np
-rng = np.random.default_rng(7)
-df = pd.DataFrame({
-    "city": rng.choice(["Delhi", "Mumbai", "Bengaluru", "Pune"], 500),
-    "category": rng.choice(["food", "grocery", "pharmacy"], 500),
-    "amount": rng.gamma(2.0, 180, 500).round(2),
-})
-summary = (df.groupby("city")["amount"]
-             .agg(orders="count", revenue="sum", avg_order="mean")
-             .sort_values("revenue", ascending=False)
-             .round(1))
-print(summary, "\\n")
-print(df.pivot_table(index="city", columns="category", values="amount", aggfunc="mean").round(0))`],
-["NumPy: loops vs vectorised",`import numpy as np, time
-x = np.random.rand(1_000_000)
-t = time.perf_counter()
-mu, sd = x.mean(), x.std()
-z_loop = [(v - mu) / sd for v in x[:100_000]]
-loop = (time.perf_counter() - t) * 10
-t = time.perf_counter()
-z_vec = (x - x.mean()) / x.std()
-vec = time.perf_counter() - t
-print(f"Loop (estimated for 1M): {loop:.2f}s")
-print(f"Vectorised: {vec:.4f}s")
-print(f"Speed-up: {loop / vec:,.0f}x")`],
-["Stats: bootstrap confidence interval",`import numpy as np
-rng = np.random.default_rng(42)
-delivery_minutes = rng.gamma(4, 8, 300)
-boots = [np.median(rng.choice(delivery_minutes, len(delivery_minutes))) for _ in range(5000)]
-lo, hi = np.percentile(boots, [2.5, 97.5])
-print(f"Median delivery time: {np.median(delivery_minutes):.1f} min")
-print(f"95% bootstrap CI: {lo:.1f} to {hi:.1f} min")`],
-["Stats: A/B test (two proportions)",`from statsmodels.stats.proportion import proportions_ztest, proportion_confint
-conversions = [482, 541]      # control, variant
-visitors    = [10000, 10000]
-z, p = proportions_ztest(conversions, visitors)
-for name, c, n in zip(["Control", "Variant"], conversions, visitors):
-    lo, hi = proportion_confint(c, n)
-    print(f"{name}: {c/n:.2%}  (95% CI {lo:.2%} to {hi:.2%})")
-print(f"z = {z:.2f}, p-value = {p:.4f}")
-print("Significant at 5%" if p < 0.05 else "Not significant at 5%")`],
-["ML: train and evaluate a model",`from sklearn.datasets import load_breast_cancer
-from sklearn.model_selection import train_test_split, cross_val_score
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import classification_report, roc_auc_score
-X, y = load_breast_cancer(return_X_y=True)
-X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, stratify=y, random_state=0)
-models = {
-    "Logistic regression": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
-    "Random forest": RandomForestClassifier(n_estimators=300, random_state=0),
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const PL=window.DSPLAN;
+
+/* ---------------- Python runtime (Pyodide) ---------------- */
+let py=null,booting=null,sample=null,chain=Promise.resolve();
+const status=t=>{document.querySelectorAll(".pyst").forEach(e=>e.textContent=t)};
+(async()=>{try{if(window.claude&&window.claude.use)sample=await window.claude.use("sample")}catch(e){}document.body.classList.toggle("noai",!sample)})();
+async function ask(input,onText){
+ if(!sample)throw new Error("Claude isn't available in this view. Open the page on claude.ai while signed in.");
+ const r=await sample(input,{cache:false,onText:onText?(e=>onText(e.text)):undefined});
+ return r.text;
 }
-for name, m in models.items():
-    cv = cross_val_score(m, X_tr, y_tr, cv=5, scoring="roc_auc")
-    m.fit(X_tr, y_tr)
-    auc = roc_auc_score(y_te, m.predict_proba(X_te)[:, 1])
-    print(f"{name}: CV AUC {cv.mean():.3f} ± {cv.std():.3f} | test AUC {auc:.3f}")
-print()
-print(classification_report(y_te, models["Random forest"].predict(X_te)))`],
-["ML: gradient descent from scratch",`import numpy as np
-rng = np.random.default_rng(0)
-X = rng.uniform(0, 10, 200)
-y = 3.5 * X + 12 + rng.normal(0, 4, 200)
-w, b, lr = 0.0, 0.0, 0.01
-for step in range(2001):
-    pred = w * X + b
-    dw = -2 * np.mean(X * (y - pred))
-    db = -2 * np.mean(y - pred)
-    w, b = w - lr * dw, b - lr * db
-    if step % 400 == 0:
-        print(f"step {step:4d}  loss {np.mean((y - pred) ** 2):8.2f}  w {w:.3f}  b {b:.3f}")
-print(f"\\nTrue: w=3.5, b=12  |  Learned: w={w:.2f}, b={b:.2f}")`],
-["Chart: matplotlib",`import numpy as np
+function boot(){
+ if(py)return Promise.resolve(py);
+ if(booting)return booting;
+ status("Loading Python (about 10 MB, first time only)…");
+ booting=new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";s.onload=res;s.onerror=()=>rej(new Error("Could not load Python. Check your internet connection and press Run again."));document.head.appendChild(s)})
+ .then(()=>loadPyodide()).then(async p=>{
+  status("Setting up practice data…");
+  await p.loadPackage("sqlite3");
+  const src=await (await fetch("dsdata.py")).text();
+  p.FS.writeFile("/home/pyodide/dsdata.py",src);
+  p.registerJsModule("claude_llm",{ask:(prompt)=>ask(String(prompt))});
+  await p.runPythonAsync("import os, sys\nos.environ['MPLBACKEND']='Agg'\nsys.path.insert(0,'/home/pyodide')\nimport dsdata");
+  py=p;status("Python ready");return p;
+ }).catch(e=>{booting=null;status("");throw e});
+ return booting;
+}
+const PLOT=`
+import sys
+_imgs=[]
+if "matplotlib.pyplot" in sys.modules:
+    import io, base64
+    import matplotlib.pyplot as plt
+    for _n in plt.get_fignums():
+        _b=io.BytesIO(); plt.figure(_n).savefig(_b,format="png",dpi=110,bbox_inches="tight"); _imgs.append(base64.b64encode(_b.getvalue()).decode())
+    plt.close("all")
+"\\n".join(_imgs)`;
+function cleanErr(e){
+ const t=String(e&&e.message||e);const i=t.indexOf('File "<exec>"');
+ let s=i>=0?t.slice(i):t.split("\n").filter(l=>l.trim()).slice(-3).join("\n");
+ return s.replace(/File "<exec>", /g,"").trim();
+}
+async function prep(p,code){
+ const need=[];
+ if(/dsdata/.test(code))need.push("numpy","pandas");
+ if(/\bcomp\b/.test(code))need.push("scikit-learn");
+ if(need.length)await p.loadPackage(need);
+ await p.loadPackagesFromImports(code);
+}
+/* run python; ns: PyProxy dict or null for fresh. returns {text,imgs,err} */
+function runPy(code,ns,after){
+ const job=chain.then(async()=>{
+  const p=await boot();let buf="";
+  p.setStdout({batched:s=>{buf+=s+"\n"}});p.setStderr({batched:s=>{buf+=s+"\n"}});
+  status("Loading packages…");await prep(p,code+"\n"+(after||""));status("Running…");
+  const g=ns||p.globals.get("dict")();
+  let err=null,r;
+  try{r=await p.runPythonAsync(code,{globals:g});if(r!==undefined&&r!==null){buf+=String(r)+"\n";if(r.destroy)r.destroy()}}catch(e){err=cleanErr(e)}
+  let aerr=null;
+  if(!err&&after){try{await p.runPythonAsync(after,{globals:g})}catch(e){aerr=cleanErr(e)}}
+  let imgs=[];try{const s=await p.runPythonAsync(PLOT);if(s)imgs=s.split("\n")}catch(e){}
+  if(!ns)g.destroy();status("Python ready");
+  return {text:buf,imgs,err,aerr};
+ });
+ chain=job.catch(()=>{});return job;
+}
+function runSql(q){
+ const job=chain.then(async()=>{
+  const p=await boot();p.globals.set("_q",q);
+  try{return JSON.parse(await p.runPythonAsync("import dsdata\ndsdata._run_sql(_q)"))}
+  catch(e){return {err:cleanErr(e).split("\n").slice(-1)[0]}}
+ });
+ chain=job.catch(()=>{});return job;
+}
+const pre=(t,c)=>{const e=document.createElement("pre");e.textContent=t;if(c)e.className=c;return e};
+function table(cols,rows){const w=document.createElement("div");w.className="scroll";const t=document.createElement("table");w.appendChild(t);const h=t.createTHead().insertRow();cols.forEach(c=>{const th=document.createElement("th");th.textContent=c;h.appendChild(th)});const b=t.createTBody();rows.forEach(r=>{const tr=b.insertRow();r.forEach(v=>{tr.insertCell().textContent=v===null?"NULL":(typeof v==="number"&&!Number.isInteger(v)?+v.toFixed(4):String(v))})});return w}
+function showPy(el,r){const n=[];if(r.text)n.push(pre(r.text));if(r.err)n.push(pre(r.err,"err"));r.imgs.forEach(b=>{const i=document.createElement("img");i.alt="Chart output";i.src="data:image/png;base64,"+b;n.push(i)});if(!n.length)n.push(pre("(no output: use print() to show results)","mute"));el.replaceChildren(...n)}
+function showSql(el,r){if(r.err){el.replaceChildren(pre(r.err,"err"));return}el.replaceChildren(...(r.cols.length?[pre(r.rows.length+" row"+(r.rows.length===1?"":"s")+(r.rows.length===500?" (first 500 shown)":""),"mute"),table(r.cols,r.rows)]:[pre("Done. Nothing to show.","mute")]))}
+const norm=r=>r.rows.map(x=>JSON.stringify(x.map(v=>typeof v==="number"?Math.round(v*100)/100:v)));
+function sameRes(a,b,ordered){if(a.err||b.err)return false;if(a.cols.length!==b.cols.length||a.rows.length!==b.rows.length)return false;let x=norm(a),y=norm(b);if(!ordered){x=x.sort();y=y.sort()}return x.every((v,i)=>v===y[i])}
+
+/* ---------------- Lesson files ---------------- */
+const cache={};
+function loadPhase(i){
+ if(!cache[i])cache[i]=fetch(`lessons/p${i+1}.md`).then(r=>r.ok?r.text():"").then(parseFile).catch(()=>({}));
+ return cache[i];
+}
+function parseFile(t){const out={};t.split(/^=== /m).slice(1).forEach(ch=>{const nl=ch.indexOf("\n");const d=parseInt(ch.slice(0,nl));out[d]=parse(ch.slice(nl+1))});return out}
+function inl(s){return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")}
+function parse(src){
+ const L=src.split("\n"),B=[];let i=0,para=[],ex=null,qz=null;
+ const flush=()=>{if(para.length){B.push({t:"p",x:para.join(" ")});para=[]}};
+ const close=()=>{if(qz){B.push(qz);qz=null}};
+ while(i<L.length){
+  const l=L[i];
+  if(l.startsWith("```")){
+   flush();const [lang,mode]=l.slice(3).trim().split(/\s+/);const c=[];i++;
+   while(i<L.length&&!L[i].startsWith("```")){c.push(L[i]);i++}
+   i++;const code=c.join("\n");
+   if(ex&&mode&&["starter","check","solution"].includes(mode)){ex.lang=ex.lang||lang;ex[mode]=code;continue}
+   close();B.push({t:"code",lang:lang||"text",code});continue;
+  }
+  if(/^#{2,3} /.test(l)){flush();close();ex=null;B.push({t:l.startsWith("###")?"h3":"h2",x:l.replace(/^#+ /,"")});i++;continue}
+  if(l.startsWith("!> ")){flush();close();const c=[l.slice(3)];i++;while(i<L.length&&L[i].startsWith("!> ")){c.push(L[i].slice(3));i++}B.push({t:"note",x:c.join(" ")});continue}
+  if(l.startsWith("?? ")){flush();close();ex={t:"ex",q:l.slice(3),lang:"",starter:"",check:"",solution:""};B.push(ex);i++;while(i<L.length&&L[i].trim()&&!L[i].startsWith("```")){ex.q+=" "+L[i];i++}continue}
+  if(l.startsWith("Q: ")){flush();close();ex=null;qz={t:"qz",q:l.slice(3),o:[],a:-1,why:""};i++;continue}
+  if(qz&&/^- \[[ x]\] /.test(l)){if(l[3]==="x")qz.a=qz.o.length;qz.o.push(l.slice(6));i++;continue}
+  if(qz&&l.startsWith("> ")){qz.why+=(qz.why?" ":"")+l.slice(2);i++;continue}
+  if(l.startsWith("|")){flush();close();const rows=[];while(i<L.length&&L[i].startsWith("|")){if(!/^\|[\s\-:|]+\|$/.test(L[i].trim()))rows.push(L[i].trim().replace(/^\||\|$/g,"").split("|").map(s=>s.trim()));i++}B.push({t:"tbl",rows});continue}
+  if(/^- /.test(l)||/^\d+\. /.test(l)){flush();close();const ord=/^\d/.test(l),it=[];while(i<L.length&&(ord?/^\d+\. /.test(L[i]):/^- /.test(L[i]))){it.push(L[i].replace(/^(- |\d+\. )/,""));i++}B.push({t:ord?"ol":"ul",it});continue}
+  if(!l.trim()){flush();i++;continue}
+  if(qz)close();
+  para.push(l);i++;
+ }
+ flush();close();return B;
+}
+
+/* ---------------- Lesson view ---------------- */
+const LV=$("lv"),PLAN=[...document.querySelectorAll("header,nav,main,#lab,#system")];
+let cur=null,lns=null,chat=[];
+const rowsOf=c=>Math.min(28,Math.max(3,c.split("\n").length+1));
+const ed=(cls,code,lang)=>`<textarea class="ed ${cls}" spellcheck="false" autocapitalize="off" autocomplete="off" rows="${rowsOf(code)}" data-lang="${lang}" aria-label="${lang} code">${esc(code)}</textarea>`;
+const LANG={python:"Python",sql:"SQL",prompt:"Prompt to Claude",text:"Text"};
+function renderBlocks(B,d){
+ let e=0,q=0;
+ return B.map(b=>{
+  if(b.t==="h2")return `<h2>${inl(b.x)}</h2>`;
+  if(b.t==="h3")return `<h3>${inl(b.x)}</h3>`;
+  if(b.t==="p")return `<p>${inl(b.x)}</p>`;
+  if(b.t==="note")return `<aside class="call">${inl(b.x)}</aside>`;
+  if(b.t==="ul"||b.t==="ol")return `<${b.t}>${b.it.map(x=>`<li>${inl(x)}</li>`).join("")}</${b.t}>`;
+  if(b.t==="tbl")return `<div class="scroll"><table class="lt"><thead><tr>${b.rows[0].map(c=>`<th>${inl(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if(b.t==="code"){if(b.lang==="text")return `<pre class="static">${esc(b.code)}</pre>`;
+   return `<div class="cx" data-lang="${b.lang}"><div class="cxh"><span>${LANG[b.lang]||b.lang}</span><button type="button" class="run">${b.lang==="prompt"?"Ask Claude":"Run"}</button></div>${ed("",b.code,b.lang)}<div class="o"></div></div>`}
+  if(b.t==="ex"){const k=`${d}:e${e++}`,ok=PL.get().ex[k];
+   return `<div class="exb${ok?" pass":""}" data-k="${k}" data-i="${e-1}"><div class="cxh"><span>Exercise ${e}${ok?' · <b class="okb">Passed</b>':""}</span></div><p>${inl(b.q)}</p>${ed("",b.starter||"",b.lang||"python")}<div class="ops"><button type="button" class="go chk">Check my answer</button><button type="button" class="hint ai">Hint from Claude</button><button type="button" class="sol">Show solution</button></div><div class="o"></div><div class="solb" hidden><div class="lab">Solution</div><pre>${esc(b.solution)}</pre></div></div>`}
+  if(b.t==="qz"){const k=`${d}:q${q++}`,st=PL.get().qz[k];
+   return `<div class="qzb" data-k="${k}" data-a="${b.a}"><p class="qq">${inl(b.q)}</p><div class="qo">${b.o.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${inl(o)}</button>`).join("")}</div><p class="why" hidden>${inl(b.why)}</p>${st?'<p class="mute">You got this right before.</p>':""}</div>`}
+  return "";
+ }).join("");
+}
+async function weekly(d){
+ const days=[];for(let x=d-6;x<d;x++)if(x>=1)days.push(PL.DAYS[x-1]);
+ const phs=[...new Set(days.map(x=>x.ph))];const files=await Promise.all(phs.map(loadPhase));const all=Object.assign({},...files);
+ const B=[{t:"p",x:`Every 7th day you consolidate. Below is every quiz question from Days ${days[0].d} to ${days[days.length-1].d}, mixed together. Then redo any exercise you haven't passed yet. Finish by asking the tutor to quiz you on your weakest topic.`}];
+ B.push({t:"h2",x:"1. Mixed quiz from this week"});
+ const qs=[];days.forEach(x=>(all[x.d]||[]).forEach(b=>{if(b.t==="qz")qs.push(b)}));
+ qs.sort((a,b)=>(a.q.length*7)%11-(b.q.length*7)%11);
+ if(qs.length)B.push(...qs);else B.push({t:"p",x:"The lessons for this week haven't loaded yet."});
+ B.push({t:"h2",x:"2. Exercises to redo"});
+ const todo=[];days.forEach(x=>{let e=0;(all[x.d]||[]).forEach(b=>{if(b.t==="ex"){if(!PL.get().ex[`${x.d}:e${e}`])todo.push(`Day ${x.d}, ${x.t}: exercise ${e+1}`);e++}})});
+ B.push(todo.length?{t:"ul",it:todo}:{t:"p",x:"You've passed every exercise this week. Excellent."});
+ B.push({t:"h2",x:"3. Retro (write it in your notes)"},{t:"ol",it:["What did I learn this week? Three bullet points, in my own words.","What was my biggest mistake or confusion, and what fixed it?","What will I do differently next week?","What will I post as my weekly recap?"]});
+ return B;
+}
+async function openLesson(d){
+ const x=PL.DAYS[d-1];if(!x)return;cur=x;chat=[];
+ PLAN.forEach(e=>e.hidden=true);LV.hidden=false;window.scrollTo(0,0);
+ const ph=PL.P[x.ph];
+ LV.innerHTML=`<div class="lvh band"><div class="in"><div class="lvn"><a class="btn" href="#plan">← Plan</a><span class="sp"></span>${d>1?`<a class="btn" href="#day-${d-1}" aria-label="Previous day">← Day ${d-1}</a>`:""}${d<150?`<a class="btn" href="#day-${d+1}" aria-label="Next day">Day ${d+1} →</a>`:""}</div>
+ <div class="k">Day ${d} of 150 · ${PL.fmt(PL.dateOf(d))} · Phase ${x.ph+1}: ${ph.n}</div><h1 class="lt1">${x.t}</h1>
+ <div class="b4 lb4"><div><div class="lab">Learn · 2 h</div><p>${x.l}</p></div><div><div class="lab">Practice · 1 h</div><p>${x.p}</p></div><div><div class="lab">Build · 1–1.5 h</div><p>${x.b}</p></div><div><div class="lab">Post · 20 min</div><p>${x.x}</p></div></div>
+ <div class="prog" id="lprog"></div></div></div>
+ <article class="band"><div class="in lesson" id="lbody"><p class="mute">Loading the lesson…</p></div></article>
+ <section class="band tutor"><div class="in"><h2>Ask your tutor</h2><p class="mute">Claude knows today's lesson. Ask anything, paste an error, or use a quick start. <span class="noai-t">The tutor needs this page open on claude.ai while signed in.</span></p>
+ <div class="ops"><button type="button" class="tq" data-q="Explain today's main idea again in simpler words, with an everyday Indian example.">Explain it simpler</button><button type="button" class="tq" data-q="Quiz me on today's lesson: ask me one question at a time and wait for my answer.">Quiz me</button><button type="button" class="tq" data-q="Act as a senior data science interviewer. Interview me on today's topic: one question at a time, then score my answer out of 10 and say how to improve it.">Mock interview</button><button type="button" class="tq" data-q="How is today's topic used in a real job at an Indian tech company? Give two concrete examples.">Real-world use</button></div>
+ <div class="chat" id="chat" aria-live="polite"></div>
+ <form id="tf" class="tf"><label for="tin" class="vh">Your question</label><textarea id="tin" rows="3" placeholder="Type your question or paste your code and error…"></textarea><div class="ops"><button class="go" type="submit">Send</button><button type="button" id="tnew">New chat</button></div></form></div></section>
+ <section class="band"><div class="in"><div class="tb"><button type="button" id="ldone" class="${PL.get().done[d]?"on":""}">${PL.get().done[d]?"Day done ✓":"Mark this day done"}</button>${d<150?`<a class="btn go" href="#day-${d+1}">Next: Day ${d+1} →</a>`:""}</div>
+ <details class="xtra"><summary>Optional extra resources (not needed: everything is in this lesson)</summary><div class="lks">${PL.links(x.k)}</div></details></div></section>`;
+ const B=x.rv?await weekly(d):(await loadPhase(x.ph))[d];
+ if(cur!==x)return;
+ lns=null;
+ $("lbody").innerHTML=B&&B.length?renderBlocks(B,d):`<p>This lesson is being written and will appear here soon. Meanwhile, use the summary above and the tutor below.</p>`;
+ prog();
+}
+function prog(){if(!cur)return;const s=PL.get(),d=cur.d;const ex=[...LV.querySelectorAll(".exb")],qz=[...LV.querySelectorAll(".qzb")];
+ const pe=ex.filter(e=>s.ex[e.dataset.k]).length,pq=qz.filter(e=>s.qz[e.dataset.k]).length;
+ $("lprog").innerHTML=ex.length||qz.length?`<span><b>${pe}/${ex.length}</b> exercises passed</span><span><b>${pq}/${qz.length}</b> quiz questions right</span>`:"";}
+function mark(kind,k){const s=PL.get();if(!s[kind][k]){s[kind][k]=1;PL.save();prog()}}
+async function lessonBlocks(){const x=cur;return x.rv?await weekly(x.d):(await loadPhase(x.ph))[x.d]}
+async function exDef(el){const B=await lessonBlocks();return B.filter(b=>b.t==="ex")[+el.dataset.i]}
+async function runBlock(box){
+ const lang=box.dataset.lang,code=box.querySelector("textarea").value,o=box.querySelector(".o"),b=box.querySelector(".run");
+ b.disabled=true;o.replaceChildren(pre(lang==="prompt"?"Asking Claude…":"Running… (the first run loads Python, 10–30 s)","mute"));
+ try{
+  if(lang==="python"){if(!lns){const p=await boot();lns=p.globals.get("dict")()}showPy(o,await runPy(code,lns))}
+  else if(lang==="sql")showSql(o,await runSql(code));
+  else if(lang==="prompt"){const e=pre("","ans");o.replaceChildren(e);await ask(code,t=>{e.textContent=t})}
+ }catch(e){o.replaceChildren(pre(String(e.message||e),"err"))}
+ b.disabled=false;
+}
+async function check(el){
+ const def=await exDef(el),code=el.querySelector("textarea").value,o=el.querySelector(".o"),b=el.querySelector(".chk");
+ b.disabled=true;o.replaceChildren(pre("Checking…","mute"));
+ try{
+  if(def.lang==="sql"){
+   const [u,s]=[await runSql(code),await runSql(def.solution)];
+   const ok=sameRes(u,s,/order\s+by/i.test(def.solution));
+   const n=[];if(ok)n.push(pre("Correct! Your query returns exactly the expected result.","good"));else n.push(pre(u.err?"Your query has an error:":"Not quite. Your result differs from the expected one (number of columns, rows or values). Your output:","err"));
+   if(!ok&&u.err)n.push(pre(u.err,"err"));else if(!u.err)n.push(table(u.cols,u.rows.slice(0,50)));
+   o.replaceChildren(...n);if(ok)pass(el);
+  }else{
+   const r=await runPy(code,null,def.check||"");
+   const n=[];if(r.text)n.push(pre(r.text));
+   r.imgs.forEach(bb=>{const i=document.createElement("img");i.alt="Chart output";i.src="data:image/png;base64,"+bb;n.push(i)});
+   if(r.err)n.push(pre("Your code raised an error:\n"+r.err,"err"));
+   else if(r.aerr){const m=r.aerr.split("\n").pop().replace(/^AssertionError:?\s*/,"");n.push(pre("Not yet. "+(m||"Your result doesn't match what's expected. Re-read the task."),"err"))}
+   else{n.push(pre("Correct! All checks passed.","good"));pass(el)}
+   o.replaceChildren(...n);
+  }
+ }catch(e){o.replaceChildren(pre(String(e.message||e),"err"))}
+ b.disabled=false;
+}
+function pass(el){mark("ex",el.dataset.k);el.classList.add("pass");const h=el.querySelector(".cxh span");if(!h.querySelector(".okb"))h.insertAdjacentHTML("beforeend",' · <b class="okb">Passed</b>')}
+async function hint(el){
+ const def=await exDef(el),code=el.querySelector("textarea").value,o=el.querySelector(".o"),last=o.textContent.slice(0,1500);
+ const e=pre("Thinking…","ans");o.replaceChildren(e);
+ try{await ask(`You are a data science tutor. The learner is on Day ${cur.d} (${cur.t}) and is stuck on this exercise.\n\nExercise: ${def.q}\n\nTheir current code:\n${code}\n\nLatest output or error:\n${last}\n\nReference solution (do NOT reveal it or paste code from it):\n${def.solution}\n\nGive ONE short hint (2-4 sentences) that moves them forward. Point at the specific mistake if there is one. Plain text only, no markdown.`,t=>{e.textContent=t})}
+ catch(er){e.textContent=String(er.message||er);e.className="err"}
+}
+function lessonText(){return($("lbody")?.innerText||"").slice(0,5000)}
+async function tutor(msg){
+ if(!msg.trim())return;
+ const c=$("chat");
+ if(!chat.length)chat.push({role:"user",content:`You are an expert, warm data science tutor inside a 150-day study plan for an Indian learner who wants to become a top 1% data scientist. Today is Day ${cur.d}: ${cur.t}. Here is the start of today's lesson for context:\n---\n${lessonText()}\n---\nRules: answer clearly and concretely; use short examples; prefer Indian contexts (rupees, Indian cities and apps). Write plain text without markdown symbols like ** or #. Put any code on its own lines. If they ask for a quiz or interview, ask one question at a time and wait.\n\nLearner: ${msg}`});
+ else chat.push({role:"user",content:msg});
+ const me=document.createElement("div");me.className="msg me";me.textContent=msg;c.appendChild(me);
+ const a=document.createElement("div");a.className="msg ai";a.textContent="Thinking…";c.appendChild(a);
+ try{const t=await ask(chat,t=>{a.textContent=t});chat.push({role:"assistant",content:t})}
+ catch(e){a.textContent=String(e.message||e);a.classList.add("err");chat.pop()}
+}
+LV.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.classList.contains("run"))runBlock(t.closest(".cx"));
+ else if(t.classList.contains("chk"))check(t.closest(".exb"));
+ else if(t.classList.contains("hint"))hint(t.closest(".exb"));
+ else if(t.classList.contains("sol")){const s=t.closest(".exb").querySelector(".solb");s.hidden=!s.hidden;t.textContent=s.hidden?"Show solution":"Hide solution"}
+ else if(t.classList.contains("opt")){const q=t.closest(".qzb");if(q.dataset.done)return;q.dataset.done=1;const ok=+t.dataset.j===+q.dataset.a;t.classList.add(ok?"right":"wrong");q.querySelectorAll(".opt")[+q.dataset.a].classList.add("right");q.querySelector(".why").hidden=false;if(ok)mark("qz",q.dataset.k)}
+ else if(t.classList.contains("tq"))tutor(t.dataset.q);
+ else if(t.id==="tnew"){chat=[];$("chat").replaceChildren()}
+ else if(t.id==="ldone"){PL.tog(cur.d);const on=!!PL.get().done[cur.d];t.classList.toggle("on",on);t.textContent=on?"Day done ✓":"Mark this day done"}
+});
+LV.addEventListener("submit",e=>{if(e.target.id==="tf"){e.preventDefault();const i=$("tin");const v=i.value;i.value="";tutor(v)}});
+LV.addEventListener("keydown",e=>{
+ const ta=e.target.closest("textarea.ed");if(!ta)return;
+ if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();const b=ta.closest(".cx,.exb");if(b.classList.contains("cx"))runBlock(b);else check(b);return}
+ if(e.key==="Tab"&&!e.shiftKey){e.preventDefault();ta.setRangeText("    ",ta.selectionStart,ta.selectionEnd,"end")}
+});
+function route(){
+ const m=location.hash.match(/^#day-(\d+)$/);
+ if(m){openLesson(Math.min(150,Math.max(1,+m[1])));return}
+ if(!LV.hidden){LV.hidden=true;LV.innerHTML="";cur=null;PLAN.forEach(e=>e.hidden=false);PL.refresh();
+  const t=location.hash&&location.hash!=="#plan"&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0)}
+}
+window.addEventListener("hashchange",route);route();
+PL.onSync=()=>{if(cur)prog()};
+
+/* ---------------- Code lab ---------------- */
+const EX={py:[
+["Built-in datasets: what's available",`import dsdata
+help(dsdata)`],
+["pandas: groupby on the rides data",`from dsdata import rides
+df = rides()
+print(df.shape)
+print(df.head(), "\\n")
+print(df.groupby("city")["fare_inr"].agg(["count", "mean", "median"]).round(1))`],
+["Stats: A/B test (two proportions)",`from dsdata import ab_test
+from statsmodels.stats.proportion import proportions_ztest
+df = ab_test()
+g = df.groupby("group")["converted"].agg(["sum", "count"])
+z, p = proportions_ztest(g["sum"], g["count"])
+print(g.assign(rate=g["sum"] / g["count"]))
+print(f"z = {z:.2f}, p-value = {p:.4f}")`],
+["ML: score on the mini competition",`from dsdata import comp
+from sklearn.ensemble import HistGradientBoostingClassifier
+X = comp.train.drop(columns=["id", "default"]).astype({"purpose": "category"})
+y = comp.train["default"]
+model = HistGradientBoostingClassifier(categorical_features="from_dtype").fit(X, y)
+test = comp.test.drop(columns=["id"]).astype({"purpose": "category"})
+comp.submit(model.predict_proba(test)[:, 1], note="first model")`],
+["Chart: daily sales",`from dsdata import sales
 import matplotlib.pyplot as plt
-rng = np.random.default_rng(1)
-months = np.arange(1, 13)
-revenue = 100 + months * 8 + rng.normal(0, 6, 12)
-fig, ax = plt.subplots(figsize=(7, 3.6))
-ax.plot(months, revenue, marker="o", color="#e8251a", lw=2)
-ax.set_title("Revenue grew 70% in 12 months", loc="left", fontsize=13, weight="bold")
-ax.set_xlabel("Month"); ax.set_ylabel("Revenue (₹ lakh)")
+s = sales()
+fig, ax = plt.subplots(figsize=(8, 3.4))
+ax.plot(s["date"], s["orders"], lw=0.8, color="#888")
+ax.plot(s["date"], s["orders"].rolling(28).mean(), lw=2, color="#e8251a")
+ax.set_title("Orders per day with 28-day average", loc="left", weight="bold")
 ax.spines[["top", "right"]].set_visible(False)
-plt.tight_layout()`]
+plt.tight_layout()`],
+["LLM: ask Claude from Python",`from claude_llm import ask
+answer = await ask("In two sentences, what is overfitting? Use a cricket analogy.")
+print(answer)`]
 ],sql:[
 ["Top earner in each department (window)",`SELECT dept, name, salary
 FROM (
@@ -663,150 +922,36 @@ WHERE e.salary > m.salary;`],
   GROUP BY 1
 )
 SELECT month, revenue,
-       LAG(revenue) OVER (ORDER BY month) AS prev,
        ROUND(100.0 * (revenue - LAG(revenue) OVER (ORDER BY month))
              / LAG(revenue) OVER (ORDER BY month), 1) AS growth_pct
 FROM monthly;`],
-["Cohort retention",`WITH first AS (
-  SELECT u.user_id, strftime('%Y-%m', u.signup_date) AS cohort
-  FROM users u
-),
-activity AS (
-  SELECT DISTINCT o.user_id, strftime('%Y-%m', o.order_date) AS month
-  FROM orders o
-)
-SELECT f.cohort,
-       COUNT(DISTINCT f.user_id) AS users,
-       COUNT(DISTINCT CASE WHEN a.month = f.cohort THEN a.user_id END) AS m0,
-       COUNT(DISTINCT CASE WHEN a.month = strftime('%Y-%m', date(f.cohort || '-01', '+1 month')) THEN a.user_id END) AS m1,
-       COUNT(DISTINCT CASE WHEN a.month = strftime('%Y-%m', date(f.cohort || '-01', '+2 month')) THEN a.user_id END) AS m2
-FROM first f
-LEFT JOIN activity a ON a.user_id = f.user_id
-GROUP BY f.cohort
-ORDER BY f.cohort;`],
-["Running total per user",`SELECT user_id, order_date, amount,
-       ROUND(SUM(amount) OVER (PARTITION BY user_id ORDER BY order_date
-                         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW), 2) AS running_total
-FROM orders
-WHERE user_id <= 3
-ORDER BY user_id, order_date;`],
-["Revenue by city and category",`SELECT u.city, o.category,
-       COUNT(*) AS orders,
-       ROUND(SUM(o.amount), 0) AS revenue,
-       ROUND(AVG(o.amount), 0) AS avg_order
+["Revenue by city and category",`SELECT u.city, o.category, COUNT(*) AS orders, ROUND(SUM(o.amount), 0) AS revenue
 FROM orders o
 JOIN users u USING (user_id)
 GROUP BY 1, 2
-HAVING COUNT(*) >= 10
 ORDER BY revenue DESC;`]
 ]};
-const SEED=`
-import sqlite3, random, datetime
-_con = sqlite3.connect(":memory:")
-_r = random.Random(16)
-_c = _con.cursor()
-_c.executescript("""
-CREATE TABLE employees(id INTEGER PRIMARY KEY, name TEXT, dept TEXT, salary INTEGER, manager_id INTEGER, hire_date TEXT);
-CREATE TABLE users(user_id INTEGER PRIMARY KEY, signup_date TEXT, city TEXT);
-CREATE TABLE orders(order_id INTEGER PRIMARY KEY, user_id INTEGER, order_date TEXT, amount REAL, category TEXT);
-""")
-_names = ["Aarav","Diya","Kabir","Meera","Rohan","Isha","Vihaan","Anaya","Arjun","Saanvi","Reyansh","Kiara","Advait","Myra","Dhruv","Tara","Ishaan","Zara","Arnav","Riya"]
-_depts = ["Data","Engineering","Marketing","Finance"]
-for i, n in enumerate(_names, 1):
-    d = _depts[(i - 1) % 4]
-    mgr = None if i <= 4 else ((i - 1) % 4) + 1
-    sal = (120000 if i <= 4 else 70000) + _r.randrange(0, 120000, 1000)
-    hd = datetime.date(2018, 1, 1) + datetime.timedelta(days=_r.randrange(0, 2400))
-    _c.execute("INSERT INTO employees VALUES (?,?,?,?,?,?)", (i, n, d, sal, mgr, hd.isoformat()))
-_c.execute("UPDATE employees SET salary = salary + 95000 WHERE id IN (7, 12, 18)")
-_cities = ["Delhi","Mumbai","Bengaluru","Pune","Hyderabad"]
-_cats = ["food","grocery","pharmacy","electronics"]
-_start = datetime.date(2026, 1, 1)
-oid = 1
-for u in range(1, 201):
-    sd = _start + datetime.timedelta(days=_r.randrange(0, 150))
-    _c.execute("INSERT INTO users VALUES (?,?,?)", (u, sd.isoformat(), _r.choice(_cities)))
-    d = sd
-    for _ in range(_r.randrange(1, 9)):
-        if d > datetime.date(2026, 7, 31): break
-        _c.execute("INSERT INTO orders VALUES (?,?,?,?,?)", (oid, u, d.isoformat(), round(_r.gammavariate(2, 220), 2), _r.choice(_cats)))
-        oid += 1
-        d = d + datetime.timedelta(days=_r.randrange(1, 40))
-_con.commit()
-def _run_sql(q):
-    import json
-    parts = [p for p in q.split(";") if p.strip()]
-    if not parts: return json.dumps({"cols": [], "rows": []})
-    for p in parts[:-1]: _con.execute(p)
-    cur = _con.execute(parts[-1])
-    _con.commit()
-    cols = [d[0] for d in cur.description] if cur.description else []
-    rows = cur.fetchmany(500) if cols else []
-    return json.dumps({"cols": cols, "rows": rows, "changed": _con.total_changes})
-`;
-const PLOT=`
-import sys
-_imgs = []
-if "matplotlib.pyplot" in sys.modules:
-    import io, base64
-    import matplotlib.pyplot as plt
-    for _n in plt.get_fignums():
-        _b = io.BytesIO()
-        plt.figure(_n).savefig(_b, format="png", dpi=110, bbox_inches="tight")
-        _imgs.append(base64.b64encode(_b.getvalue()).decode())
-    plt.close("all")
-"\\n".join(_imgs)
-`;
-let mode="py",py=null,loading=null,sqlReady=false;
-const KEY="ds150lab";let saved={py:null,sql:null,mode:"py"};
-try{saved=Object.assign(saved,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
-const code=$("code"),out=$("out"),st=$("lst"),runB=$("run"),pre=$("pre");
-function fillPre(){pre.innerHTML=`<option value="">Load an example…</option>`+EX[mode].map((e,i)=>`<option value="${i}">${e[0]}</option>`).join("")}
+let mode="py",lab=null;const LKEY="ds150lab";let saved={py:null,sql:null,mode:"py"};
+try{saved=Object.assign(saved,JSON.parse(localStorage.getItem(LKEY)||"{}"))}catch(e){}
+const code=$("code"),out=$("out"),runB=$("run"),preS=$("pre");
+function fillPre(){preS.innerHTML=`<option value="">Load an example…</option>`+EX[mode].map((e,i)=>`<option value="${i}">${esc(e[0])}</option>`).join("")}
 function setMode(m){mode=m;saved.mode=m;$("mPy").classList.toggle("on",m==="py");$("mSql").classList.toggle("on",m==="sql");$("mPy").setAttribute("aria-selected",m==="py");$("mSql").setAttribute("aria-selected",m==="sql");$("tbls").style.display=m==="sql"?"":"none";fillPre();code.value=saved[m]??EX[m][0][1];persist()}
-function persist(){saved[mode]=code.value;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
-function boot(){
- if(py)return Promise.resolve(py);
- if(loading)return loading;
- st.textContent="Loading Python (about 10 MB, first time only)…";
- loading=new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";s.onload=res;s.onerror=()=>rej(new Error("Could not load Python. Check your connection and try again."));document.head.appendChild(s)})
- .then(()=>loadPyodide()).then(async p=>{py=p;st.textContent="Python ready.";await p.runPythonAsync("import os; os.environ['MPLBACKEND']='Agg'");return p}).catch(e=>{loading=null;throw e});
- return loading;
-}
-function show(nodes){out.replaceChildren(...nodes)}
-function pre_(t,cls){const e=document.createElement("pre");e.textContent=t;if(cls)e.className=cls;return e}
-function table(cols,rows){const t=document.createElement("table");const h=t.createTHead().insertRow();cols.forEach(c=>{const th=document.createElement("th");th.textContent=c;h.appendChild(th)});const b=t.createTBody();rows.forEach(r=>{const tr=b.insertRow();r.forEach(v=>{tr.insertCell().textContent=v===null?"NULL":String(v)})});return t}
-async function run(){
- persist();runB.disabled=true;const t0=performance.now();
+function persist(){saved[mode]=code.value;try{localStorage.setItem(LKEY,JSON.stringify(saved))}catch(e){}}
+async function runLab(){
+ persist();runB.disabled=true;const t0=performance.now();out.replaceChildren(pre("Running… (the first run loads Python, 10–30 s)","mute"));
  try{
-  const p=await boot();
-  if(mode==="py"){
-   let buf="";p.setStdout({batched:s=>{buf+=s+"\n"}});p.setStderr({batched:s=>{buf+=s+"\n"}});
-   st.textContent="Loading the packages your code imports…";
-   await p.loadPackagesFromImports(code.value);
-   st.textContent="Running…";
-   let r;try{r=await p.runPythonAsync(code.value)}catch(e){show([pre_(buf),pre_(String(e.message||e).split("\n").filter(l=>!l.includes("/lib/python")||l.includes("Error")).slice(-12).join("\n"),"err")]);st.textContent="Error";return}
-   if(r!==undefined&&r!==null){buf+=String(r)+"\n";if(r.destroy)r.destroy()}
-   const nodes=[pre_(buf||"(no output — use print() to show results)")];
-   const imgs=await p.runPythonAsync(PLOT);
-   if(imgs)imgs.split("\n").forEach(b=>{const i=document.createElement("img");i.alt="Chart output";i.src="data:image/png;base64,"+b;nodes.push(i)});
-   show(nodes);
-  }else{
-   if(!sqlReady){st.textContent="Creating practice tables…";await p.loadPackage("sqlite3");await p.runPythonAsync(SEED);sqlReady=true}
-   st.textContent="Running…";
-   p.globals.set("_q",code.value);
-   let j;try{j=JSON.parse(await p.runPythonAsync("_run_sql(_q)"))}catch(e){show([pre_(String(e.message||e).split("\n").filter(l=>l.trim()).slice(-2).join("\n"),"err")]);st.textContent="Error";return}
-   show(j.cols.length?[pre_(j.rows.length+" row"+(j.rows.length===1?"":"s")+(j.rows.length===500?" (first 500 shown)":"")),table(j.cols,j.rows)]:[pre_("Done. Statement ran with no rows to show.")]);
-  }
-  st.textContent=`Finished in ${((performance.now()-t0)/1000).toFixed(1)} s`;
- }catch(e){show([pre_(String(e.message||e),"err")]);st.textContent="Error"}
- finally{runB.disabled=false}
+  if(mode==="py"){if(!lab){const p=await boot();lab=p.globals.get("dict")()}showPy(out,await runPy(code.value,lab))}
+  else showSql(out,await runSql(code.value));
+  $("lst").textContent=`Finished in ${((performance.now()-t0)/1000).toFixed(1)} s`;
+ }catch(e){out.replaceChildren(pre(String(e.message||e),"err"))}
+ runB.disabled=false;
 }
 $("mPy").onclick=()=>setMode("py");$("mSql").onclick=()=>setMode("sql");
-pre.onchange=()=>{if(pre.value!==""){code.value=EX[mode][+pre.value][1];persist();pre.value=""}};
-runB.onclick=run;
+preS.onchange=()=>{if(preS.value!==""){code.value=EX[mode][+preS.value][1];persist();preS.value=""}};
+runB.onclick=runLab;
 code.addEventListener("keydown",e=>{
- if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();run();return}
- if(e.key==="Tab"&&!e.shiftKey){e.preventDefault();const s=code.selectionStart;code.setRangeText("    ",s,code.selectionEnd,"end")}
+ if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();runLab();return}
+ if(e.key==="Tab"&&!e.shiftKey){e.preventDefault();code.setRangeText("    ",code.selectionStart,code.selectionEnd,"end")}
 });
 code.addEventListener("input",()=>{clearTimeout(code._t);code._t=setTimeout(persist,400)});
 setMode(saved.mode==="sql"?"sql":"py");
