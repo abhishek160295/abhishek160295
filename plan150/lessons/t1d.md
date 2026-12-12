@@ -70,7 +70,7 @@ For a **covariance matrix** (which describes how every pair of columns moves tog
 3. Sort by variance explained, and keep enough components to retain, say, 90–95% of the variance.
 4. **Project** each row onto those directions to get its new, shorter description.
 
-## SVD: how it's actually computed
+## Going deeper: SVD: how it's actually computed
 Every matrix can be factored as X = U Σ Vᵀ (**singular value decomposition**). The rows of Vᵀ are the principal directions; the singular values in Σ measure their importance. SVD is numerically stable and powers PCA, recommender systems (matrix factorisation), image compression and latent semantic analysis.
 
 ## Where PCA helps, and where it doesn't
@@ -165,7 +165,7 @@ You already know Insert → Chart. The skills that make charts professional are 
 | Are two numbers related? | scatter |
 | What's the composition? | stacked bar (avoid pies with more than 3 slices) |
 
-## Why these rules? How eyes read charts
+## Going deeper: why these rules? How eyes read charts
 Research on visual perception (Cleveland and McGill, 1984) ranked how accurately people judge quantities: **position along a common scale** is most accurate, then length, then angle, then area, then colour shade. That's why bar and dot charts beat pie charts and bubble charts for comparisons: you're judging positions, not angles or areas.
 
 **Pre-attentive attributes** (colour, size, position) are noticed before conscious thought, within a fraction of a second. Use one of them, usually a single accent colour, to point at the finding. Everything else stays grey.
@@ -176,7 +176,7 @@ Research on visual perception (Cleveland and McGill, 1984) ranked how accurately
 - Show uncertainty when it matters (error bars, confidence bands).
 - Label units: ₹, %, km, and the time period.
 
-## Matplotlib's model
+## Going deeper: Matplotlib's model
 A **Figure** is the whole image; **Axes** are the individual plots inside it. Professionals use the object style (`fig, ax = plt.subplots()` then `ax.bar(...)`, `ax.set_title(...)`) because it scales to multi-panel figures. Seaborn and Plotly sit on similar ideas with prettier defaults.
 
 @video v:UO98lJQ3QGI|Matplotlib Part 1: Creating and Customizing Our First Plots|Corey Schafer|35 min|Figure, axes, titles and labels.

@@ -84,7 +84,7 @@ Over 90% of flags are false alarms, because legitimate transactions vastly outnu
 ## Expectation and variance
 The **expected value** is the probability-weighted average outcome: the long-run average if you repeated the situation many times. It's how you compare business decisions under uncertainty: the expected profit of a coupon campaign, the expected cost of a fraud-review policy. Key properties: E[aX + b] = aE[X] + b, and E[X + Y] = E[X] + E[Y] **always**, even when X and Y are dependent. Variance adds only for independent variables.
 
-## Simulation as a superpower
+## Going deeper: simulation as a superpower
 When the maths gets hard, simulate: generate many random scenarios and count. With NumPy you can check any probability claim in five lines. Senior data scientists use simulation to sanity-check formulas, estimate power, and model business uncertainty.
 
 @video v:_IgyaD7vOOA|Conditional Probabilities, Clearly Explained|StatQuest||P(A | B) built from a simple table of counts.
@@ -156,7 +156,7 @@ It is **not**: the probability that H₀ is true, the probability your result is
 ## In Excel terms
 Excel has `=T.TEST(range1, range2, 2, 3)` (two-tailed, unequal variances = Welch). It returns a p-value. Today you learn what that number actually means, when that test is the wrong one, and why "p < 0.05" alone isn't a decision.
 
-## The test statistic
+## Going deeper: the test statistic
 Most tests share one shape:
 
 $$ test statistic = (observed effect − effect under H₀) / standard error
@@ -227,7 +227,7 @@ Corrections:
 
 **p-hacking** is the informal version: trying many slices, metrics, outlier rules or stopping times until something is significant. The defence is pre-registration: decide the primary metric, sample size and analysis before you look.
 
-## Non-parametric tests
+## Going deeper: non-parametric tests
 Rank-based tests (Mann–Whitney, Wilcoxon, Kruskal–Wallis) replace values with ranks, so outliers and skew don't break them. They test whether one distribution tends to produce larger values, not specifically whether means differ. Use them for small, skewed or ordinal data (ratings from 1 to 5).
 
 @video v:TqOeMYtOc1w|Confidence Intervals, Clearly Explained|StatQuest||Built on the bootstrap you learned on Day 17.
@@ -266,7 +266,7 @@ $$ minimise Σ (yᵢ − ŷᵢ)²
 
 Each coefficient βⱼ is the expected change in y for a one-unit change in xⱼ **holding the other variables constant**. That "holding constant" is what makes multiple regression powerful, and what makes coefficients change when you add or remove correlated variables.
 
-## The assumptions (LINE)
+## Going deeper: the assumptions (LINE)
 - **L**inearity: the relationship really is linear in the parameters.
 - **I**ndependence: errors aren't correlated (violated by time series and repeated users).
 - **N**ormality of errors: matters for small-sample p-values, not for the estimates.
@@ -274,7 +274,7 @@ Each coefficient βⱼ is the expected change in y for a one-unit change in xⱼ
 
 You check them with residual plots: residuals vs fitted values should look like a shapeless cloud.
 
-## Reading regression output
+## Going deeper: reading regression output
 - **Coefficient**: effect size in the units of y.
 - **Standard error, t, p-value**: is the coefficient distinguishable from zero?
 - **R²**: share of variance explained. It always rises when you add variables; **adjusted R²** penalises complexity.

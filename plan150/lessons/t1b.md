@@ -21,10 +21,10 @@ Every time you've built a pivot table (rows = city, values = sum of fare) you've
 | Pivot with columns = hour | `df.pivot_table(index="city", columns="hour", values="fare", aggfunc="sum")` |
 | a helper column "fare ÷ city total" | `df["fare"] / df.groupby("city")["fare"].transform("sum")` |
 
-## Why transform is a feature-engineering superpower
+## Going deeper: why transform is a feature-engineering superpower
 Many of the best features in real models are **"this row compared with its group"**: a customer's spend vs the average in their city, a transaction amount vs that user's usual amount (fraud), a driver's rating vs the city median. `groupby(...).transform("mean")` gives you the group value aligned to every row in one line, ready for subtraction or division.
 
-## Aggregation pitfalls
+## Going deeper: aggregation pitfalls
 - **NaN keys are dropped by default.** Rows with a missing city silently vanish from `groupby("city")`. Use `dropna=False` to see them.
 - **Mean of means is not the overall mean** unless groups are the same size. To average rates across groups, weight by group size, or recompute from totals.
 - **Simpson's paradox**: a trend can reverse when you aggregate. A treatment can look better in every subgroup yet worse overall because the groups differ in size. Always ask what's driving the mix.
@@ -74,7 +74,7 @@ A join combines two tables by matching **keys**. Before any join, answer two que
 - **Outer**: every row from both sides.
 - **Anti-join** (left join, then keep rows where the right side is missing): "users who never ordered", "products never sold". pandas: `merge(..., how="left", indicator=True)` then filter `_merge == "left_only"`.
 
-## Tidy data
+## Going deeper: tidy data
 Hadley Wickham's tidy-data principles: **each variable is a column, each observation is a row, each type of observational unit is a table**. Most cleaning is converting messy data into this shape. Wide format (one column per month) is good for humans and spreadsheets; long format (a month column and a value column) is good for groupby, plotting and modelling. `melt` goes wide → long; `pivot` goes long → wide.
 
 ## Dates and strings
@@ -117,7 +117,7 @@ $$ FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY �
 
 This order explains classic errors: you can't use a SELECT alias in WHERE (SELECT hasn't run yet), and you can't filter an aggregate in WHERE (grouping hasn't happened). That's what HAVING is for.
 
-## Indexes, briefly
+## Going deeper: indexes, briefly
 An index is a sorted lookup structure (usually a B-tree) on one or more columns, like the index of a book. It turns a full table scan, O(n), into a search, O(log n). Filtering and joining on indexed columns is fast; wrapping an indexed column in a function (`WHERE YEAR(order_date) = 2025`) can prevent the index from being used. Use a range instead: `WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01'`.
 
 ## COUNT and NULL
@@ -136,7 +136,7 @@ An index is a sorted lookup structure (usually a B-tree) on one or more columns,
 > All rows; rows where col isn't NULL; and the number of distinct non-NULL values of col.
 
 === 11
-## Join algorithms (what the database actually does)
+## Going deeper: join algorithms (what the database actually does)
 Knowing how joins execute helps you write fast queries and answer senior-level questions:
 - **Nested loop join**: for each row of one table, look up matches in the other. Fast when one side is small and the other has an index on the key.
 - **Hash join**: build a hash table on the smaller table's key, then stream the larger table through it. The default for big analytic joins.
@@ -160,7 +160,7 @@ In SQL, a comparison with NULL is neither true nor false; it's **UNKNOWN**, and 
 
 `COALESCE(a, b)` returns the first non-NULL value: the standard way to turn missing into 0 or "unknown" for reporting.
 
-## Correlated subqueries vs joins
+## Going deeper: correlated subqueries vs joins
 A **correlated subquery** refers to the outer query and conceptually runs once per outer row ("employees earning more than their department's average"). Modern optimisers often rewrite them as joins, but a window function (`AVG(salary) OVER (PARTITION BY dept)`) is usually clearer and faster. Knowing all three formulations, and when each reads best, is what interviewers look for.
 
 ## Self-joins
@@ -195,7 +195,7 @@ Window functions do what you'd do in Excel with a helper column that looks at ot
 | previous row `=B1` | `LAG(x) OVER (ORDER BY date)` |
 | same, restarted for each customer | add `PARTITION BY customer_id` |
 
-## The default frame trap
+## Going deeper: the default frame trap
 When you add ORDER BY inside OVER without a frame, the default frame is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`. That gives a **running** total, not a partition total, and with `RANGE`, tied ORDER BY values are included together. Be explicit with `ROWS BETWEEN` when it matters.
 
 ## Ranking functions compared
@@ -248,7 +248,7 @@ To find streaks of consecutive days, subtract a row number from the date. Within
 
 $$ date − ROW_NUMBER() OVER (PARTITION BY user ORDER BY date)  = constant within a streak
 
-## Percentiles
+## Going deeper: percentiles
 Means are distorted by outliers; product metrics (session length, order value, delivery time) are usually reported as medians and P90/P95. Many warehouses offer `PERCENTILE_CONT`; when not, the window-function method from today's lesson (row numbers and counts) works everywhere.
 
 @video v:Ww71knvhQ-s|SQL Window Functions: RANK, DENSE_RANK, ROW_NUMBER, LEAD, LAG|techTFQ|25 min|Revise ROW_NUMBER and LAG: cohorts, streaks and funnels are built on them.
