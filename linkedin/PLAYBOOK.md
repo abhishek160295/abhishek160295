@@ -21,6 +21,7 @@ The user's rule: every LinkedIn post copies **Karina Samsonova's LinkedIn style*
 - Short sentences, plain English, no hype words.
 - End with exactly one of: proof, a question to carry, or a share line ("Send this to the friend who…").
 - At most 1 promotional post in 10.
+- Concept and tier-list posts end with a P.S. line like hers: "P.S. I explain one data topic simply every day. Follow The Data Guy so the next one reaches you." Once the user gives a newsletter or Topmate link, add it there.
 
 ## Visuals (Karina's 3 looks, branded "The Data Guy")
 1. **Hand-drawn decision card** (template days/2026-12-18/card2.html): Kalam/Patrick Hand, warm white, blue rounded boxes, green code pill, orange output pill, a yellow takeaway note.
