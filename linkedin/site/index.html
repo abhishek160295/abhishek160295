@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LinkedIn daily posts</title>
-<meta name="claude:search" content="A daily posting desk with three ready LinkedIn posts for a data education creator. Each post shows its posting time, the full text with a Copy button and its image. It looks like a clean editorial content calendar, also known as a social media queue.">
+<meta name="claude:search" content="A daily posting desk with three ready LinkedIn posts for a data education creator. Each post shows its posting time, the full text with a Copy button, its image or moving video, and Download buttons. It looks like a clean editorial content calendar, also known as a social media queue.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#FBF6EE,#15130f);--card:light-dark(#fff,#1f1c17);--ink:light-dark(#141414,#efe9df);--mut:light-dark(#6b604f,#b3a891);--line:light-dark(#d9ccb6,#3a342a);--red:light-dark(#B3121B,#ff6b6b)}
@@ -22,17 +22,17 @@ button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;background:
 button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 img{max-width:100%;display:block;border:1px solid var(--line)}
 .note{font-size:14px;color:var(--mut);margin-top:8px}
-.noimg{border:1px dashed var(--line);padding:24px;color:var(--mut)}
+.dl{display:flex;flex-wrap:wrap;gap:8px}.dl button{background:var(--red);color:#fff;margin:10px 0 0}video{width:100%;display:block;border:1px solid var(--line);margin-bottom:10px}.noimg{border:1px dashed var(--line);padding:24px;color:var(--mut)}
 </style></head><body>
-<header><h1 id="h">Today's 3 LinkedIn posts</h1><p>Copy the text, save the image (long-press on phone), post at the time shown. Leave at least 4 hours between posts.</p></header>
+<header><h1 id="h">Today's 3 LinkedIn posts</h1><p>Copy the text, tap Download for the image or video, post at the time shown. Leave at least 4 hours between posts.</p></header>
 <div id="list">Loading posts…</div>
 <script>
 {const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 fetch('posts.json').then(r=>r.json()).then(d=>{
  const dt=new Date(d.date+'T00:00:00');document.getElementById('h').textContent='LinkedIn posts · '+dt.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
  const L=document.getElementById('list');
- L.innerHTML=d.posts.map((p,i)=>`<article><div><div class="top"><span class="slot">${esc(p.slot)}</span><span class="pil">Post ${i+1} · ${esc(p.pillar)}</span></div><h2>${esc(p.title)}</h2><button data-i="${i}">Copy text</button><pre>${esc(p.text)}</pre></div><div>${p.image?`<img src="${esc(p.image)}" alt="${esc(p.title)}">`:`<div class="noimg">No image. Karina posts her roadmaps as text with a link preview.</div>`}<div class="note">${esc(p.note)}</div></div></article>`).join('');
- L.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(d.posts[b.dataset.i].text);b.textContent='Copied ✓'}catch{b.textContent='Select the text below to copy'}setTimeout(()=>b.textContent='Copy text',2000)});
+ L.innerHTML=d.posts.map((p,i)=>`<article><div><div class="top"><span class="slot">${esc(p.slot)}</span><span class="pil">Post ${i+1} · ${esc(p.pillar)}</span></div><h2>${esc(p.title)}</h2><button data-i="${i}">Copy text</button><pre>${esc(p.text)}</pre></div><div>${p.video?`<video src="${esc(p.video)}" autoplay muted loop playsinline controls></video>`:''}${p.image?`<img src="${esc(p.image)}" alt="${esc(p.title)}">`:''}${!p.image&&!p.video?`<div class="noimg">No image. Karina posts her roadmaps as text with a link preview.</div>`:''}<div class="dl">${p.video?`<button data-f="${esc(p.video)}">Download video (MP4)</button>`:''}${p.image?`<button data-f="${esc(p.image)}">Download image (PNG)</button>`:''}</div><div class="note">${esc(p.note)}</div></div></article>`).join('');
+ L.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){const t=b.textContent;try{const dl=await window.claude?.use?.('downloads');if(!dl)throw{code:'unavailable'};const blob=await (await fetch(b.dataset.f)).blob();await dl.save({filename:'thedataguy-'+b.dataset.f.split('/').pop(),data:blob});b.textContent='Saved ✓'}catch(err){b.textContent=err&&err.code==='declined'?'Cancelled':(err&&err.code==='host_unavailable'?'Open in a browser to save':'Long-press the picture to save')}setTimeout(()=>b.textContent=t,2500);return}try{await navigator.clipboard.writeText(d.posts[b.dataset.i].text);b.textContent='Copied ✓'}catch{b.textContent='Select the text below to copy'}setTimeout(()=>b.textContent='Copy text',2000)});
  addEventListener('claude:export',e=>e.detail.setRows('#list',d.posts.map(p=>({Time:p.slot,Pillar:p.pillar,Title:p.title,Text:p.text}))));
 }).catch(()=>{document.getElementById('list').textContent='Could not load posts.json.'});}
 </script></body></html>

@@ -28,6 +28,7 @@ The user's rule: every LinkedIn post copies **Karina Samsonova's LinkedIn style*
 2. **Editorial newspaper card** (template days/2026-12-18/card3.html): cream #FBF6EE, a masthead "THE DATA GUY | <SECTION> | VOL. 01 · <date>", a black serif headline with the key phrase in red #B3121B, an italic dek with a red bar, a ruled table with dark-green number boxes and highlighted phrases.
 3. **Tier list** (red/orange/yellow/green rows). Use text tiles only, since remote cover images can't be loaded.
 - Roadmap posts are text only (LinkedIn shows a link preview).
+- The 6:30 PM post always also gets a moving MP4: `node animate.js days/<date>/card3.html site/img/<date>-3.mp4` (blocks slide in, highlights sweep, 4s hold). Set "video" in posts.json. LinkedIn autoplays native video muted in the feed.
 - 1080×1350. Every card is filled top to bottom (render.js prints the gap; it must be about 0). Body text 22px or larger.
 - Every number in a card comes from a real run (Python/sqlite3/pandas) done that day.
 
