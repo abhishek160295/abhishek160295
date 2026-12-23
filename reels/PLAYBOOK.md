@@ -28,6 +28,12 @@ Length 10 to 14s: setup on screen at 0s, divergence by about 3s, payoff around 7
 - All content between y=300 and y=1450 (Instagram's header and caption cover the rest).
 - End by holding on the payoff, then a 0.25s fade so the loop restarts cleanly.
 
+## Cinematic tier (from 013 on)
+
+- One continuous shot with a slow camera push, parallax and a sky that shifts with the emotion.
+- Solid figures (`human()`), not thin sticks.
+- Every reel ships with an original soundtrack via `meta.score` (`engine/score.mjs`); it can be muted in Instagram if a trending audio is preferred.
+
 ## Story structures (rotate them)
 
 1. **Split comparison:** 2 or 3 rows, same situation, different behaviour, different result. The winning row lands last with green glow and a burst.

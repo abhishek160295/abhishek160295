@@ -520,3 +520,46 @@ function gaze(ctx, a, b, o = {}) {
 
 // Standard split-row floor: glossy line.
 function floorLine(ctx, g) { fadeLine(ctx, 80, W - 80, g, { alpha: 0.35, width: 3 }); }
+
+// ---------- cinematic ----------
+
+// Solid figure with tapered limbs and a rim glow. Same poses as figure().
+// o: scale, dir, color, glow, alpha, lift, head (head size multiplier for children).
+function human(ctx, x, groundY, pose, o = {}) {
+  const s = o.scale || 1, dir = o.dir || 1, P = pose;
+  const color = o.color || '#F4F4F6', glow = o.glow ?? 16, alpha = o.alpha ?? 1;
+  const T = 48 * s, S = 48 * s, TOR = 70 * s, U = 36 * s, F = 34 * s, HR = 19 * s * (o.head || 1);
+  const down = (a, len) => [Math.sin(a) * dir * len, Math.cos(a) * len];
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+  const legs = ['L', 'R'].map((k) => {
+    const knee = down(P['t' + k], T);
+    return { knee, foot: add(knee, down(P['s' + k], S)) };
+  });
+  const lowest = P.sit ? 0 : Math.max(legs[0].foot[1], legs[1].foot[1]);
+  const hip = [x, groundY - 7 * s - (P.sit && o.seat ? Math.max(o.seat, lowest) : lowest) - (P.bob || 0) - (o.lift || 0)];
+  const neck = [hip[0] + Math.sin(P.lean) * dir * TOR, hip[1] - Math.cos(P.lean) * TOR];
+  const head = [neck[0] + Math.sin(P.lean) * dir * (HR + 7 * s), neck[1] - Math.cos(P.lean) * (HR + 7 * s)];
+  const sh = [lerp(neck[0], hip[0], 0.12), lerp(neck[1], hip[1], 0.12)];
+  const arms = ['L', 'R'].map((k) => {
+    const elbow = add(sh, down(P['a' + k], U));
+    return { elbow, hand: add(elbow, down(P['f' + k], F)) };
+  });
+  const capsule = (c, a, b, ra, rb) => {
+    const an = Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2;
+    c.moveTo(a[0] + Math.cos(an) * ra, a[1] + Math.sin(an) * ra);
+    c.arc(a[0], a[1], ra, an, an + Math.PI);
+    c.arc(b[0], b[1], rb, an + Math.PI, an + Math.PI * 2);
+    c.closePath();
+  };
+  const limb = (pts, radii, tint) => fill(ctx, (c) => {
+    for (let i = 1; i < pts.length; i++) capsule(c, pts[i - 1], pts[i], radii[i - 1] * s, radii[i] * s);
+  }, { color: tint, glow, alpha });
+  const far = mix(color, '#000000', 0.32);
+  const leg = (l, tint) => limb([hip, add(hip, l.knee), add(hip, l.foot)], [10, 8, 5.5], tint);
+  const arm = (a, tint) => limb([sh, a.elbow, a.hand], [7.5, 6, 4.5], tint);
+  leg(legs[1], far); arm(arms[1], far);
+  limb([hip, neck], [12.5, 15], color);
+  fill(ctx, (c) => c.arc(head[0], head[1], HR, 0, Math.PI * 2), { color, glow, alpha });
+  leg(legs[0], color); arm(arms[0], color);
+  return { hip, neck, head, hands: arms.map((a) => a.hand), feet: legs.map((l) => add(hip, l.foot)) };
+}

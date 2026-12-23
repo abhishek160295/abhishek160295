@@ -14,6 +14,7 @@
 | 010 | Excuses | Split | TIRED/LATER/NO TIME/MONDAY blocks stack into a wall vs shatter as he walks through | red / green |
 | 011 | Empty Cup | Split | Golden lesson pours from a book: full "I KNOW" cup spills it, empty cup fills gold | gold, charcoal |
 | 012 | The Door | Split (reveal) | Huge spiky shadow behind a door; one backs away, one opens it to find a tiny fuzzball and a candle | red / gold |
+| 013 | The Last 7% | One cinematic shot | 100 fireflies = time with a parent, leaving as the child grows from 5 to 30; walk, bench, same hand-hold | gold, dusk sky |
 
 ## Already done by reference pages (don't copy these concepts)
 Overthinker vs Doer (bows) · 92/7/1% archers · Comfort/Fear/Learning/Growth zones · Motivation vs Discipline push-ups · Hard now/Easy later carts · Failure vs not failure (basketball) · Work hard/smart/both · Think-Write-Prioritize-Start · Life is like an arrow · Quits at 99 vs Hits 100 (rock) · Doing it motivated vs unmotivated · Book vs Phone portals (what you consume)

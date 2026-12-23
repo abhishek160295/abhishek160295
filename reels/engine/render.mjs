@@ -5,6 +5,7 @@ import { chromium } from 'playwright-core';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { spawn, execFileSync } from 'node:child_process';
 import path from 'node:path';
+import { writeScore } from './score.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const args = process.argv.slice(2);
@@ -34,7 +35,7 @@ function renderAt(t) {
   if (fade > 0) { ctx.globalAlpha = fade; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
 }`;
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {});
 for (const id of ids) {
   const file = path.join(root, 'scenes', `${id}.js`);
   if (!existsSync(file)) { console.error(`missing ${file}`); continue; }
@@ -50,7 +51,9 @@ for (const id of ids) {
   const out = path.join(outDir, `${id}.mp4`);
 
   const ffArgs = ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-'];
-  if (music) ffArgs.push('-stream_loop', '-1', '-i', music, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-shortest');
+  let track = music;
+  if (!track && meta.score) writeScore(meta.score, meta.duration, (track = path.join(outDir, `${id}.wav`)));
+  if (track) ffArgs.push('-stream_loop', '-1', '-i', track, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-shortest');
   ffArgs.push('-c:v', 'libx264', '-preset', fast ? 'veryfast' : 'slow', '-crf', '15', '-tune', 'animation',
     '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-movflags', '+faststart', out);
   const ff = spawn('ffmpeg', ffArgs, { stdio: ['pipe', 'inherit', 'inherit'] });
