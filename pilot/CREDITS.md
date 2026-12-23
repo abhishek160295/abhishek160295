@@ -39,3 +39,11 @@ I was halving the ElevenLabs number. The figure shown when a generation starts (
 | memory, invisible | ~5.7k / ~5.3k | likely about double, **~11k each** |
 
 All of these were over the 8,000 cap. New rule: quote the start/estimate figure as the cost, never halve it.
+
+## 30 Days Awake (Dec 2026)
+| Item | Credits |
+|---|---|
+| Voice (Kokoro, offline) | 0 |
+| Music and SFX (own code, `awake/score.py`) | 0 |
+| Thumbnails (30 Days Awake + 100% Brain, own code) | 0 |
+| **ElevenLabs total** | **0** |

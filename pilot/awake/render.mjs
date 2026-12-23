@@ -1,0 +1,12 @@
+// node render.mjs still <outdir> <scale> f1 f2 ...   |   node render.mjs seg <out.mp4> <from> <to>
+import { createRequire } from 'node:module'; import fs from 'node:fs'; import { spawn } from 'node:child_process';
+const require = createRequire(import.meta.url); let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
+const [mode, out, ...a] = process.argv.slice(2); const b = await pw.chromium.launch(); const p = await b.newPage({ viewport: { width: 640, height: 360 } });
+p.on('pageerror', (e) => console.log('PAGEERR', e.message));
+await p.setContent('<canvas id=c width=1920 height=1080></canvas><canvas id=s></canvas><p style="font:900 20px Inter">x</p>'); await p.addScriptTag({ content: 'const LINES=' + fs.readFileSync('../src/awake/lines.json', 'utf8') + ';' + fs.readFileSync('lib.js', 'utf8') + '\n' + fs.readFileSync(process.env.FILM ?? 'film.js', 'utf8') + ';window.frame=frame;window.SHOTS=SHOTS' });
+if (mode === 'still') { fs.mkdirSync(out, { recursive: true }); const fr = a.slice(1).map(Number), s = +a[0];
+  for (const f of fr) { const u = await p.evaluate(([f, s]) => { const c = document.getElementById('c'); frame(c.getContext('2d'), f); if (s === 1) return c.toDataURL('image/jpeg', .92); const d = document.getElementById('s'); d.width = 1920 * s; d.height = 1080 * s; d.getContext('2d').drawImage(c, 0, 0, d.width, d.height); return d.toDataURL('image/jpeg', .85); }, [f, s]); fs.writeFileSync(`${out}/f${String(f).padStart(5, '0')}.jpg`, Buffer.from(u.split(',')[1], 'base64')); }
+} else { const [A, B] = a.map(Number); const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', '30', '-i', '-', '-vf', 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-threads', '1', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+  for (let f = A; f < B; f++) { const u = await p.evaluate((f) => { const c = document.getElementById('c'); frame(c.getContext('2d'), f); return c.toDataURL('image/jpeg', .95); }, f); if (!ff.stdin.write(Buffer.from(u.split(',')[1], 'base64'))) await new Promise((r) => ff.stdin.once('drain', r)); if ((f - A) % 300 === 0) console.log(out, f - A, '/', B - A); }
+  ff.stdin.end(); await new Promise((r) => ff.on('close', r)); }
+await b.close();

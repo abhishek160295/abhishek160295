@@ -1,6 +1,6 @@
 # Upload package: What If You Used 100% of Your Brain?
 
-File: `pilot/out/brain-episode-youtube.mp4` · Thumbnail: not made yet (needs your OK, see bottom)
+File: `pilot/out/brain-episode-youtube.mp4` · Thumbnail: `out/thumb-100-brain.jpg`
 
 ## When to publish
 Monday 2 Nov, 6:00 PM IST (4 days after the see-future episode). Upload by 4:00 PM and schedule it.
@@ -53,6 +53,6 @@ what if, what if you used 100% of your brain, 100% of your brain, 10 percent bra
 - End screen: last 15 s, the see-future episode + subscribe.
 - Playlist: "What If".
 
-## Thumbnail (not made)
+## Thumbnail: `out/thumb-100-brain.jpg`
 Plan: glowing brain-city at night, every window lit, meter at 100% in red, text "100% BRAIN" (white + yellow) added in code.
 Cost: about 190 ElevenLabs credits for one image (that is ElevenLabs' own figure from the last thumbnail; I'll run the free estimate first and show you the exact number before anything is spent).

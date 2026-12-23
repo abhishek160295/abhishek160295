@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 TOTAL=$(npx tsx -e "import {TOTAL_FRAMES} from './src/ep/timing'; console.log(TOTAL_FRAMES)")
 CH=1500
 mkdir -p out/chunks
-B=/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell
+B=/opt/pw-browsers/chromium_headless_shell
 [ -d out/bundle ] || npx remotion bundle src/index.ts --out-dir out/bundle > out/chunks/bundle.log 2>&1
 i=0
 for ((s=0; s<TOTAL; s+=CH)); do

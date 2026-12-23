@@ -879,3 +879,18 @@ export const BrainEpisode: React.FC = () => {
   );
 };
 export { TOTAL_FRAMES as BRAIN_FRAMES };
+
+/** thumbnail art (text goes on in thumb_overlay) */
+export const BrainThumbArt: React.FC = () => (
+  <AbsoluteFill>
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+      <Defs />
+      <g transform="translate(380 -40) scale(0.85)"><BrainCity lit={1} labels={false} white={0.15} /></g>
+      <rect width={W} height={H} fill="url(#thumbFade)" />
+      <defs><linearGradient id="thumbFade" x1="0" x2="1"><stop offset="0" stopColor="#0B0620" stopOpacity={1} /><stop offset="0.42" stopColor="#0B0620" stopOpacity={0.9} /><stop offset="0.62" stopColor="#0B0620" stopOpacity={0} /></linearGradient></defs>
+      {Array.from({ length: 14 }, (_, i) => <path key={i} d={`M${1350 + rnd(i) * 400} ${200 + rnd(i, 2) * 500} l${(rnd(i, 3) - 0.5) * 160} ${-60 - rnd(i, 4) * 80} l40 30 l${(rnd(i, 5) - 0.5) * 140} ${-70}`} stroke="#FFF2A8" strokeWidth={10} fill="none" strokeLinecap="round" filter="url(#glow)" />)}
+      <At x={1530} y={1150} s={3.4}><Neil mood="shock" /></At>
+      <g transform="translate(1180 30) scale(1.4) translate(-1370 0)"><Meter p={1} /></g>
+    </svg>
+  </AbsoluteFill>
+);
