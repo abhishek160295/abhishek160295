@@ -1,0 +1,2 @@
+# bash mix.sh <vo.wav> <bed.wav> <out.wav>   (voice chain, bed dip before the day-14 scare, master to -14 LUFS)
+ffmpeg -y -v error -i $1 -i $2 -filter_complex "[0]highpass=f=75,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=140:makeup=2.4,aformat=channel_layouts=stereo[v];[1]volume='if(between(t,159.4,189.97),0.55,1.12)':eval=frame[b];[v][b]amix=inputs=2:normalize=0,alimiter=limit=0.84:level=0,volume=-0.4dB" -ar 48000 $3
