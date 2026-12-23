@@ -55,4 +55,4 @@ what if, what if you used 100% of your brain, 100% of your brain, 10 percent bra
 
 ## Thumbnail: `out/thumb-100-brain.jpg`
 Plan: glowing brain-city at night, every window lit, meter at 100% in red, text "100% BRAIN" (white + yellow) added in code.
-Cost: about 190 ElevenLabs credits for one image (that is ElevenLabs' own figure from the last thumbnail; I'll run the free estimate first and show you the exact number before anything is spent).
+Made in code from the episode art. Cost: 0 credits.
