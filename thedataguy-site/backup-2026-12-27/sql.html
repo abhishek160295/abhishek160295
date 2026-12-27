@@ -1,0 +1,83 @@
+<!--{"title": "16 SQL interview problems with answers, easy to hard (free) | The Data Guy", "desc": "16 SQL problems asked in real data analyst rounds: 2nd highest salary, duplicates, running totals, top N per group, moving averages. Answers in PostgreSQL.", "src": "sql", "card": "16 SQL problems that decide your offer", "sub": "Easy to hard. Write your query first, then check mine.", "section": "Interview Prep", "date": "2026-09-26", "topic": "SQL"}-->
+[[STRIP]]
+<style>.ans summary{cursor:pointer;display:inline-block;margin:6px 0 4px;padding:7px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--ye);font:700 13px var(--mono);list-style:none}.ans summary::-webkit-details-marker{display:none}.ans[open] summary{background:var(--mi)}</style>
+<section class="hero"><div><p class="tag">Free · SQL interview</p><h1>16 SQL problems that decide your offer</h1><p class="lead">Asked in real rounds. Easy to hard. Write your query first, then tap to check mine.</p><div class="row"><a class="btn pri" href="#p1">Start problem 1</a><a class="btn" href="/practice">Run SQL live</a></div></div><div class="cov"><span class="cov-dg">DG</span><span class="tag">SQL</span><b>16 problems, answers hidden</b><i>16</i><span class="cov-h">@thedataguy16</span></div></section>
+[[AD]]
+<article class="res" id="p1">
+<div class="intro"><p>Don't read the answers first. Cover the query, write your own, then compare.</p><p>If you can do all 16 in one sitting, you're ahead of most people applying for the same role.</p><p>Solve 4 a day. Answers are in PostgreSQL.</p></div>
+<section class="blk"><h2>Easy: <em>Warm up. 2 min each.</em></h2><ol class="items"><li><span class="n">01</span><div><h3>2nd highest salary</h3><details class="ans"><summary>Show my answer</summary><pre class="code" data-lang="sql"><code>SELECT MAX(salary) FROM employees
+WHERE salary &lt; (SELECT MAX(salary)
+                FROM employees);</code></pre></details></div></li><li><span class="n">02</span><div><h3>Employees earning more than their manager</h3><details class="ans"><summary>Show my answer</summary><pre class="code" data-lang="sql"><code>SELECT e.name
+FROM employees e
+JOIN employees m
+  ON e.manager_id = m.emp_id
+WHERE e.salary &gt; m.salary;</code></pre></details></div></li><li><span class="n">03</span><div><h3>Duplicate emails</h3><details class="ans"><summary>Show my answer</summary><pre class="code" data-lang="sql"><code>SELECT email, COUNT(*)
+FROM users
+GROUP BY email
+HAVING COUNT(*) &gt; 1;</code></pre></details></div></li><li><span class="n">04</span><div><h3>Customers who never ordered</h3><details class="ans"><summary>Show my answer</summary><pre class="code" data-lang="sql"><code>SELECT c.name
+FROM customers c
+LEFT JOIN orders o
+  ON c.id = o.customer_id
+WHERE o.order_id IS NULL;</code></pre></details></div></li><li><span class="n">05</span><div><h3>Each customer&#x27;s first order date</h3><details class="ans"><summary>Show my answer</summary><pre class="code" data-lang="sql"><code>SELECT customer_id, MIN(order_date)
+FROM orders
+GROUP BY customer_id;</code></pre></details></div></li><li><span class="n">06</span><div><h3>Repeat customers</h3><details class="ans"><summary>Show my answer</summary><pre class="code" data-lang="sql"><code>SELECT customer_id
+FROM orders
+GROUP BY customer_id
+HAVING COUNT(*) &gt; 1;</code></pre></details></div></li></ol></section>
+[[PRODUCT:SQL is Day 22-45 of the 90-Day System.]]
+[[AD]]
+<section class="blk"><h2>Medium: <em>Now it gets real.</em></h2><ol class="items"><li><span class="n">07</span><div><h3>Highest paid in each department</h3><details class="ans"><summary>Show my answer</summary><pre class="code" data-lang="sql"><code>SELECT dept, name, salary
+FROM employees
+WHERE (dept, salary) IN (
+  SELECT dept, MAX(salary)
+  FROM employees GROUP BY dept);</code></pre></details></div></li><li><span class="n">08</span><div><h3>Departments above company average</h3><details class="ans"><summary>Show my answer</summary><pre class="code" data-lang="sql"><code>SELECT dept, AVG(salary)
+FROM employees GROUP BY dept
+HAVING AVG(salary) &gt;
+  (SELECT AVG(salary) FROM employees);</code></pre></details></div></li><li><span class="n">09</span><div><h3>Running total of revenue</h3><details class="ans"><summary>Show my answer</summary><pre class="code" data-lang="sql"><code>SELECT order_date, amount,
+  SUM(amount) OVER (
+    ORDER BY order_date) AS running_total
+FROM orders;</code></pre></details></div></li><li><span class="n">10</span><div><h3>% share of total revenue</h3><details class="ans"><summary>Show my answer</summary><pre class="code" data-lang="sql"><code>SELECT customer_id,
+  SUM(amount) * 100.0 /
+  SUM(SUM(amount)) OVER () AS pct
+FROM orders GROUP BY customer_id;</code></pre></details></div></li></ol></section>
+<section class="blk"><h2>Hard: <em>The offer round.</em></h2><ol class="items"><li><span class="n">11</span><div><h3>3rd highest salary per department</h3><details class="ans"><summary>Show my answer</summary><pre class="code" data-lang="sql"><code>WITH r AS (
+  SELECT name, dept, salary,
+    DENSE_RANK() OVER (
+      PARTITION BY dept
+      ORDER BY salary DESC) AS rk
+  FROM employees)
+SELECT * FROM r WHERE rk = 3;</code></pre></details></div></li><li><span class="n">12</span><div><h3>Top 3 products per category</h3><details class="ans"><summary>Show my answer</summary><pre class="code" data-lang="sql"><code>WITH r AS (
+  SELECT category, product, sales,
+    ROW_NUMBER() OVER (
+      PARTITION BY category
+      ORDER BY sales DESC) AS rn
+  FROM products)
+SELECT * FROM r WHERE rn &lt;= 3;</code></pre></details></div></li><li><span class="n">13</span><div><h3>Month-over-month revenue change</h3><details class="ans"><summary>Show my answer</summary><pre class="code" data-lang="sql"><code>WITH m AS (
+  SELECT DATE_TRUNC('month', order_date) mth,
+         SUM(amount) rev
+  FROM orders GROUP BY 1)
+SELECT mth, rev,
+  rev - LAG(rev) OVER (ORDER BY mth) chg
+FROM m;</code></pre></details></div></li><li><span class="n">14</span><div><h3>Pivot salary by department</h3><details class="ans"><summary>Show my answer</summary><pre class="code" data-lang="sql"><code>SELECT
+  SUM(CASE WHEN dept = 'Sales'
+      THEN salary END) AS sales,
+  SUM(CASE WHEN dept = 'HR'
+      THEN salary END) AS hr
+FROM employees;</code></pre></details></div></li><li><span class="n">15</span><div><h3>7-day moving average</h3><details class="ans"><summary>Show my answer</summary><pre class="code" data-lang="sql"><code>SELECT day, rev,
+  AVG(rev) OVER (
+    ORDER BY day
+    ROWS BETWEEN 6 PRECEDING
+    AND CURRENT ROW) AS ma7
+FROM daily_sales;</code></pre></details></div></li><li><span class="n">16</span><div><h3>Joined in the last 90 days</h3><details class="ans"><summary>Show my answer</summary><pre class="code" data-lang="sql"><code>SELECT name, join_date
+FROM employees
+WHERE join_date &gt;=
+  CURRENT_DATE - INTERVAL '90 days';</code></pre></details></div></li></ol></section>
+<section class="blk"><h2>How to <em>actually</em> use this</h2><div class="cmp"><div class="dont"><h3>Don't</h3><ul><li>Read answers first</li><li>Copy-paste queries</li><li>Skip the hard ones</li></ul></div><div class="do"><h3>Do</h3><ul><li>Solve, then compare</li><li>Say edge cases aloud</li><li>4 problems a day</li></ul></div></div></section>
+<div class="dl"><div><p class="tag">Practise live</p><h3>Run queries like these on real tables</h3>
+<a class="btn pri" href="/practice">Open the SQL playground</a>
+<p class="small">30 questions, checked instantly. Free, no sign-up.</p></div></div>
+</article>
+[[NEWSLETTER]]
+[[AD]]
+[[MORE]]
+[[AFTER:SQL is Day 22-45 of the 90-Day System.]]

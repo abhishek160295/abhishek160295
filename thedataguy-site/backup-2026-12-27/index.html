@@ -1,0 +1,65 @@
+<!--{"title":"The Data Guy | Free data analyst roadmaps, cheat sheets and interview prep","desc":"Free SQL, Excel, Power BI and Python roadmaps, cheat sheets and interview questions for freshers who want the data analyst job.","src":"home","bodyclass":"home"}-->
+<section class="hero-x">
+<div>
+<span class="chip ye">Free for freshers · No sign-up</span>
+<h1>Get hired as a <span class="u">data analyst</span>. <em>Start free.</em></h1>
+<p class="lead">Roadmaps, cheat sheets and real interview questions for SQL, Excel, Power BI and Python. Built for freshers from every city, not just the big ones.</p>
+<div class="row"><a class="btn or" href="#latest">Grab the free PDFs</a><a class="btn" href="/practice">Practise SQL now</a></div>
+<div class="proof"><span>SQL</span><span>Excel</span><span>Power BI</span><span>Python</span><span>Interview prep</span></div>
+</div>
+<div class="stage" aria-hidden="true">
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="win w1"><div class="win-h"><i></i><i></i><i></i><span>top_3.sql</span></div><pre>SELECT dept, name, salary
+FROM (
+  SELECT *, DENSE_RANK() OVER (
+    PARTITION BY dept
+    ORDER BY salary DESC) AS rk
+  FROM employees
+) t
+WHERE rk &lt;= 3;</pre></div>
+<div class="win w2"><div class="win-h"><i></i><i></i><i></i><span>result · 3 rows</span></div><table><tr><th>dept</th><th>name</th><th>salary</th></tr><tr><td>Sales</td><td>Riya</td><td>82K</td></tr><tr class="hot"><td>Data</td><td>Aman</td><td>95K</td></tr><tr><td>HR</td><td>Neha</td><td>61K</td></tr></table></div>
+<span class="sticker s1">100% free</span><span class="sticker s2">Interview-ready</span>
+<span class="kw">New PDFs<br>every<br>week</span>
+</div>
+</section>
+
+<section class="strip"><div><b>4</b><span>tools that get you hired</span></div><div><b>Free</b><span>every PDF, no sign-up</span></div><div><b>30</b><span>SQL questions you can run</span></div><div><b>Weekly</b><span>new drops</span></div></section>
+
+<a class="pgb" href="/practice"><div><span class="chip mi">New · SQL practice playground</span><h2>Write real SQL. <em>Get it checked instantly.</em></h2><p>30 interview questions on real tables. Runs in your browser, works on your phone. Keep a daily streak.</p><code>SELECT dept, COUNT(*) FROM employees GROUP BY dept;  ✓ Correct</code></div><span class="btn">Start practising →</span></a>
+
+<section class="sec" id="latest">
+<div class="sec-head"><div><span class="sec-no">01 · Fresh drops</span><h2>Latest free PDFs</h2><p>The newest roadmaps, cheat sheets and interview sets. Open one, read it here, download it in one tap.</p></div></div>
+[[CARDS:|6]]
+</section>
+
+[[PRODUCT:You've seen the free stuff.]]
+
+<section class="sec">
+<div class="sec-head"><div><span class="sec-no">02 · Start here</span><h2>Roadmaps</h2><p>What to learn, in what order, and for how long. No course hopping.</p></div><a class="sec-link" href="/roadmaps">All roadmaps →</a></div>
+[[CARDS:Roadmaps|3]]
+</section>
+
+[[AD]]
+
+<section class="sec">
+<div class="sec-head"><div><span class="sec-no">03 · Crack the round</span><h2>Interview Prep</h2><p>The questions they actually ask in analyst interviews, with short answers you can say out loud.</p></div><a class="sec-link" href="/interview-prep">All interview sets →</a></div>
+[[CARDS:Interview Prep|6]]
+</section>
+
+<section class="sec">
+<div class="sec-head"><div><span class="sec-no">04 · Keep it open</span><h2>Cheat Sheets</h2><p>One page. Every formula, shortcut and function you'll reach for daily.</p></div><a class="sec-link" href="/cheat-sheets">All cheat sheets →</a></div>
+[[CARDS:Cheat Sheets|3]]
+</section>
+
+<section class="sec">
+<div class="sec-head"><div><span class="sec-no">05 · Zero jargon</span><h2>Explained Simply</h2><p>SQL and Excel explained the way you'd explain them to a 5-year-old. Then it clicks.</p></div><a class="sec-link" href="/explained">See all →</a></div>
+[[CARDS:Explained Simply|3]]
+</section>
+
+<section class="sec">
+<div class="sec-head"><div><span class="sec-no">06 · How to use this site</span><h2>Three steps. Every day.</h2></div></div>
+<div class="steps"><div class="step"><b>1</b><h3>Pick one PDF</h3><p>Start with a roadmap. Don't open five tabs. One topic at a time.</p></div><div class="step"><b>2</b><h3>Type, don't read</h3><p>Every query and formula gets typed and run by you. Reading is not learning.</p></div><div class="step"><b>3</b><h3>Say it out loud</h3><p>Explain each answer like you're in the interview. That's how it sticks.</p></div></div>
+</section>
+
+[[NEWSLETTER]]
+[[AD]]
