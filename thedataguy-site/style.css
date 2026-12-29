@@ -270,9 +270,9 @@ th{background:var(--paper);color:#334155;font:600 12.5px Inter,sans-serif;letter
 @keyframes blink{50%{opacity:0}}
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.0)}50%{box-shadow:0 0 0 6px rgba(37,99,235,.12)}}
 .rv{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
-.hero-x>div:first-child>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+
 .hero-x>div:first-child>*:nth-child(2){animation-delay:.06s}.hero-x>div:first-child>*:nth-child(3){animation-delay:.12s}.hero-x>div:first-child>*:nth-child(4){animation-delay:.18s}.hero-x>div:first-child>*:nth-child(5){animation-delay:.24s}
-.hero>div:first-child>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.hero>div:first-child>*:nth-child(2){animation-delay:.06s}.hero>div:first-child>*:nth-child(3){animation-delay:.12s}.hero>div:first-child>*:nth-child(4){animation-delay:.18s}
+.hero>div:first-child>*:nth-child(2){animation-delay:.06s}.hero>div:first-child>*:nth-child(3){animation-delay:.12s}.hero>div:first-child>*:nth-child(4){animation-delay:.18s}
 .hero .cov{animation:rise .8s .15s cubic-bezier(.2,.7,.2,1) both;transition:transform .3s}.hero .cov:hover{transform:translateY(-4px)}
 .hero-x .stage{animation:rise .8s .2s cubic-bezier(.2,.7,.2,1) both}
 /* hero code window */
