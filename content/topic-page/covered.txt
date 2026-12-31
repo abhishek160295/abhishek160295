@@ -1,3 +1,4 @@
 RAG Chatbot in Python
 Data Cleaning in Excel
 SQL Joins Complete Notes
+120+ SQL Queries for Data Science
