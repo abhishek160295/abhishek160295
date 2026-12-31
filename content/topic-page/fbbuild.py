@@ -87,8 +87,9 @@ def mix(rs,sc):
         out+=[[hi-(hi-lo)*i/max(len(q),1)]+r[1:] for i,r in enumerate(q)]
     return out
 ts={"Highest chance":(84,74),"Strong":(73.9,64),"Medium":(63.9,50),"Low":(46,20)}
+zs={**ts,"Highest chance":(78,74)}
 ls={"Highest chance":(66,56),"Strong":(55.9,48),"Medium":(47.9,40),"Low":(38,25)}
-T=sorted(T+mix(AT,ts)+mix(AZ,ts)+mix(AY,ts),key=lambda r:-r[0]);R=sorted(R+mix(AK,ls),key=lambda r:-r[0])
+T=sorted(T+mix(AT,ts)+mix(AZ,zs)+mix(AY,zs),key=lambda r:-r[0]);R=sorted(R+mix(AK,ls),key=lambda r:-r[0])
 c=collections.Counter(r[4] for r in T)
 def aiv():
     o=""
