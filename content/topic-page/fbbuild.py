@@ -61,9 +61,9 @@ def view(rs,Bn):
             o+=f'<li data-s="{r[4][0]}"><button class="c" aria-label="{e(r[2])}" data-t="{e(r[2])}" style="--f:{fs}"><span>{"<br>".join(map(e,L))}</span></button><i>{k0[id(r)]}. {e(r[3])}{"" if r[4]=="New" else " · <b>"+r[4]+"</b>"}</i></li>'
         o+="</ol></section>"
     return o
-from ai import G,K,Z
-AT=[];AK=[];AZ=[]
-for n,l,to,lane in [(n,l,AT,'AI topic') for n,l in G]+[(n,l,AZ,'AI buzzword') for n,l in Z]:
+from ai import G,K,Z,Y
+AT=[];AK=[];AZ=[];AY=[]
+for n,l,to,lane in [(n,l,AT,'AI topic') for n,l in G]+[(n,l,AZ,'AI buzzword') for n,l in Z]+[(n,l,AY,'AI concept') for n,l in Y]:
     for x in l.split("|"):
         z="Part 2" if x[-1]=="*" else "Passed before" if x[-1]=="^" else "New"
         x=x.rstrip("*^");t=x.rstrip("+!")
@@ -71,16 +71,16 @@ for n,l,to,lane in [(n,l,AT,'AI topic') for n,l in G]+[(n,l,AZ,'AI buzzword') fo
 for n,l in K:
     for x in l.split("|"): AK.append([n,0,x[:-1] if x[-1]=="~" else x+" From Basic to Advanced","AI big list","New","AI list"])
 assert len(AT)==100 and len(AK)==50,(len(AT),len(AK))
-assert len(AZ)==60,len(AZ)
-al=[r[2].lower() for r in T+R+AT+AK+AZ];dd=[k for k,v in collections.Counter(al).items() if v>1];assert not dd,dd
+assert len(AZ)==len(AY)==60,(len(AZ),len(AY))
+al=[r[2].lower() for r in T+R+AT+AK+AZ+AY];dd=[k for k,v in collections.Counter(al).items() if v>1];assert not dd,dd
 # covered.txt: one title per line, exactly as shown on the page
 cov={x.strip().lower() for x in open('covered.txt') if x.strip()}
 miss=cov-set(al);assert not miss,("not found",miss)
-T,R,AT,AK,AZ=[[r for r in q if r[2].lower() not in cov] for q in(T,R,AT,AK,AZ)]
+T,R,AT,AK,AZ,AY=[[r for r in q if r[2].lower() not in cov] for q in(T,R,AT,AK,AZ,AY)]
 c=collections.Counter(r[4] for r in T)
 def aiv():
     o=""
-    for ti,rs in(("AI buzzwords",AZ),("AI topics",AT),("AI big lists",AK)):
+    for ti,rs in(("AI buzzwords",AZ),("AI concepts",AY),("AI topics",AT),("AI big lists",AK)):
         k=0
         for n in dict.fromkeys(r[0] for r in rs):
             q=[r for r in rs if r[0]==n];o+=f"<section><h3>{ti}: {n.lower()}</h3><p>{len(q)} covers</p><ol>"
@@ -89,16 +89,16 @@ def aiv():
                 o+=f'<li data-s="{r[4][0]}"><button class="c" aria-label="{e(r[2])}" data-t="{e(r[2])}" style="--f:{fs}"><span>{"<br>".join(map(e,L))}</span></button><i>{k}. {r[3]}{"" if r[4]=="New" else " · <b>"+r[4]+"</b>"}</i></li>'
             o+="</ol></section>"
     return o
-for i,r in enumerate(AT+AK+AZ,1): r[1]=i
+for i,r in enumerate(AT+AK+AZ+AY,1): r[1]=i
 print(c,collections.Counter(r[4] for r in AT))
 p=open('fbtpl.html').read()
-for k,v in {"@C@":aiv(),"@N@":len(T)+len(R)+len(AT)+len(AK)+len(AZ),"@NT@":len(T),"@NB@":len(R),"@NC@":len(AT)+len(AK)+len(AZ),"@A@":view(T,TB),"@B@":view(R,HB),"@NEW@":c["New"],"@P2@":c["Part 2"],"@PASS@":c["Passed before"],"@MADE@":c["Made twice"]+c["Already made"]}.items(): p=p.replace(k,str(v))
+for k,v in {"@C@":aiv(),"@N@":len(T)+len(R)+len(AT)+len(AK)+len(AZ)+len(AY),"@NT@":len(T),"@NB@":len(R),"@NC@":len(AT)+len(AK)+len(AZ)+len(AY),"@A@":view(T,TB),"@B@":view(R,HB),"@NEW@":c["New"],"@P2@":c["Part 2"],"@PASS@":c["Passed before"],"@MADE@":c["Made twice"]+c["Already made"]}.items(): p=p.replace(k,str(v))
 open('index.html','w').write(p)
 from openpyxl import Workbook
 from openpyxl.styles import Font,PatternFill,Alignment
 from openpyxl.worksheet.datavalidation import DataValidation
 wb=Workbook()
-for ws,nm,rs,Bn in((wb.active,"Facebook topics",T,TB),(wb.create_sheet(),"Facebook big lists",R,HB),(wb.create_sheet(),"AI topics",AT,None),(wb.create_sheet(),"AI big lists",AK,None),(wb.create_sheet(),"AI buzzwords",AZ,None)):
+for ws,nm,rs,Bn in((wb.active,"Facebook topics",T,TB),(wb.create_sheet(),"Facebook big lists",R,HB),(wb.create_sheet(),"AI topics",AT,None),(wb.create_sheet(),"AI big lists",AK,None),(wb.create_sheet(),"AI buzzwords",AZ,None),(wb.create_sheet(),"AI concepts",AY,None)):
     ws.title=nm;ws.append(["Rank","Facebook cover title","Status","Expected views","Lane","Learning order","Topic it came from","Post date"])
     for k,r in enumerate(rs,1): ws.append([k,r[2].upper(),r[4],band(r[0],Bn) if Bn else r[0],r[3],r[1],r[5],""])
     for q in ws[1]: q.font=Font(bold=True,color="FFFFFF");q.fill=PatternFill("solid",fgColor="000000")
@@ -116,4 +116,4 @@ for ws in wb:
         o.append(f"{r[0]}. {r[1]}"+("" if r[2]=="New" else f"  ({r[2]})"))
     o.append("\n")
 open('../Facebook_Titles.txt','w').write("\n".join(o))
-print(len(T)+len(R)+len(AT)+len(AK)+len(AZ),"left")
+print(len(T)+len(R)+len(AT)+len(AK)+len(AZ)+len(AY),"left")
