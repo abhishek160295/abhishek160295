@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Zero to data scientist topics</title>
+<meta name="claude:search" content="A content bank for a data education Facebook page: post titles drawn as plain white covers with heavy black capitals, ranked from highest to lowest expected views. Covers single topics from Excel and SQL to machine learning and AI agents, plus big program and query lists. Search, filter to new ones, tap a cover to copy its title.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#eaf5ef);--mut:light-dark(#53605a,#9db3a8);--line:light-dark(#d9dfdc,#1f3a2d);--pink:light-dark(#ffd6e0,#4a1f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+
+header>div{padding:clamp(24px,5vw,56px) max(4vw,16px)}
+.g{background:#00a86b;color:#04140d}.p{background:var(--pink);display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:800;margin:0 0 12px;text-wrap:balance}
+header p{margin:0;max-width:56ch}.p b{font-size:clamp(40px,8vw,72px);line-height:1;font-weight:800}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--ink);padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px}
+nav button,nav label,#q{min-height:44px;font:600 16px "Schibsted Grotesk",system-ui,sans-serif;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 14px;border-radius:0}
+nav button{cursor:pointer}nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav label{display:flex;align-items:center;gap:8px}#q{flex:1 1 180px}
+:focus-visible{outline:3px solid #00a86b;outline-offset:2px}
+main{padding:24px max(4vw,16px) 64px;max-width:1320px;margin:auto}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px}
+.c{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/5;container-type:inline-size;padding:0;border:1px solid #b9c2bd;border-radius:0;background:#fff;color:#000;cursor:pointer;overflow:hidden;text-align:center;font:800 16px/0.95 "League Spartan","Arial Black",sans-serif}
+.c span{display:block;font-size:calc(var(--f)*1cqw);letter-spacing:-.02em;white-space:nowrap;padding-top:.08em;text-transform:uppercase}.c:hover{border-color:#00a86b;outline:2px solid #00a86b}
+i b{color:var(--ink)}small{display:inline-block;margin-left:8px;padding:0 6px;font-size:13px;background:var(--pink)}
+i{display:block;font-style:normal;font-size:13px;color:var(--mut)}[hidden]{display:none!important}
+#d{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:3px solid var(--ink);padding:14px max(4vw,16px) 20px}#d p{margin:0 0 8px;font-weight:600}
+#x{display:block;width:100%;max-width:900px;font:600 18px/1.4 "Schibsted Grotesk",system-ui,sans-serif;padding:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;user-select:text;-webkit-user-select:text}#x.l{height:50vh;font-size:16px;font-weight:400}
+#d div{display:flex;gap:8px;margin-top:10px}#d button{flex:1;max-width:220px;min-height:48px;font:600 16px "Schibsted Grotesk",system-ui,sans-serif;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;cursor:pointer}#cp{background:#00a86b!important;color:#04140d!important}
+@media(max-width:600px){header{grid-template-columns:minmax(0,1fr)}.p{padding-block:18px!important}#q{flex:1 1 200px}nav{position:static}}
+</style></head><body>
+<header><div class="g"><h1>@N@ Facebook covers, most views first</h1><p>Every topic is now in your Facebook shape: Explained, Complete Notes, or a big list from basic to advanced. The order is an estimate from your page’s past results. Tap a cover to copy its title, or use Copy as text for the whole list.</p></div></header>
+<nav><button id="t1" aria-pressed="true">@NT@ topics</button><button id="t2" aria-pressed="false">@NB@ big lists</button><button id="t3" aria-pressed="false">@NC@ AI</button><input id="q" type="search" placeholder="Search, e.g. join" aria-label="Search topics and hooks"><button id="al">Copy as text</button><label id="nl"><input id="n" type="checkbox"> New only</label></nav>
+<main><p id="k">@NEW@ are new. @P2@ are part 2 of a guide you already made, @PASS@ you passed on before, and @MADE@ need a rest.</p>
+<div class="v" id="a">@A@</div><div class="v" id="b" hidden>@B@</div><div class="v" id="c" hidden>@C@</div><p id="z" hidden>Nothing matches. Try a shorter word.</p></main><div id="d" role="dialog" aria-label="Copy title" hidden><p id="m" role="status"></p><textarea id="x" readonly rows="3" aria-label="Title text"></textarea><div><button id="cp">Copy</button><button id="cl">Close</button></div></div>
+<script>{
+const $=i=>document.getElementById(i);let v='a';
+const run=()=>{const q=$('q').value.trim().toLowerCase(),n=$('n').checked&&v!='b';let any=0;
+for(const s of $(v).children){const all=s.querySelector('h3').textContent.toLowerCase().includes(q);let c=0;
+for(const l of s.querySelectorAll('li')){l.hidden=!((all||(l.firstChild.dataset.t+' '+l.textContent).toLowerCase().includes(q))&&(!n||l.dataset.s=='N'));c+=!l.hidden}s.hidden=!c;any+=c}$('z').hidden=!!any};
+const show=x=>{v=x;$('a').hidden=x!='a';$('b').hidden=x!='b';$('c').hidden=x!='c';$('k').hidden=x!='a';$('nl').hidden=x=='b';$('t1').ariaPressed=x=='a';$('t2').ariaPressed=x=='b';$('t3').ariaPressed=x=='c';run()};
+const go=()=>show(location.hash=='#hooks'?'b':location.hash=='#ai'?'c':'a');
+$('t1').onclick=()=>{location.hash='topics';show('a')};$('t2').onclick=()=>{location.hash='hooks';show('b')};
+$('t3').onclick=()=>{location.hash='ai';show('c')};
+$('q').oninput=$('n').onchange=run;addEventListener('hashchange',go);
+const copy=async()=>{const x=$('x');x.focus({preventScroll:true});x.setSelectionRange(0,x.value.length);let ok=false;
+try{ok=document.execCommand('copy')}catch{}
+try{await navigator.clipboard.writeText(x.value);ok=true}catch{}
+$('m').textContent=ok?'Copied. If paste is empty, hold the text below and choose Copy.':'Hold the text below and choose Copy.'};
+const open_=(t,l)=>{$('x').value=t;$('x').className=l?'l':'';$('d').hidden=false;copy()};
+$('cp').onclick=copy;$('cl').onclick=()=>$('d').hidden=true;
+$('al').onclick=()=>open_([...$(v).querySelectorAll('li:not([hidden]) .c')].map((b,i)=>(i+1)+'. '+b.dataset.t).join('\n'),1);
+document.querySelector('main').onclick=e=>{const b=e.target.closest('.c');if(b)open_(b.dataset.t)};
+go()}</script></body></html>
