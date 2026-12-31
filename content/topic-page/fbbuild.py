@@ -77,6 +77,18 @@ al=[r[2].lower() for r in T+R+AT+AK+AZ+AY];dd=[k for k,v in collections.Counter(
 cov={x.strip().lower() for x in open('covered.txt') if x.strip()}
 miss=cov-set(al);assert not miss,("not found",miss)
 T,R,AT,AK,AZ,AY=[[r for r in q if r[2].lower() not in cov] for q in(T,R,AT,AK,AZ,AY)]
+for i,r in enumerate(AT+AK+AZ+AY,1): r[1]=500+i
+uniq=len(T)+len(R)+len(AT)+len(AK)+len(AZ)+len(AY)
+# AI covers also sit in the main tabs, slotted into the same view bands
+def mix(rs,sc):
+    out=[]
+    for n,(hi,lo) in sc.items():
+        q=[r for r in rs if r[0]==n]
+        out+=[[hi-(hi-lo)*i/max(len(q),1)]+r[1:] for i,r in enumerate(q)]
+    return out
+ts={"Highest chance":(84,74),"Strong":(73.9,64),"Medium":(63.9,50),"Low":(46,20)}
+ls={"Highest chance":(66,56),"Strong":(55.9,48),"Medium":(47.9,40),"Low":(38,25)}
+T=sorted(T+mix(AT,ts)+mix(AZ,ts)+mix(AY,ts),key=lambda r:-r[0]);R=sorted(R+mix(AK,ls),key=lambda r:-r[0])
 c=collections.Counter(r[4] for r in T)
 def aiv():
     o=""
@@ -89,10 +101,9 @@ def aiv():
                 o+=f'<li data-s="{r[4][0]}"><button class="c" aria-label="{e(r[2])}" data-t="{e(r[2])}" style="--f:{fs}"><span>{"<br>".join(map(e,L))}</span></button><i>{k}. {r[3]}{"" if r[4]=="New" else " · <b>"+r[4]+"</b>"}</i></li>'
             o+="</ol></section>"
     return o
-for i,r in enumerate(AT+AK+AZ+AY,1): r[1]=i
 print(c,collections.Counter(r[4] for r in AT))
 p=open('fbtpl.html').read()
-for k,v in {"@C@":aiv(),"@N@":len(T)+len(R)+len(AT)+len(AK)+len(AZ)+len(AY),"@NT@":len(T),"@NB@":len(R),"@NC@":len(AT)+len(AK)+len(AZ)+len(AY),"@A@":view(T,TB),"@B@":view(R,HB),"@NEW@":c["New"],"@P2@":c["Part 2"],"@PASS@":c["Passed before"],"@MADE@":c["Made twice"]+c["Already made"]}.items(): p=p.replace(k,str(v))
+for k,v in {"@C@":aiv(),"@N@":uniq,"@NT@":len(T),"@NB@":len(R),"@NC@":len(AT)+len(AK)+len(AZ)+len(AY),"@A@":view(T,TB),"@B@":view(R,HB),"@NEW@":c["New"],"@P2@":c["Part 2"],"@PASS@":c["Passed before"],"@MADE@":c["Made twice"]+c["Already made"]}.items(): p=p.replace(k,str(v))
 open('index.html','w').write(p)
 from openpyxl import Workbook
 from openpyxl.styles import Font,PatternFill,Alignment
@@ -116,4 +127,4 @@ for ws in wb:
         o.append(f"{r[0]}. {r[1]}"+("" if r[2]=="New" else f"  ({r[2]})"))
     o.append("\n")
 open('../Facebook_Titles.txt','w').write("\n".join(o))
-print(len(T)+len(R)+len(AT)+len(AK)+len(AZ)+len(AY),"left")
+print(uniq,"left; main",len(T),"lists",len(R));print([(r[2],r[4]) for r in T if r[4]=="New"][:15])
