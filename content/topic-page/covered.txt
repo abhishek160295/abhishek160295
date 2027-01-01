@@ -9,3 +9,4 @@ Agentic AI Complete Notes
 Claude Code Complete Notes
 100+ Python List Programs From Basic to Advanced
 120+ Excel Formulas for Office Work
+100+ SQL JOIN Queries From Basic to Advanced
