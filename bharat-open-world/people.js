@@ -6,7 +6,7 @@ const PAR = { spine: 'hip', chest: 'spine', neck: 'chest', head: 'neck', lua: 'c
 const WHITE = [576 / 2048, 1472 / 2048], MD = {};
 export async function loadPeople(base = './lib/') {
   await Promise.all(['f', 'm'].map(async k => {
-    const [j, buf, tx] = await Promise.all([fetch(base + k + '.json').then(r => r.json()), fetch(base + k + '.bin').then(r => r.arrayBuffer()), new THREE.TextureLoader().loadAsync(base + k + '.png')]);
+    const [j, buf, tx] = await Promise.all([fetch(base + k + '.json').then(r => r.json()), fetch(base + k + '-mesh.json').then(r => r.json()).then(t => Uint8Array.from(atob(t), c => c.charCodeAt(0)).buffer), new THREE.TextureLoader().loadAsync(base + k + '.png')]);
     tx.flipY = false; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; const F = (q, T) => new T(buf, q[0], q[1]), P = {};
     for (const p of j.parts) { const o = P[p.name] = { n: p.n, pos: F(p.pos, Float32Array), nor: F(p.nor, Int8Array), uv: F(p.uv, Float32Array), ji: F(p.ji, Uint8Array), jw: F(p.jw, Uint8Array), idx: F(p.idx, Uint16Array), tp: F(p.tp, Float32Array) }; if (p.morph) { o.morph = {}; for (const m in p.morph) o.morph[m] = F(p.morph[m], Float32Array); } }
     const J = j.j, h = J.head, fy = k === 'f', dy = fy ? -.055 : .05; J.t1 = [0, h[1] + .05, -.11]; J.t2 = [0, h[1] - .2, -.14]; J.t3 = [0, h[1] - .42, -.14]; J.d1 = [0, 1.34 + dy, -.1]; J.d2 = [0, 1.09 + dy, -.13]; J.d3 = [0, .82 + dy, -.14];
