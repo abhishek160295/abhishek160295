@@ -4,3 +4,4 @@ SQL Joins Complete Notes
 120+ SQL Queries for Data Science
 120+ Python Programs for Data Science
 Python Loops Complete Notes
+Pivot Tables Complete Notes
