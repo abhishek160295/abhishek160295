@@ -5,3 +5,4 @@ SQL Joins Complete Notes
 120+ Python Programs for Data Science
 Python Loops Complete Notes
 Pivot Tables Complete Notes
+Agentic AI Complete Notes
