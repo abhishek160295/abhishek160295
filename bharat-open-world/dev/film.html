@@ -1,0 +1,5 @@
+<body style="margin:0;background:#000"><canvas id=c></canvas><script type="module">
+import {Film,SHOTS,FPS} from '../film.js';const q=new URLSearchParams(location.search);const w=+(q.get('w')||1920),h=w*9/16;
+try{const F=await new Film().load(document.querySelector('#c'),w,h,{base:'../'});window.F=F;window.SHOTS=SHOTS;window.FPS=FPS;
+window.grab=async(i,f,hud=1,Q=.93)=>{const c=F.frame(i,f,hud);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',Q));const a=new Uint8Array(await b.arrayBuffer());let s='';for(let k=0;k<a.length;k+=32768)s+=String.fromCharCode(...a.subarray(k,k+32768));return btoa(s)};window.READY=1}catch(e){window.FAIL=e.stack||String(e)}
+</script>

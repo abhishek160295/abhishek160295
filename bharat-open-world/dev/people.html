@@ -1,0 +1,9 @@
+<body style="margin:0"><canvas></canvas><script type="module">
+import {THREE,Engine,env,B,M,rng} from '../core.js';import {loadPeople,Person,HERO_F,HERO_M,outfit} from '../people.js';
+await loadPeople('../lib/');const q=new URLSearchParams(location.search);const E=new Engine(document.querySelector('canvas'),{capture:true,shadow:2048});E.size(1600,900);env.hour=+(q.get('h')||9);
+const b=new B();b.box(0,-1,0,60,1,60,'#c9a98a');E.scene.add(b.mesh());
+const r=rng(+(q.get('s')||4));const K=['saree','ghunghat','lehenga','girl','uncle','sardar','rajput','sadhu','priest','lungi','student','kid','cricketer','holi','ladakhi','biker'];const A=['walk','idle','bhangra','wave','namaste','bhangra','look','namaste','aarti','walk','run','cheer','bat','throw','look','idle'];
+const hero=q.get('hero');if(hero){[HERO_F,HERO_M].forEach((o,i)=>{const p=new Person(o);p.position.set(i*.9-.45,0,0);p.seed=0;p.pose(1.35,i?'idle':'idle');E.scene.add(p)});const c=+(q.get('a')||0);E.cam.fov=+(q.get('f')||32);E.cam.position.set(Math.sin(c)*3.4,1.45,Math.cos(c)*3.4);E.cam.lookAt(0,+(q.get('y')||1.0),0)}
+else{K.forEach((k,i)=>{const p=new Person(outfit(k,r));p.position.set((i%8-3.5)*.95,0,i<8?0:-1.7);p.seed=i;p.pose(.4,A[i]);E.scene.add(p)});E.cam.fov=38;E.cam.position.set(0,1.9,6.2);E.cam.lookAt(0,.95,0)}
+E.cam.updateProjectionMatrix();env.focus.set(0,1,0);env.shadowR=8;E.render();window.READY=1;
+</script>

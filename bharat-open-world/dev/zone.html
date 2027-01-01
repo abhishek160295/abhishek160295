@@ -1,0 +1,9 @@
+<body style="margin:0"><canvas></canvas><script type="module">
+import {THREE,Engine,env,B,M,U} from '../core.js';import {makeSigns} from '../props.js';import {makeTerrain,ZONES,height,Grass} from '../world.js';import {buildZone} from '../zones.js';
+for(const [n,f] of [['Baloo 2','baloo-2-devanagari-700-normal'],['Baloo 2','baloo-2-latin-700-normal'],['Baloo Chettan 2','baloo-chettan-2-malayalam-700-normal']]){const F=new FontFace(n,`url(../lib/${f}.woff2)`,n==='Baloo 2'?{unicodeRange:f.includes('deva')?'U+0900-097F,U+20B9':'U+0000-00FF,U+2019'}:{});document.fonts.add(await F.load())}
+makeSigns();const q=new URLSearchParams(location.search),k=q.get('z');const E=new Engine(document.querySelector('canvas'),{capture:true,shadow:2048});E.size(1600,900);const Zz=ZONES[k];env.hour=+(q.get('h')||Zz.hour);let t0=performance.now();
+E.water=makeTerrain(E.scene);E.water.material.uniforms.chop.value={mumbai:1,kerala:.42,varanasi:.5,ladakh:.22}[k]??.6;E.scene.add(E.water);const t1=performance.now();const Z=buildZone(k,E.scene,(...a)=>E.lamp(...a));console.log('terrain',t1-t0|0,'zone',performance.now()-t1|0);Z.anim.forEach(a=>a.f(5));
+const c=(q.get('c')||'0,3,40,0,6,0').split(',').map(Number),[px,pz]=Zz.p;E.cam.fov=+(q.get('f')||55);E.cam.updateProjectionMatrix();E.cam.position.set(px+c[0],c[1],pz+c[2]);E.cam.lookAt(px+c[3],c[4],pz+c[5]);const fx=E.cam.position.clone().lerp(new THREE.Vector3(px+c[3],c[4],pz+c[5]),.35);env.focus.copy(fx);env.shadowR=+(q.get('sr')||60);E.reflect=Z.poolY&&!q.get('w')?Z.poolY:0;E.noRefl=Z.pool?[Z.pool]:[];
+const G=new Grass(E.scene);if(Z.grass)G.mask.push((x,z)=>Math.hypot(x-px,z-pz)<190?Z.grass(x-px,z-pz):undefined);G.update(fx.x,fx.z);
+t0=performance.now();E.render();E.r.getContext().finish();E.render();const p=new Uint8Array(4);E.r.getContext().readPixels(0,0,1,1,6408,5121,p);console.log('frames2',performance.now()-t0|0,JSON.stringify(E.r.info.render));window.READY=1;
+</script>
