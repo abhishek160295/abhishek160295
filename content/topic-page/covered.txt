@@ -15,3 +15,4 @@ AI Automation Complete Notes
 Claude Complete Notes
 Build an AI Agent in Python
 Python for AI
+n8n AI Agent Project
