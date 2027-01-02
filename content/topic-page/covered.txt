@@ -13,3 +13,4 @@ Claude Code Complete Notes
 AI for Data Analysis
 AI Automation Complete Notes
 Claude Complete Notes
+Build an AI Agent in Python
