@@ -18,3 +18,4 @@ Python for AI
 n8n AI Agent Project
 AI Engineering Complete Notes
 250+ Excel Formulas From Basic to Advanced
+100+ SQL Queries on One Database
