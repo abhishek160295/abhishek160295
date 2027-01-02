@@ -11,3 +11,4 @@ Claude Code Complete Notes
 120+ Excel Formulas for Office Work
 100+ SQL JOIN Queries From Basic to Advanced
 AI for Data Analysis
+AI Automation Complete Notes
