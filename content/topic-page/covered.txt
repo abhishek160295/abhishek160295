@@ -17,3 +17,4 @@ Build an AI Agent in Python
 Python for AI
 n8n AI Agent Project
 AI Engineering Complete Notes
+250+ Excel Formulas From Basic to Advanced
